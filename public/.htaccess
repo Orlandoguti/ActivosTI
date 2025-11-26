@@ -1,0 +1,60 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Seguridad HTTPS (requiere certificado SSL)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # Prevenir Clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    # Evitar MIME sniffing
+    Header set X-Content-Type-Options "nosniff"
+
+    # Política de Referencia
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Política de permisos del navegador
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    
+   # Política de Seguridad de Contenido (CSP)
+   Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-eval' https://www.gstatic.com https://cdn.canvasjs.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://api.qrserver.com"
+       
+</IfModule>
+
+# Bloquea el acceso al archivo .env
+<Files .env>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Protege archivos sensibles
+<FilesMatch "\.(env|git|json|lock|md|htaccess|ini|log)$">
+    Require all denied
+</FilesMatch>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

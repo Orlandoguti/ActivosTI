@@ -1,0 +1,413 @@
+
+
+/*====== encabezados de paginas*/
+.header-well,
+.header-well-icon,
+.header-well-text{
+	min-height: 80px;
+	height: auto;
+	margin-bottom: 15px;
+}
+.header-well{
+	position: relative;
+}
+
+.header-well-icon,
+.header-well-text{
+	position: absolute;
+	top: 0;
+	color: #333;
+}
+.header-well-icon {
+    /* align-items: inherit; */
+	align-content: center;
+    float: center;
+    left: 0;
+    width: 25%;
+    text-align: right;
+    /* margin-right: 15px; */
+    padding-right: 25px;
+}
+.header-well-icon i,
+.header-well-text p{
+	position: absolute;
+	top: 50%;
+	display: block;
+	width: 100%;
+	transform: translateY(-50%);
+}
+.header-well-icon i{
+	text-align: center;
+	font-size: 60px;
+}
+.header-well-text{
+	right: 0;
+	width: 100%;
+}
+.header-well-text p{
+	font-size: 20px;
+	margin: 0;
+	padding: 0;
+}
+/*=============Linea de tiempo (TimeLine)*/
+.timeline-c{
+  width: 90%;
+  max-width: 1170px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.timeline-c::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+#timeline-c{
+  position: relative;
+  padding: 2em 0;
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+#timeline-c::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  height: 100%;
+  width: 4px;
+  background-color: #3F51B5;
+}
+.timeline-c-box{
+  position: relative;
+  margin: 2em 0;
+}
+.timeline-c-box::after{
+  content: "";
+  display: table;
+  clear: both;
+}
+.timeline-c-box:first-child {
+  margin-top: 0;
+}
+.timeline-c-box:last-child {
+  margin-bottom: 0;
+}
+.timeline-c-box-icon{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background-color: #3F51B5;
+}
+.timeline-c-box-icon i{
+  display: block;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  color: #fff;
+  font-size: 25px;
+  text-align: center;
+  position: relative;
+}
+.timeline-c-box-content{
+  position: relative;
+  margin-left: 60px;
+  border-radius: 0.25em;
+  padding: 1em;
+  background-color: #fff;
+  color: #333;
+  border: 1px solid #E1E1E1;
+  box-sizing: border-box;
+  border-radius: 5px;
+}
+.timeline-c-box-content::after{
+  content: "";
+  display: table;
+  clear: both;
+}
+.timeline-c-box-content::before{
+  content: '';
+  position: absolute;
+  top: 16px;
+  right: 100%;
+  height: 0;
+  width: 0;
+  border: 7px solid transparent;
+  border-right: 9px solid #E1E1E1;
+}
+.timeline-c-box-content .timeline-date{
+  display: inline-block;
+  color: rgb(119,119,119);
+}
+.timeline-c-box-content p{
+  margin: 1em 0;
+  line-height: 1.6;
+}
+.timeline-c-box-content .timeline-date{
+  float: left;
+  padding: .8em 0;
+}
+/*=====================================================
+					Estilos products
+======================================================*/
+.menu-categories ul li{
+	display: inline-block;
+	margin: 5px 7px;
+}
+.menu-categories ul li a{
+	text-decoration: none;
+	font-size: 19px;
+	font-family: "RobotoCondensedLight";
+}
+.product-card{
+	display: inline-block;
+	margin: 5px;
+	width: 300px;
+	text-align: left;
+}
+.product-card .mdl-card__actions button,
+.product-card .mdl-card__actions a{
+	float: right;
+}
+/*=====================================================
+					Media  Queries
+======================================================*/
+/*Phone*/
+@media (max-width: 479px){
+	.hide-on-phone{
+		width: 0;
+		height: 0;
+		pointer-events: none;
+		opacity: 0;
+	}
+	.visible-on-phone{
+		pointer-events: auto;
+		opacity: 1;
+	}
+	.visible-on-tablet,
+	.visible-on-desktop{
+		pointer-events: none;
+		opacity: 0;
+		width: 0;
+		height: 0;
+	}
+	.header-well-icon,
+	.header-well-text{
+		position: relative;
+		display: block;
+		width: 100%;
+		text-align: center;
+	}
+	.tile{
+		width: 97%;
+	}
+	.product-card{
+		width: 100%;
+		margin: 0;
+	}
+}
+@media (max-width: 800px){
+	.navLateral{
+		width: 100%;
+		position: fixed;
+		pointer-events: none;
+		opacity: 0;
+		background-image: none;
+	}
+	.navLateral-bg{
+		left: 0;
+		background-color: rgba(0,0,0,.5);
+		z-index: 81;
+	}
+	.navLateral-body{
+		width: 300px;
+		background-color: #333;
+	}
+	.navLateral-body-logo .zmdi-close{
+		position: absolute;
+		top: 0;
+		left: 11px;
+		padding: 0 9px;
+		cursor: pointer;
+		height: 45px;
+		line-height: 45px;
+		pointer-events: auto;
+		opacity: 1;
+	}
+	.navLateral-change{
+		pointer-events: auto;
+		opacity: 1;
+	}
+	.pageContent{
+		width: 100%;
+		padding-left: 0;
+	}
+}
+/*Tablet*/
+@media (min-width: 480px) and (max-width: 839px) {
+	.hide-on-tablet{
+		width: 0;
+		height: 0;
+		pointer-events: none;
+		opacity: 0;
+	}
+	.visible-on-tablet{
+		pointer-events: auto;
+		opacity: 1;
+	}
+	.visible-on-desktop,
+	.visible-on-phone{
+		pointer-events: none;
+		opacity: 0;
+		width: 0;
+		height: 0;
+	}
+	.tile{
+		width: 47%;
+	}
+}
+/*Desktop*/
+@media (min-width: 840px){
+	.hide-on-desktop{
+		width: 0;
+		height: 0;
+		pointer-events: none;
+		opacity: 0;
+	}
+	.visible-on-desktop{
+		pointer-events: auto;
+		opacity: 1;
+	}
+	.visible-on-tablet,
+	.visible-on-phone{
+		pointer-events: none;
+		opacity: 0;
+		width: 0;
+		height: 0;
+	}
+	/*======= Estilos linea de tiempo (TimeLine) en desktop*/
+	#timeline-c{
+		margin-top: 3em;
+		margin-bottom: 3em;
+	}
+	#timeline-c::before{
+		left: 50%;
+		margin-left: -2px;
+	}
+	.timeline-c-box{
+		margin: 4em 0;
+	}
+	.timeline-c-box:first-child{
+		margin-top: 0;
+	}
+	.timeline-c-box:last-child{
+		margin-bottom: 0;
+	}
+	.timeline-c-box-icon{
+		left: 50%;
+		margin-left: -23px;
+		-webkit-transform: translateZ(0);
+		-webkit-backface-visibility: hidden;
+	}
+	.timeline-c-box-content{
+		margin-left: 0;
+		width: 45%;
+	}
+	.timeline-c-box-content::before{
+		top: 24px;
+		left: 100%;
+		border-color: transparent;
+		border-left-color: #E1E1E1;
+	}
+	.timeline-c-box-content .timeline-date{
+		position: absolute;
+		width: 100%;
+		left: 122%;
+		top: 6px;
+	}
+	.timeline-c-box:nth-child(even) .timeline-c-box-content{
+		float: right;
+	}
+	.timeline-c-box:nth-child(even) .timeline-c-box-content::before {
+		top: 24px;
+		left: auto;
+		right: 100%;
+		border-color: transparent;
+		border-right-color: #E1E1E1;
+	}
+	.timeline-c-box:nth-child(even) .timeline-c-box-content .timeline-date {
+		left: auto;
+		right: 122%;
+		text-align: right;
+	}
+}
+.mdl-textfield__label {
+    bottom: 0;
+    color: rgb(255 255 255 / 47%);
+    font-size: 16px;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    position: absolute;
+    display: block;
+    top: 24px;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: left;
+}
+.mdl-textfield__input {
+    border: none;
+    border-bottom: 1px solid rgb(255 255 255 / 27%);
+    display: block;
+    font-size: 16px;
+    font-family: "Helvetica","Arial",sans-serif;
+    margin: 0;
+    padding: 4px 0;
+    width: 100%;
+    background: 0 0;
+    text-align: left;
+    color: inherit;
+	transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s; 
+}
+.mdl-textfield--floating-label.is-focused .mdl-textfield__label, .mdl-textfield--floating-label.is-dirty .mdl-textfield__label, .mdl-textfield--floating-label.has-placeholder .mdl-textfield__label {
+    color: #ffffff;
+    font-size: 12px;
+    top: 4px;
+    visibility: visible;
+}
+
+/* Estilo para el contenedor de la imagen del avatar */
+.avatar-container img {
+    width: 100px; /* Tamaño más grande para la imagen */
+    height: 100px; /* Tamaño más grande para la imagen */
+    border-radius: 50%; /* Hace que la imagen sea redonda */
+    border: 4px solid #ff6f00; /* Borde resaltado, puedes cambiar el color */
+    object-fit: cover; /* Asegura que la imagen se recorte correctamente */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra sutil para resaltar la imagen */
+}
+
+/* Estilo para el nombre del rol y persona */
+.user-info {
+    display: block; /* Hace que cada elemento ocupe su propia línea */
+    text-align: center; /* Centra el texto */
+    color: #333; /* Color de texto predeterminado */
+    font-weight: bold; /* Hace el texto del rol en negrita */
+    font-size: 18px; /* Tamaño de la fuente para el rol */
+    margin-top: 10px; /* Espacio entre la imagen y el texto */
+}
+
+.user-info small {
+    font-weight: normal; /* El texto del nombre de la persona no está en negrita */
+    font-size: 14px; /* Tamaño del texto del nombre */
+    color: #555; /* Color de texto más suave para el nombre */
+}
+
+/* Estilos para la figura */
+.navLateral-body-tittle-menu {
+    text-align: center; /* Centra todo el contenido */
+    padding: 20px; /* Añade algo de espacio alrededor */
+    border-bottom: 1px solid #ddd; /* Línea de separación debajo */
+}

@@ -1,0 +1,5 @@
+/* Estilos para ocultar el avatar cuando el sidebar está cerrado */
+.closed-sidebar .app-sidebar #user-figure,
+.closed-sidebar .app-sidebar .navLateral-body-tittle-menu {
+    display: none !important;
+}

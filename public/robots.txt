@@ -1,0 +1,23 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /login/
+Disallow: /register/
+Disallow: /password/
+Disallow: /api/
+Disallow: /storage/
+Disallow: /vendor/
+Disallow: /node_modules/
+Disallow: /js/
+Disallow: /css/
+Disallow: /mix-manifest.json
+Disallow: /webpack.mix.js
+Disallow: /composer.json
+Disallow: /composer.lock
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /.env
+Disallow: /.git/
+Disallow: /.gitignore
+Disallow: /.htaccess
+
+Allow: /

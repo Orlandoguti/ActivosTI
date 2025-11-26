@@ -1,0 +1,24 @@
+// General
+
+a,
+button,
+.btn {
+  outline: none !important;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  margin: 0;
+}
+
+.table th {
+  vertical-align: middle;
+}
+.table td {
+  word-wrap: break-word; /* Asegura que el texto largo se ajuste dentro de las celdas */
+  word-break: break-all; /* Rompe las palabras largas si no caben */
+  white-space: normal; /* Permite que el texto ocupe varias líneas */
+  vertical-align: middle;
+}
