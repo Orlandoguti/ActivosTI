@@ -35,7 +35,7 @@ class AccesorioController extends Controller
                 // Aplicar el filtro de grupo solo si se proporciona un grupo
                 return $query->where('accesorios.condicion', $condicion);
             })
-            ->select('personas.nombre','categorias.id as idcategoria','categorias.nombre as ncategoria','accesorios.condicion','accesorios.idpersona','accesorios.id','accesorios.codigo','accesorios.fecha_compra','accesorios.fecha_asignacion','accesorios.created_at','accesorios.fecha_garantia','accesorios.descripcion','accesorios.imagen')
+            ->select('personas.nombre as asignado','categorias.id as idcategoria','categorias.nombre as ncategoria','accesorios.condicion','accesorios.idpersona','accesorios.id','accesorios.codigo','accesorios.fecha_compra','accesorios.fecha_asignacion','accesorios.created_at','accesorios.fecha_garantia','accesorios.descripcion','accesorios.imagen')
             ->orderBy('accesorios.id', 'asc')->paginate(7);         
           
         
@@ -69,7 +69,7 @@ class AccesorioController extends Controller
                     ->orWhere('accesorios.fecha_garantia', 'LIKE', "%$buscar%")                   
                     ->orWhere('categorias.nombre', 'LIKE', "%$buscar%");                    
             })
-            ->select('personas.nombre','categorias.nombre as ncategoria','accesorios.condicion','accesorios.idpersona','accesorios.id','accesorios.codigo','accesorios.fecha_compra','accesorios.fecha_asignacion','accesorios.created_at','accesorios.fecha_garantia','accesorios.descripcion','accesorios.imagen')
+            ->select('personas.nombre as asignado','categorias.nombre as ncategoria','accesorios.condicion','accesorios.idpersona','accesorios.id','accesorios.codigo','accesorios.fecha_compra','accesorios.fecha_asignacion','accesorios.created_at','accesorios.fecha_garantia','accesorios.descripcion','accesorios.imagen')
             ->orderBy('accesorios.id', 'asc')->paginate(7);         
           
         
@@ -126,7 +126,7 @@ class AccesorioController extends Controller
             $accesorios->fecha_asignacion = null;
         }else{
             $accesorios->condicion = '1';
-            $accesorios->fecha_asignacion = now()->format('Y-m-d'); 
+            //$accesorios->fecha_asignacion = now()->format('Y-m-d'); 
         }        
         $accesorios->save();
     }   

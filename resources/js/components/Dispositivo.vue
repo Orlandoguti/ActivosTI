@@ -182,7 +182,6 @@
                                     <thead>
                                         <tr>
                                             <th>Fecha Compra</th>
-                                            <th>Fecha Garantía</th>
                                             <th>Estado</th>
                                             <th>Asigando a: </th>
                                              <th>Área</th>
@@ -192,7 +191,6 @@
                                     <tbody v-if="arrayDispositivo.length">
                                          <tr v-for="dispositivo in arrayDispositivo"  :key="dispositivo.id">
                                             <td v-text="dispositivo.fecha_compra"></td>
-                                            <td v-text="dispositivo.fecha_garantia"></td>
                                             <td v-text="dispositivo.nestado"></td>                                   
                                             <td v-text="dispositivo.asignado ? dispositivo.asignado : 'Sin Asignar'"></td>
                                             <td v-text="dispositivo.area ? dispositivo.area : 'Sin Asignar'"></td> 
@@ -462,8 +460,8 @@
                                     </legend>
                                     </div>
                                     <div class="col-md-6">
-                                        <legend class="text-condensedLight2"><i class="zmdi zmdi-border-color"></i> &nbsp; Fecha Garantia:
-                                        <input type="date" v-model="fecha_garantia" class="form-control">
+                                        <legend class="text-condensedLight2"><i class="zmdi zmdi-border-color"></i> &nbsp; Fecha Asignacion:
+                                        <input type="date" v-model="fecha_asignacion" class="form-control">
                                     </legend>
                                     </div>
                                     </div>
@@ -754,7 +752,7 @@
                 descripcion : '',
                 marca : '',
                 fecha_compra : '',
-                fecha_garantia : '',
+                fecha_asignacion : '',
                 imagenmin:'',
                 imagen:'',
                 arrayDispositivo : [],
@@ -1774,7 +1772,7 @@
                         formData.append('descripcion', this.descripcion);
                         formData.append('ipred', this.ipred);
                         formData.append('fecha_compra', this.fecha_compra);
-                        formData.append('fecha_garantia', this.fecha_garantia);
+                        formData.append('fecha_asignacion', this.fecha_asignacion);
                         formData.append('imagen', this.imagen);
 
                         axios.post('/dispositivo/registrar',formData).then(function (response) {
@@ -1882,8 +1880,8 @@
                         formData.append('color', this.color);
                         formData.append('modelo', this.modelo);
                         formData.append('serial', this.serial);                
-                        formData.append('fecha_compra', this.fecha_compra);
-                        formData.append('fecha_garantia', this.fecha_garantia);
+                        formData.append('fecha_compra', this.fecha_compra); 
+                        formData.append('fecha_asignacion', this.fecha_asignacion);
                         formData.append('descripcion', this.descripcion);
                         formData.append('ipred', this.ipred);
                         formData.append('imagen', this.imagen);
@@ -1912,7 +1910,7 @@
                 this.nombre_categoria = '';
                 this.ipred = '';
                 this.fecha_compra = '';
-                this.fecha_garantia = '';
+                this.fecha_asignacion = '';
                 this.color = '';
                 this.descripcion = '';
                 this.marca = '';
@@ -1983,7 +1981,7 @@
                                 this.codigo = '';
                                 this.descripcion = '';
                                 this.fecha_compra = '';
-                                this.fecha_garantia = '';
+                                this.fecha_asignacion = '';
                                 this.idestado=0;
                                 this.fecha_mantenimiento_proximo = '';
                                 this.imagen = '';
@@ -2015,7 +2013,7 @@
                                 this.codigo = '';
                                 this.descripcion = '';
                                 this.fecha_compra = '';
-                                this.fecha_garantia = '';
+                                this.fecha_asignacion = '';
                                 this.ipred = '';                                
                                 this.idestado=0;
                                 this.fecha_mantenimiento_proximo = '';
@@ -2052,7 +2050,7 @@
                                 this.color = data['color'];
                                 this.descripcion = data['descripcion'];
                                 this.fecha_compra = data['fecha_compra'];
-                                this.fecha_garantia = data['fecha_garantia'];
+                                this.fecha_asignacion = data['fecha_asignacion'];
                                 this.ipred = data['ipred'];
                                 this.idestado = data['idestado'];
                                 this.fecha_mantenimiento_proximo = data['fecha_mantenimiento_proximo'];

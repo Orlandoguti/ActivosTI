@@ -60984,6 +60984,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 //
 //
 //
+//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -65013,8 +65014,6 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 //
 //
 //
-//
-//
 
 
 
@@ -65045,7 +65044,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       descripcion: '',
       marca: '',
       fecha_compra: '',
-      fecha_garantia: '',
+      fecha_asignacion: '',
       imagenmin: '',
       imagen: '',
       arrayDispositivo: [],
@@ -66018,7 +66017,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
           formData.append('descripcion', _this10.descripcion);
           formData.append('ipred', _this10.ipred);
           formData.append('fecha_compra', _this10.fecha_compra);
-          formData.append('fecha_garantia', _this10.fecha_garantia);
+          formData.append('fecha_asignacion', _this10.fecha_asignacion);
           formData.append('imagen', _this10.imagen);
           axios__WEBPACK_IMPORTED_MODULE_0___default().post('/dispositivo/registrar', formData).then(function (response) {
             Swal.fire('Registrado!', 'El Dispositivo ha sido registrado con éxito.', 'success');
@@ -66110,7 +66109,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
           formData.append('modelo', _this12.modelo);
           formData.append('serial', _this12.serial);
           formData.append('fecha_compra', _this12.fecha_compra);
-          formData.append('fecha_garantia', _this12.fecha_garantia);
+          formData.append('fecha_asignacion', _this12.fecha_asignacion);
           formData.append('descripcion', _this12.descripcion);
           formData.append('ipred', _this12.ipred);
           formData.append('imagen', _this12.imagen);
@@ -66135,7 +66134,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.nombre_categoria = '';
       this.ipred = '';
       this.fecha_compra = '';
-      this.fecha_garantia = '';
+      this.fecha_asignacion = '';
       this.color = '';
       this.descripcion = '';
       this.marca = '';
@@ -66206,7 +66205,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
                   this.codigo = '';
                   this.descripcion = '';
                   this.fecha_compra = '';
-                  this.fecha_garantia = '';
+                  this.fecha_asignacion = '';
                   this.idestado = 0;
                   this.fecha_mantenimiento_proximo = '';
                   this.imagen = '';
@@ -66239,7 +66238,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
                   this.codigo = '';
                   this.descripcion = '';
                   this.fecha_compra = '';
-                  this.fecha_garantia = '';
+                  this.fecha_asignacion = '';
                   this.ipred = '';
                   this.idestado = 0;
                   this.fecha_mantenimiento_proximo = '';
@@ -66275,7 +66274,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
                   this.color = data['color'];
                   this.descripcion = data['descripcion'];
                   this.fecha_compra = data['fecha_compra'];
-                  this.fecha_garantia = data['fecha_garantia'];
+                  this.fecha_asignacion = data['fecha_asignacion'];
                   this.ipred = data['ipred'];
                   this.idestado = data['idestado'];
                   this.fecha_mantenimiento_proximo = data['fecha_mantenimiento_proximo'];
@@ -143919,6 +143918,23 @@ var render = function () {
                                                   },
                                                   [_vm._v("Asignado")]
                                                 ),
+                                                _c("br"),
+                                                _vm._v(" "),
+                                                _c(
+                                                  "span",
+                                                  {
+                                                    staticClass:
+                                                      "badge bg-info",
+                                                    staticStyle: {
+                                                      color: "white",
+                                                    },
+                                                  },
+                                                  [
+                                                    _vm._v(
+                                                      _vm._s(accesorio.asignado)
+                                                    ),
+                                                  ]
+                                                ),
                                               ])
                                             : _c("div", [
                                                 _c(
@@ -150674,14 +150690,6 @@ var render = function () {
                               _vm._v(" "),
                               _c("td", {
                                 domProps: {
-                                  textContent: _vm._s(
-                                    dispositivo.fecha_garantia
-                                  ),
-                                },
-                              }),
-                              _vm._v(" "),
-                              _c("td", {
-                                domProps: {
                                   textContent: _vm._s(dispositivo.nestado),
                                 },
                               }),
@@ -152005,26 +152013,26 @@ var render = function () {
                                       staticClass: "zmdi zmdi-border-color",
                                     }),
                                     _vm._v(
-                                      "   Fecha Garantia:\n                                        "
+                                      "   Fecha Asignacion:\n                                        "
                                     ),
                                     _c("input", {
                                       directives: [
                                         {
                                           name: "model",
                                           rawName: "v-model",
-                                          value: _vm.fecha_garantia,
-                                          expression: "fecha_garantia",
+                                          value: _vm.fecha_asignacion,
+                                          expression: "fecha_asignacion",
                                         },
                                       ],
                                       staticClass: "form-control",
                                       attrs: { type: "date" },
-                                      domProps: { value: _vm.fecha_garantia },
+                                      domProps: { value: _vm.fecha_asignacion },
                                       on: {
                                         input: function ($event) {
                                           if ($event.target.composing) {
                                             return
                                           }
-                                          _vm.fecha_garantia =
+                                          _vm.fecha_asignacion =
                                             $event.target.value
                                         },
                                       },
@@ -154392,8 +154400,6 @@ var staticRenderFns = [
     return _c("thead", [
       _c("tr", [
         _c("th", [_vm._v("Fecha Compra")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Fecha Garantía")]),
         _vm._v(" "),
         _c("th", [_vm._v("Estado")]),
         _vm._v(" "),

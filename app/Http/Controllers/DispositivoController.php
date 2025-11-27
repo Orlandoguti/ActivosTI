@@ -73,7 +73,6 @@ class DispositivoController extends Controller
             'personas.nombre as asignado',
             'dispositivos.fecha_compra',
             'dispositivos.fecha_asignacion',
-            'dispositivos.fecha_garantia',
             'dispositivos.modelo',
             'categorias.nombre as ncategoria',
             'estados.nombre as nestado',
@@ -127,7 +126,7 @@ class DispositivoController extends Controller
                     ->orWhere('dispositivos.ipred', 'LIKE', "%$buscarprint%")
                     ->orWhere('estados.nombre', 'LIKE', "%$buscarprint%");
             })
-            ->select('dispositivos.idsede','dispositivos.estado','dispositivos.id', 'dispositivos.idpersona', 'dispositivos.ipred','dispositivos.idcategoria', 'dispositivos.idestado','dispositivos.codigo', 'personas.nombre as asignado', 'dispositivos.fecha_compra', 'dispositivos.fecha_garantia', 'dispositivos.modelo', 'categorias.nombre as ncategoria', 'estados.nombre as nestado', 'dispositivos.descripcion', 'dispositivos.marca', 'dispositivos.serial','dispositivos.color', 'dispositivos.imagen', 'dispositivos.condicion')
+            ->select('dispositivos.idsede','dispositivos.estado','dispositivos.id', 'dispositivos.idpersona', 'dispositivos.ipred','dispositivos.idcategoria', 'dispositivos.idestado','dispositivos.codigo', 'personas.nombre as asignado', 'dispositivos.fecha_compra', 'dispositivos.fecha_asignacion', 'dispositivos.modelo', 'categorias.nombre as ncategoria', 'estados.nombre as nestado', 'dispositivos.descripcion', 'dispositivos.marca', 'dispositivos.serial','dispositivos.color', 'dispositivos.imagen', 'dispositivos.condicion')
             ->orderBy('dispositivos.id', 'desc')
             ->paginate(8);
     
@@ -183,7 +182,7 @@ class DispositivoController extends Controller
                     ->orWhere('categorias.nombre', 'LIKE', "%$buscar%")
                     ->orWhere('estados.nombre', 'LIKE', "%$buscar%");
             })
-            ->select('dispositivos.estado','dispositivos.id','dispositivos.ipred', 'dispositivos.codigo', 'personas.nombre as asignado', 'dispositivos.fecha_compra', 'dispositivos.fecha_garantia', 'dispositivos.modelo', 'categorias.nombre as ncategoria','estados.nombre as nestado', 'dispositivos.descripcion', 'dispositivos.marca', 'dispositivos.serial','dispositivos.color', 'dispositivos.imagen', 'dispositivos.condicion')
+            ->select('dispositivos.estado','dispositivos.id','dispositivos.ipred', 'dispositivos.codigo', 'personas.nombre as asignado', 'dispositivos.fecha_compra', 'dispositivos.fecha_asignacion', 'dispositivos.modelo', 'categorias.nombre as ncategoria','estados.nombre as nestado', 'dispositivos.descripcion', 'dispositivos.marca', 'dispositivos.serial','dispositivos.color', 'dispositivos.imagen', 'dispositivos.condicion')
             ->where('dispositivos.condicion', '=', 0)
             ->orderBy('categorias.id', 'asc')
             ->paginate(5);
@@ -211,7 +210,7 @@ class DispositivoController extends Controller
         $dispositivos = Dispositivo::leftJoin('categorias', 'dispositivos.idcategoria', '=', 'categorias.id')
         ->leftJoin('estados', 'dispositivos.idestado', '=', 'estados.id')
         ->leftJoin('personas', 'dispositivos.idpersona', '=', 'personas.id')
-            ->select('dispositivos.id','dispositivos.codigo','dispositivos.estado','fecha_baja','dispositivos.ipred','dispositivos.fecha_compra','dispositivos.fecha_mantenimiento_proximo','dispositivos.fecha_asignacion','dispositivos.fecha_garantia','dispositivos.modelo','categorias.nombre as ncategoria','estados.nombre as nestado','dispositivos.descripcion','dispositivos.marca','dispositivos.serial','dispositivos.color','dispositivos.imagen','dispositivos.condicion')
+            ->select('dispositivos.id','dispositivos.codigo','dispositivos.estado','fecha_baja','dispositivos.ipred','dispositivos.fecha_compra','dispositivos.fecha_mantenimiento_proximo','dispositivos.fecha_asignacion','dispositivos.modelo','categorias.nombre as ncategoria','estados.nombre as nestado','dispositivos.descripcion','dispositivos.marca','dispositivos.serial','dispositivos.color','dispositivos.imagen','dispositivos.condicion')
             ->where('dispositivos.id','=',$id)
         ->orderBy('dispositivos.id', 'desc')->take(1)->get();
 
@@ -230,7 +229,7 @@ class DispositivoController extends Controller
         $dispositivos = Dispositivo::leftJoin('categorias', 'dispositivos.idcategoria', '=', 'categorias.id')
         ->leftJoin('estados', 'dispositivos.idestado', '=', 'estados.id')
         ->leftJoin('personas', 'dispositivos.idpersona', '=', 'personas.id')
-            ->select('dispositivos.created_at','dispositivos.fecha_asignacion','dispositivos.fecha_baja','dispositivos.estado','dispositivos.id','dispositivos.codigo','dispositivos.ipred','dispositivos.fecha_mantenimiento_proximo','personas.ceco as area','personas.nombre as asignado','dispositivos.fecha_compra','dispositivos.fecha_garantia','dispositivos.modelo','categorias.nombre as ncategoria','estados.nombre as nestado','dispositivos.descripcion','dispositivos.marca','dispositivos.serial','dispositivos.color','dispositivos.imagen','dispositivos.condicion')
+            ->select('dispositivos.created_at','dispositivos.fecha_asignacion','dispositivos.fecha_baja','dispositivos.estado','dispositivos.id','dispositivos.codigo','dispositivos.ipred','dispositivos.fecha_mantenimiento_proximo','personas.ceco as area','personas.nombre as asignado','dispositivos.fecha_compra','dispositivos.fecha_asignacion','dispositivos.modelo','categorias.nombre as ncategoria','estados.nombre as nestado','dispositivos.descripcion','dispositivos.marca','dispositivos.serial','dispositivos.color','dispositivos.imagen','dispositivos.condicion')
             ->where('dispositivos.id','=',$id)
         ->orderBy('dispositivos.id', 'desc')->get();
 
@@ -261,7 +260,7 @@ class DispositivoController extends Controller
         $dispositivos->ipred = $request->ipred ?: 'Sin IP Red';
         $dispositivos->estado = 1;
         $dispositivos->fecha_compra = $request->fecha_compra;
-        $dispositivos->fecha_garantia = $request->fecha_garantia;
+        $dispositivos->fecha_asignacion = $request->fecha_asignacion;
         $dispositivos->fecha_mantenimiento_proximo = $request->fecha_mantenimiento_proximo;
     
       
@@ -293,13 +292,13 @@ class DispositivoController extends Controller
             $dispositivos->fecha_asignacion = null;
         }else{
             $dispositivos->condicion = '1';
-            $dispositivos->fecha_asignacion = now()->format('Y-m-d'); 
+            //$dispositivos->fecha_asignacion = now()->format('Y-m-d'); 
         }        
         $dispositivos->save();
     }
     public function update(Request $request)
     {
-        $fecha_garantia = $request->fecha_garantia;
+        $fecha_asignacion = $request->fecha_asignacion;
         $fecha = $request->fecha_mantenimiento_proximo;
         $fecha_compra = $request->fecha_compra;
         if (!$request->ajax()) return redirect('/');
@@ -315,7 +314,7 @@ class DispositivoController extends Controller
         $dispositivos->descripcion = $request->descripcion;
         $dispositivos->ipred = $request->ipred ?: 'Sin IP Red';
         $dispositivos->fecha_compra = ($fecha_compra === '' || $fecha_compra === 'null') ? null : $fecha_compra;
-        $dispositivos->fecha_garantia = ($fecha_garantia === '' || $fecha_garantia === 'null') ? null : $fecha_garantia;
+        $dispositivos->fecha_asignacion = ($fecha_asignacion === '' || $fecha_asignacion === 'null') ? null : $fecha_asignacion;
         $dispositivos->fecha_mantenimiento_proximo = ($fecha === '' || $fecha === 'null') ? null : $fecha;
         $fileData = $request->file('imagen');
         if ($request->hasFile('imagen')) {
@@ -391,7 +390,7 @@ class DispositivoController extends Controller
             ->when($estado !== null && $estado !== '', function ($query) use ($estado) {
                 return $query->where('dispositivos.estado', $estado);
             })
-            ->select('dispositivos.idsede','dispositivos.estado','dispositivos.fecha_baja','dispositivos.id', 'dispositivos.idpersona','dispositivos.ipred','dispositivos.idcategoria', 'dispositivos.idestado','dispositivos.codigo', 'personas.nombre as asignado', 'dispositivos.fecha_compra', 'dispositivos.fecha_asignacion', 'dispositivos.fecha_garantia', 'dispositivos.modelo', 'categorias.nombre as categoria', 'estados.nombre as nestado', 'dispositivos.descripcion', 'dispositivos.marca', 'dispositivos.serial as serie', 'dispositivos.imagen', 'dispositivos.condicion', 'dispositivos.fecha_mantenimiento_proximo')
+            ->select('dispositivos.idsede','dispositivos.estado','dispositivos.fecha_baja','dispositivos.id', 'dispositivos.idpersona','dispositivos.ipred','dispositivos.idcategoria', 'dispositivos.idestado','dispositivos.codigo', 'personas.nombre as asignado', 'dispositivos.fecha_compra', 'dispositivos.fecha_asignacion', 'dispositivos.modelo', 'categorias.nombre as categoria', 'estados.nombre as nestado', 'dispositivos.descripcion', 'dispositivos.marca', 'dispositivos.serial as serie', 'dispositivos.imagen', 'dispositivos.condicion', 'dispositivos.fecha_mantenimiento_proximo')
             ->orderBy('dispositivos.id', 'asc')
             ->get();
 
@@ -431,7 +430,6 @@ class DispositivoController extends Controller
                     'personas.nombre as asignado',
                     'dispositivos.fecha_compra',
                     'dispositivos.fecha_asignacion',
-                    'dispositivos.fecha_garantia',
                     'dispositivos.modelo',
                     'categorias.nombre as ncategoria',
                     'estados.nombre as nestado',

@@ -48,8 +48,7 @@
     </style>
 </head>
 <body>
-    <div class="header">
-        <img src="imagenes/icono.png" alt="Logo">
+        <div class="header">
         <h1>REPORTE DE DISPOSITIVOS</h1>
     </div>
     <table>
@@ -60,6 +59,7 @@
                         <th>Marca</th>
                         <th>Codigo</th>
                         <th>Asignado</th>
+                        <th>Fecha Asignacion</th>
                         <th>Descripcion</th>
                     </tr>
                 </thead>
@@ -75,7 +75,8 @@
                         <td>{{$r->categoria}}</td>
                         <td>{{$r->marca}}</td>
                         <td>{{$r->codigo}}</td>
-                        <td>{{$r->asignado ?? 'No asignado'}}</td>
+                        <td>{{$r->asignado ?? '--'}}</td>
+                        <td>{{$r->fecha_asignacion ?? '--'}}</td>
                         <td>{{$r->descripcion ?? ''}}</td>
                    
                     </tr>

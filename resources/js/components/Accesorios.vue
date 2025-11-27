@@ -70,7 +70,8 @@
                               <td v-text="accesorio.descripcion"></td>
                               <td>
                                 <div v-if="accesorio.condicion == 1">
-                                    <span class="badge bg-success">Asignado</span>
+                                    <span class="badge bg-success">Asignado</span><br>
+                                    <span class="badge bg-info" style="color: white;"  >{{accesorio.asignado}}</span>
                                 </div>
                                 <div v-else>
                                     <span class="badge bg-danger">No Asignado</span>
