@@ -24,18 +24,21 @@ class AccesorioController extends Controller
             $accesorios = Accesorio::leftJoin('personas', 'accesorios.idpersona', '=', 'personas.id')
             ->leftJoin('sedes', 'accesorios.idsede', '=', 'sedes.id')
             ->leftJoin('categorias', 'accesorios.idcategoria', '=', 'categorias.id')
+            ->leftJoin('estados', 'accesorios.idestado', '=', 'estados.id')
             ->where('accesorios.idsede', '=', $sede)
             ->where(function ($query) use ($buscar) {
                 $query->where('accesorios.codigo', 'LIKE', "%$buscar%")
                     ->orWhere('accesorios.fecha_compra', 'LIKE', "%$buscar%")
-                    ->orWhere('accesorios.fecha_garantia', 'LIKE', "%$buscar%")                   
-                    ->orWhere('categorias.nombre', 'LIKE', "%$buscar%");                    
+                    ->orWhere('accesorios.fecha_garantia', 'LIKE', "%$buscar%")
+                    ->orWhere('accesorios.denominacion', 'LIKE', "%$buscar%")
+                    ->orWhere('categorias.nombre', 'LIKE', "%$buscar%")
+                    ->orWhere('estados.nombre', 'LIKE', "%$buscar%");                    
             })
             ->when($condicion !== null && $condicion !== '', function ($query) use ($condicion) {
                 // Aplicar el filtro de grupo solo si se proporciona un grupo
                 return $query->where('accesorios.condicion', $condicion);
             })
-            ->select('personas.nombre as asignado','categorias.id as idcategoria','categorias.nombre as ncategoria','accesorios.condicion','accesorios.idpersona','accesorios.id','accesorios.codigo','accesorios.fecha_compra','accesorios.fecha_asignacion','accesorios.created_at','accesorios.fecha_garantia','accesorios.descripcion','accesorios.imagen')
+            ->select('personas.nombre as asignado','categorias.id as idcategoria','categorias.nombre as ncategoria','estados.id as idestado','estados.nombre as nestado','accesorios.condicion','accesorios.idpersona','accesorios.id','accesorios.codigo','accesorios.denominacion','accesorios.fecha_compra','accesorios.fecha_asignacion','accesorios.created_at','accesorios.fecha_garantia','accesorios.descripcion','accesorios.imagen')
             ->orderBy('accesorios.id', 'asc')->paginate(7);         
           
         
@@ -234,8 +237,10 @@ class AccesorioController extends Controller
         
         $accesorios = new Accesorio();
         $accesorios->idcategoria = $request->activo;
+        $accesorios->idestado = $request->idestado ?: null;
         $accesorios->codigo = $request->codigo;
         $accesorios->idsede = $sede;
+        $accesorios->denominacion = $request->denominacion ?: null;
         $accesorios->descripcion = $request->descripcion;
         $accesorios->fecha_compra = $request->fecha_compra;
         $accesorios->fecha_garantia = ($request->fecha_garantia === '' || $request->fecha_garantia === 'null') ? null : $request->fecha_garantia;
@@ -262,7 +267,9 @@ class AccesorioController extends Controller
         if (!$request->ajax()) return redirect('/');
         $accesorios = Accesorio::findOrFail($request->id);
         $accesorios->idcategoria = $request->activo;
+        $accesorios->idestado = $request->idestado ?: null;
         $accesorios->codigo = $request->codigo;
+        $accesorios->denominacion = $request->denominacion ?: null;
         $accesorios->descripcion = $request->descripcion;
         $accesorios->fecha_compra = $request->fecha_compra;
         $accesorios->fecha_garantia = ($request->fecha_garantia === '' || $request->fecha_garantia === 'null') ? null : $request->fecha_garantia;
@@ -280,6 +287,63 @@ class AccesorioController extends Controller
             $accesorios->imagen = $fileName;
         }
         $accesorios->save();
+    }
+
+    public function eliminarMultiple(Request $request)
+    {
+        if (!$request->ajax()) return redirect('/');
+
+        $request->validate([
+            'ids' => 'required|array',
+            'ids.*' => 'integer',
+        ]);
+
+        $sede = \Auth::user()->idsede;
+        $accesorios = Accesorio::where('idsede', $sede)
+            ->whereIn('id', $request->ids)
+            ->get();
+
+        if ($accesorios->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron accesorios para eliminar.'], 422);
+        }
+
+        try {
+            DB::beginTransaction();
+
+            $imagenes = $accesorios->pluck('imagen')->filter()->values();
+            $ids = $accesorios->pluck('id')->toArray();
+
+            Accesorio::where('idsede', $sede)->whereIn('id', $ids)->delete();
+
+            DB::commit();
+
+            foreach ($imagenes as $imagen) {
+                $this->eliminarImagenAccesorio($imagen);
+            }
+
+            return response()->json([
+                'message' => 'Accesorios eliminados correctamente.',
+                'total' => count($ids),
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['message' => 'No se pudieron eliminar los accesorios: ' . $e->getMessage()], 500);
+        }
+    }
+
+    private function eliminarImagenAccesorio($imagen)
+    {
+        $nombre = basename($imagen);
+
+        if (!$nombre || in_array($nombre, ['producto.png', 'default.png'])) {
+            return;
+        }
+
+        $ruta = rtrim($_SERVER['DOCUMENT_ROOT'], '/\\') . DIRECTORY_SEPARATOR . 'imagenes' . DIRECTORY_SEPARATOR . 'accesorios' . DIRECTORY_SEPARATOR . $nombre;
+
+        if (is_file($ruta)) {
+            @unlink($ruta);
+        }
     }
 
     public function pdfAccesorio(Request $request)
@@ -341,6 +405,20 @@ class AccesorioController extends Controller
         return response()->json([
             'existe' => $existe
         ]);
+    }
+
+    public function todosLosCodigos()
+    {
+        if (!request()->ajax()) return redirect('/');
+        
+        $sede = \Auth::user()->idsede;
+        
+        $codigos = Accesorio::where('idsede', $sede)
+            ->whereNotNull('codigo')
+            ->pluck('codigo')
+            ->toArray();
+            
+        return response()->json(['codigos' => $codigos]);
     }
 }
 

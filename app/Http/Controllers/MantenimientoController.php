@@ -25,14 +25,14 @@ class MantenimientoController extends Controller
         
        $query = Mantenimiento::join('dispositivos','mantenimientos.iddispositivo','=','dispositivos.id')
         ->join('personas as t','mantenimientos.idpersona','=','t.id') // técnico
-        ->join('personas as p','dispositivos.idpersona','=','p.id')   // asignado al dispositivo
+        ->leftJoin('personas as p','mantenimientos.idusuario','=','p.id')   // asignado al momento del mantenimiento
         ->join('categorias','dispositivos.idcategoria','=','categorias.id')
         ->join('users as u', 'mantenimientos.idpersona', '=', 'u.id')
         ->select(
             'mantenimientos.id',
             'mantenimientos.tipo_mantenimiento',
             'mantenimientos.fecha_mantenimiento',
-            'p.nombre as asignado', // de dispositivo
+            DB::raw("COALESCE(p.nombre, 'No asignado') as asignado"), // de dispositivo
             'mantenimientos.fecha_mantenimiento_proximo',
             'mantenimientos.estado',
             'mantenimientos.estado_final',
@@ -50,7 +50,13 @@ class MantenimientoController extends Controller
                 $q->where('dispositivos.codigo', 'like', '%'. $buscar . '%')
                   ->orWhere('dispositivos.marca', 'like', '%'. $buscar . '%')
                   ->orWhere('dispositivos.modelo', 'like', '%'. $buscar . '%')
+                  ->orWhere('categorias.nombre', 'like', '%'. $buscar . '%')
+                  ->orWhere('t.nombre', 'like', '%'. $buscar . '%')
                   ->orWhere('p.nombre', 'like', '%'. $buscar . '%');
+
+                if (stripos('No asignado', $buscar) !== false || stripos($buscar, 'No asignado') !== false) {
+                    $q->orWhereNull('mantenimientos.idusuario');
+                }
             });
         }
 
@@ -58,7 +64,7 @@ class MantenimientoController extends Controller
             $query->where('mantenimientos.tipo_mantenimiento', $condicion);
         }
 
-        $mantenimientos = $query->orderBy('mantenimientos.id', 'desc')->paginate(10);
+        $mantenimientos = $query->orderBy('mantenimientos.fecha_mantenimiento', 'desc')->paginate(10);
          
         return [
             'pagination' => [
@@ -94,15 +100,17 @@ class MantenimientoController extends Controller
             $mantenimiento->recomendaciones = $request->recomendaciones;
             $mantenimiento->estado_final = $request->estado_final;
             $mantenimiento->fecha_mantenimiento = $mytime->toDateTimeString();   
-            $mantenimiento->fecha_mantenimiento_proximo = $request->fecha_mantenimiento_proximo;      
+            $mantenimiento->fecha_mantenimiento_proximo = $request->fecha_mantenimiento_proximo ?: null;      
             $mantenimiento->estado = '1';
             $mantenimiento->repuestos = $request->repuestos;
             $mantenimiento->save();
 
             
             $dispositivo = Dispositivo::findOrFail($request->iddispositivo);
-            $dispositivo->fecha_mantenimiento_proximo = $request->fecha_mantenimiento_proximo;
-            $dispositivo->save();
+            if ($request->fecha_mantenimiento_proximo) {
+                $dispositivo->fecha_mantenimiento_proximo = $request->fecha_mantenimiento_proximo;
+                $dispositivo->save();
+            }
 
             DB::commit();
             return response()->json([
@@ -137,6 +145,26 @@ class MantenimientoController extends Controller
         } catch (Exception $e){
             DB::rollBack();
         }
+    }
+
+    public function actualizarFecha(Request $request)
+    {
+        if (!$request->ajax()) return redirect('/');
+
+        $request->validate([
+            'id' => 'required',
+            'fecha_mantenimiento' => 'required|date',
+        ]);
+
+        $mantenimiento = Mantenimiento::findOrFail($request->id);
+        $horaActual = $mantenimiento->fecha_mantenimiento
+            ? Carbon::parse($mantenimiento->fecha_mantenimiento)->format('H:i:s')
+            : Carbon::now('America/La_Paz')->format('H:i:s');
+
+        $mantenimiento->fecha_mantenimiento = Carbon::parse($request->fecha_mantenimiento)->format('Y-m-d') . ' ' . $horaActual;
+        $mantenimiento->save();
+
+        return response()->json(['status' => 'success']);
     }
 
     public function desactivar(Request $request)
@@ -181,11 +209,12 @@ class MantenimientoController extends Controller
         
         $mantenimiento = Mantenimiento::join('dispositivos', 'mantenimientos.iddispositivo', '=', 'dispositivos.id')
             ->join('personas as tecnicos', 'mantenimientos.idpersona', '=', 'tecnicos.id')
-            ->leftJoin('personas as usuarios', 'dispositivos.idpersona', '=', 'usuarios.id')
+            ->leftJoin('personas as usuarios', 'mantenimientos.idusuario', '=', 'usuarios.id')
             ->join('categorias', 'dispositivos.idcategoria', '=', 'categorias.id')
             ->select(
                 'mantenimientos.*',
-                'dispositivos.idpersona',
+                'mantenimientos.idusuario as idusuario_mantenimiento',
+                'dispositivos.idpersona as idpersona_actual',
                 'dispositivos.codigo',
                 'dispositivos.marca',
                 'dispositivos.modelo',
@@ -210,14 +239,14 @@ class MantenimientoController extends Controller
         
       $query = Mantenimiento::join('dispositivos','mantenimientos.iddispositivo','=','dispositivos.id')
         ->join('personas as t','mantenimientos.idpersona','=','t.id') // técnico
-        ->join('personas as p','dispositivos.idpersona','=','p.id')   // asignado al dispositivo
+        ->leftJoin('personas as p','mantenimientos.idusuario','=','p.id')   // asignado al momento del mantenimiento
         ->join('categorias','dispositivos.idcategoria','=','categorias.id')
         ->join('users as u', 'mantenimientos.idpersona', '=', 'u.id')
         ->select(
             'mantenimientos.id',
             'mantenimientos.tipo_mantenimiento',
             'mantenimientos.fecha_mantenimiento',
-            'p.nombre as asignado', // de dispositivo
+            DB::raw("COALESCE(p.nombre, 'No asignado') as asignado"), // de dispositivo
             'mantenimientos.fecha_mantenimiento_proximo',
             'mantenimientos.estado',
             'mantenimientos.estado_final',
@@ -235,7 +264,13 @@ class MantenimientoController extends Controller
                 $q->where('dispositivos.codigo', 'like', '%'. $buscar . '%')
                   ->orWhere('dispositivos.marca', 'like', '%'. $buscar . '%')
                   ->orWhere('dispositivos.modelo', 'like', '%'. $buscar . '%')
+                  ->orWhere('categorias.nombre', 'like', '%'. $buscar . '%')
+                  ->orWhere('t.nombre', 'like', '%'. $buscar . '%')
                   ->orWhere('p.nombre', 'like', '%'. $buscar . '%');
+
+                if (stripos('No asignado', $buscar) !== false || stripos($buscar, 'No asignado') !== false) {
+                    $q->orWhereNull('mantenimientos.idusuario');
+                }
             });
         }
 
@@ -287,11 +322,12 @@ class MantenimientoController extends Controller
     {
         $mantenimiento = Mantenimiento::join('dispositivos', 'mantenimientos.iddispositivo', '=', 'dispositivos.id')
             ->join('personas as tecnicos', 'mantenimientos.idpersona', '=', 'tecnicos.id')
-            ->leftJoin('personas as usuarios', 'dispositivos.idpersona', '=', 'usuarios.id')
+            ->leftJoin('personas as usuarios', 'mantenimientos.idusuario', '=', 'usuarios.id')
             ->join('categorias', 'dispositivos.idcategoria', '=', 'categorias.id')
             ->select(
                 'mantenimientos.*',
-                'dispositivos.idpersona',
+                'mantenimientos.idusuario as idusuario_mantenimiento',
+                'dispositivos.idpersona as idpersona_actual',
                 'dispositivos.codigo',
                 'dispositivos.marca',
                 'dispositivos.modelo',
@@ -315,24 +351,25 @@ class MantenimientoController extends Controller
 
         $sede = \Auth::user()->idsede;
         
-        // Estadísticas generales
-        $totalMantenimientos = Mantenimiento::join('users', 'mantenimientos.idpersona', '=', 'users.id')
-            ->where('users.idsede', $sede)
+        $baseQuery = Mantenimiento::join('dispositivos','mantenimientos.iddispositivo','=','dispositivos.id')
+            ->leftJoin('personas as p','mantenimientos.idusuario','=','p.id')
+            ->join('categorias','dispositivos.idcategoria','=','categorias.id')
+            ->join('users as u', 'mantenimientos.idpersona', '=', 'u.id')
+            ->where('u.idsede', $sede);
+        
+        // Estadísticas generales usando la misma base que la tabla.
+        $totalMantenimientos = (clone $baseQuery)->count();
+        
+        $mantenimientosPreventivos = (clone $baseQuery)
+            ->where('mantenimientos.tipo_mantenimiento', 'Preventivo')
             ->count();
         
-        $mantenimientosPreventivos = Mantenimiento::join('users', 'mantenimientos.idpersona', '=', 'users.id')
-            ->where('users.idsede', $sede)
-            ->where('tipo_mantenimiento', 'Preventivo')
+        $mantenimientosCorrectivos = (clone $baseQuery)
+            ->where('mantenimientos.tipo_mantenimiento', 'Correctivo')
             ->count();
         
-        $mantenimientosCorrectivos = Mantenimiento::join('users', 'mantenimientos.idpersona', '=', 'users.id')
-            ->where('users.idsede', $sede)
-            ->where('tipo_mantenimiento', 'Correctivo')
-            ->count();
-        
-        $mantenimientosMixtos = Mantenimiento::join('users', 'mantenimientos.idpersona', '=', 'users.id')
-            ->where('users.idsede', $sede)
-            ->where('tipo_mantenimiento', 'Preventivo y Correctivo')
+        $mantenimientosMixtos = (clone $baseQuery)
+            ->where('mantenimientos.tipo_mantenimiento', 'Preventivo y Correctivo')
             ->count();
 
         // Datos para el gráfico de líneas (últimos 12 meses)
@@ -342,25 +379,22 @@ class MantenimientoController extends Controller
             $fecha = now()->subMonths($i);
             $mes = $fecha->format('M Y');
             
-            $preventivos = Mantenimiento::join('users', 'mantenimientos.idpersona', '=', 'users.id')
-                ->where('users.idsede', $sede)
-                ->where('tipo_mantenimiento', 'Preventivo')
-                ->whereYear('fecha_mantenimiento', $fecha->year)
-                ->whereMonth('fecha_mantenimiento', $fecha->month)
+            $preventivos = (clone $baseQuery)
+                ->where('mantenimientos.tipo_mantenimiento', 'Preventivo')
+                ->whereYear('mantenimientos.fecha_mantenimiento', $fecha->year)
+                ->whereMonth('mantenimientos.fecha_mantenimiento', $fecha->month)
                 ->count();
             
-            $correctivos = Mantenimiento::join('users', 'mantenimientos.idpersona', '=', 'users.id')
-                ->where('users.idsede', $sede)
-                ->where('tipo_mantenimiento', 'Correctivo')
-                ->whereYear('fecha_mantenimiento', $fecha->year)
-                ->whereMonth('fecha_mantenimiento', $fecha->month)
+            $correctivos = (clone $baseQuery)
+                ->where('mantenimientos.tipo_mantenimiento', 'Correctivo')
+                ->whereYear('mantenimientos.fecha_mantenimiento', $fecha->year)
+                ->whereMonth('mantenimientos.fecha_mantenimiento', $fecha->month)
                 ->count();
 
-            $mixtos = Mantenimiento::join('users', 'mantenimientos.idpersona', '=', 'users.id')
-                ->where('users.idsede', $sede)
-                ->where('tipo_mantenimiento', 'Preventivo y Correctivo')
-                ->whereYear('fecha_mantenimiento', $fecha->year)
-                ->whereMonth('fecha_mantenimiento', $fecha->month)
+            $mixtos = (clone $baseQuery)
+                ->where('mantenimientos.tipo_mantenimiento', 'Preventivo y Correctivo')
+                ->whereYear('mantenimientos.fecha_mantenimiento', $fecha->year)
+                ->whereMonth('mantenimientos.fecha_mantenimiento', $fecha->month)
                 ->count();
 
             $chartData[] = [

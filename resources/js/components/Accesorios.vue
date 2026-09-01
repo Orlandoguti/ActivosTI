@@ -103,7 +103,10 @@
                     </tbody>
               </table>
           </div>
-          <div class="d-block text-center card-footer">          
+          <div class="d-block text-center card-footer" style="position: relative; min-height: 56px;">          
+                    <button type="button" @click="abrirModalEliminarAccesorios" class="btn btn-danger" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);">
+                        <i class="fa fa-trash"></i>&nbsp; Eliminar múltiples
+                    </button>
                     <nav>
                       <ul class="pagination">
                           <li class="page-item" v-if="pagination.current_page > 1">
@@ -207,6 +210,87 @@
                   </div>
               </div>              
           </template>          
+        </div>
+        <div ref="modalEliminarAccesorios" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-lg" style="margin-top: 5%;">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                            <i class="zmdi zmdi-delete"></i>
+                            <h4 class="modal-title">Eliminar accesorios</h4>
+                            <button type="button" @click="cerrarModalEliminarAccesorios()" style="margin: 0;" class="btn-close" aria-label="Close">
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="input-group mb-3">
+                                <select v-model="condicionEliminar" @change="listarAccesoriosEliminar(1)" class="form-select">
+                                    <option value="">Todos</option>
+                                    <option value="1">Asignados</option>
+                                    <option value="0">No Asignados</option>
+                                </select>
+                                <input type="text" v-model="buscarEliminar" @keyup.enter="listarAccesoriosEliminar(1)" class="form-control" placeholder="Texto a buscar">
+                                <button type="button" @click="listarAccesoriosEliminar(1)" class="btn btn-primary">
+                                    <i class="fa fa-search"></i> Buscar
+                                </button>
+                                <button v-if="selectedAccesorios.length > 0" type="button" @click="eliminarAccesoriosSeleccionados" class="btn btn-danger">
+                                    <i class="fa fa-trash"></i> Eliminar ({{ selectedAccesorios.length }})
+                                </button>
+                            </div>
+                            <div class="table-responsive" style="text-align: center;">
+                                <table class="align-middle mb-0 table table-borderless table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th><input type="checkbox" :checked="todosAccesoriosVisiblesSeleccionados" @change="toggleSeleccionAccesoriosVisibles"></th>
+                                            <th>Imagen</th>
+                                            <th>Accesorio</th>
+                                            <th>Código</th>
+                                            <th>Fecha Compra</th>
+                                            <th>Detalle</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody v-if="arrayAccesorioEliminar.length > 0">
+                                        <tr v-for="accesorio in arrayAccesorioEliminar" :key="accesorio.id">
+                                            <td><input type="checkbox" :value="accesorio.id" v-model="selectedAccesorios"></td>
+                                            <td><img class="rounded-circle" :src="'/imagenes/accesorios/' + accesorio.imagen" width="50" height="50"></td>
+                                            <td v-text="accesorio.ncategoria"></td>
+                                            <td v-text="accesorio.codigo"></td>
+                                            <td v-text="accesorio.fecha_compra"></td>
+                                            <td>
+                                                <div v-if="accesorio.condicion == 1">
+                                                    <span class="badge bg-success">Asignado</span><br>
+                                                    <span class="badge bg-info" style="color: white;">{{ accesorio.asignado }}</span>
+                                                </div>
+                                                <span v-else class="badge bg-danger">No Asignado</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody v-else>
+                                        <tr>
+                                            <td colspan="6" class="text-center"><i class="fa fa-info-circle"></i> No hay accesorios para eliminar</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="d-block text-center card-footer">
+                                <nav>
+                                    <ul class="pagination">
+                                        <li class="page-item" v-if="paginationEliminar.current_page > 1">
+                                            <a class="page-link" href="#" @click.prevent="cambiarPaginaEliminarAccesorios(paginationEliminar.current_page - 1)">Ant</a>
+                                        </li>
+                                        <li class="page-item" v-for="page in pagesNumberEliminar" :key="page" :class="[page == paginationEliminar.current_page ? 'active' : '']">
+                                            <a class="page-link" href="#" @click.prevent="cambiarPaginaEliminarAccesorios(page)" v-text="page"></a>
+                                        </li>
+                                        <li class="page-item" v-if="paginationEliminar.current_page < paginationEliminar.last_page">
+                                            <a class="page-link" href="#" @click.prevent="cambiarPaginaEliminarAccesorios(paginationEliminar.current_page + 1)">Sig</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="modal-footer" style="place-content: center;">
+                            <button type="button" @click="cerrarModalEliminarAccesorios()" class="btn btn-secondary">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
         </div>
         <div ref="modalrep" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-lg" style="margin-top: 5%;">
@@ -337,16 +421,40 @@
                               </div>
                               <div class="col-md-6">
                                 <legend class="text-condensedLight2">
+                                  <i class="zmdi zmdi-border-color"></i> &nbsp; Estado:
+                                  <select v-model="idestado" class="form-select">
+                                      <option value="0" disabled>Seleccione el Estado</option>
+                                      <option v-for="estado in arrayEstado" :key="estado.id" :value="estado.id" v-text="estado.nombre"></option>
+                                  </select>
+                                </legend>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="form-group row">
+                              <div class="col-md-12" style="display: flex;">
+                                  <div class="col-md-12">
+                                    <legend class="text-condensedLight2"><i class="zmdi zmdi-border-color"></i> &nbsp; Denominación:  
+                                        <input type="text" v-model="denominacion" @input="actualizarCodigo()" class="form-control" placeholder="Ingrese la Denominación (ej: Silla, Mesa, Cargador, etc.)" :class="{'is-valid': wasValidated && campoValido(denominacion), 'is-invalid': wasValidated && !campoValido(denominacion)}">
+                                    </legend>
+                                    <small class="form-text text-muted">Se tomarán las 2 primeras letras de la categoría + 2 primeras letras de la denominación para el código</small>
+                                  </div>
+                            </div>
+                          </div>
+                          <div class="form-group row">
+                              <div class="col-md-12">
+                                <legend class="text-condensedLight2">
                                   <i class="zmdi zmdi-border-color"></i> &nbsp; Codigo:
                                   <div style="position: relative;">
                                     <input
                                       type="text"
-                                      v-model="codigo"
+                                      :value="codigoCompleto"
                                       class="form-control"
-                                      placeholder="Ingrese Codigo de Accesorio - 0001" style="background-image: none;"
+                                      placeholder="Código generado automáticamente" 
+                                      style="background-image: none;"
+                                      readonly
                                       :class="{
-                                        'is-valid': wasValidated && campoValido(codigo) && !codigoExiste,
-                                        'is-invalid': wasValidated && (!campoValido(codigo) || codigoExiste)
+                                        'is-valid': wasValidated && campoValido(codigoCompleto) && !codigoExiste,
+                                        'is-invalid': wasValidated && (!campoValido(codigoCompleto) || codigoExiste)
                                       }"
                                     />
                                     <div v-if="validandoCodigo" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%);">
@@ -355,14 +463,13 @@
                                     <div v-else-if="codigoExiste" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%);">
                                       <i class="fa fa-times-circle" style="color: #dc3545;"></i>
                                     </div>
-                                    <div v-else-if="codigo && !codigoExiste" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%);">
+                                    <div v-else-if="codigoCompleto && !codigoExiste" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%);">
                                       <i class="fa fa-check-circle" style="color: #28a745;"></i>
                                     </div>
                                   </div>
                                 </legend>
                               </div>
                             </div>
-                          </div>
                       
                           <div class="form-group row">
                             <div class="col-md-12" style="display: flex;">
@@ -452,41 +559,60 @@ export default {
         codigoExiste: false,
         validandoCodigo: false,
         editandoId: null,
-          id:'', 
-          codigoQR: null,
-          activo : '',
-          idpersona : null,          
-          codigo : '',
-          descripcion : '',
-          fecha_compra : '',
-          fecha_garantia : '',
-          imagenmin:'',
-          imagen:'',
-          arrayAccesorio : [],
-          arrayPersona : [],          
-          arrayDispositivoPrint : [],
-          selectedDevices: [],
-          listado: 1,
-          modal : null,          
-          modalrep : null,          
-          modalprint : null,
-          modalrep:0,
-          tituloModal : '',
-          tipoAccion : 0,
-          errorArticulo : 0,
-          errorMostrarMsjArticulo : [],
-          pagination : {
-              'total' : 0,
-              'current_page' : 0,
-              'per_page' : 0,
-              'last_page' : 0,
-              'from' : 0,
-              'to' : 0,
-          },
-          arrayCategoria :[],
-          offset : 3,         
-          buscar : '',  
-          condicion : '',      
+        editando: false,
+        codigoOriginal: '',
+        articulo_id: null,
+        todosLosCodigos: [],
+        id:'', 
+        codigoQR: null,
+        activo : '',
+        idpersona : null,
+        idestado: 0,
+        denominacion: '',
+        codigo : '',
+        descripcion : '',
+        fecha_compra : '',
+        fecha_garantia : '',
+        imagenmin:'',
+        imagen:'',
+        arrayAccesorio : [],
+        arrayAccesorioEliminar: [],
+        selectedAccesorios: [],
+        arrayPersona : [],
+        arrayEstado : [],
+        arrayDispositivoPrint : [],
+        selectedDevices: [],
+        listado: 1,
+        modal : null,          
+        modalrep : null,          
+        modalprint : null,
+        modalrep:0,
+        tituloModal : '',
+        tipoAccion : 0,
+        errorArticulo : 0,
+        errorMostrarMsjArticulo : [],
+        pagination : {
+            'total' : 0,
+            'current_page' : 0,
+            'per_page' : 0,
+            'last_page' : 0,
+            'from' : 0,
+            'to' : 0,
+        },
+        paginationEliminar : {
+            'total' : 0,
+            'current_page' : 0,
+            'per_page' : 0,
+            'last_page' : 0,
+            'from' : 0,
+            'to' : 0,
+        },
+        arrayCategoria :[],
+        offset : 3,         
+        buscar : '',  
+        buscarEliminar : '',
+        condicion : '',      
+        condicionEliminar : '',      
       }
      
   },
@@ -521,15 +647,144 @@ export default {
           }
           return pagesArray;             
 
+      },
+      todosAccesoriosVisiblesSeleccionados() {
+          return this.arrayAccesorioEliminar.length > 0 && this.arrayAccesorioEliminar.every(accesorio =>
+              this.selectedAccesorios.includes(accesorio.id)
+          );
+      },
+      pagesNumberEliminar: function() {
+          if(!this.paginationEliminar.to) {
+              return [];
+          }
+          
+          var from = this.paginationEliminar.current_page - this.offset; 
+          if(from < 1) {
+              from = 1;
+          }
+
+          var to = from + (this.offset * 2); 
+          if(to >= this.paginationEliminar.last_page){
+              to = this.paginationEliminar.last_page;
+          }  
+
+          var pagesArray = [];
+          while(from <= to) {
+              pagesArray.push(from);
+              from++;
+          }
+          return pagesArray;             
+      },
+      codigoCompleto() {
+          const base = this.codigo || '';
+          if (!base) return '';
+          
+          // Si estamos editando, verificar si la base del código no ha cambiado
+          if (this.editando && this.codigoOriginal) {
+              // Extraer la base del código original (CAT-DEN)
+              const partesOriginal = this.codigoOriginal.split('-');
+              if (partesOriginal.length >= 2) {
+                  const baseOriginal = `${partesOriginal[0]}-${partesOriginal[1]}`;
+                  
+                  // Si la base no ha cambiado, mantener el código original
+                  if (base === baseOriginal) {
+                      // Verificar si el código original sigue siendo único
+                      const codigoOriginalExiste = this.arrayAccesorio.some(a => 
+                          a.id !== this.articulo_id && a.codigo === this.codigoOriginal
+                      );
+                      
+                      // Si el código original es único, lo mantenemos
+                      if (!codigoOriginalExiste) {
+                          return this.codigoOriginal;
+                      }
+                  }
+              }
+          }
+          
+          // Obtener los 2 primeros dígitos de la hora actual
+          const ahora = new Date();
+          const horas = String(ahora.getHours()).padStart(2, '0');
+          const horaCode = horas.substring(0, 2);
+          
+          // Excluye el accesorio actual (si se está editando) para no contarlo como usado
+          const otrosAccesorios = this.editando 
+              ? this.arrayAccesorio.filter(a => a.id !== this.articulo_id)
+              : this.arrayAccesorio;
+
+          // Filtra los accesorios con el mismo código base (CAT-DEN)
+          // Solo buscar códigos que tengan el formato correcto: CAT-DEN-##-HH
+          let usados = otrosAccesorios.filter(a => {
+              if (!a.codigo || !a.codigo.startsWith(base + '-')) return false;
+              // Verificar que tenga el formato correcto (al menos 4 partes: CAT-DEN-##-HH)
+              const partes = a.codigo.split('-');
+              return partes.length >= 4;
+          });
+          
+          // Si tenemos todos los códigos cargados, usarlos para verificar duplicados
+          if (this.todosLosCodigos.length > 0) {
+              const codigosBD = this.todosLosCodigos.filter(codigo => {
+                  if (!codigo.startsWith(base + '-')) return false;
+                  if (this.editando && codigo === this.codigoOriginal) return false;
+                  // Verificar formato correcto
+                  const partes = codigo.split('-');
+                  return partes.length >= 4;
+              });
+              // Combinar con los códigos de la página actual
+              const codigosCombinados = [...new Set([...usados.map(a => a.codigo), ...codigosBD])];
+              usados = codigosCombinados.map(codigo => ({ codigo }));
+          }
+          
+          // Buscar el siguiente número disponible
+          let siguiente = 1;
+          if (usados.length > 0) {
+              const numeros = usados.map(a => {
+                  // Formato esperado: CAT-DEN-##-HH
+                  const partes = a.codigo.split('-');
+                  if (partes.length >= 3) {
+                      const num = parseInt(partes[2], 10);
+                      // Solo considerar números válidos
+                      if (!isNaN(num) && num > 0) {
+                          return num;
+                      }
+                  }
+                  return null;
+              }).filter(n => n !== null);
+              
+              // Encontrar el siguiente número disponible
+              while (numeros.includes(siguiente)) {
+                  siguiente++;
+              }
+          }
+          
+          // Formato: CAT-DEN-##-HH
+          // Ejemplo: AD-SI-01-16
+          const codigoFinal = `${base}-${String(siguiente).padStart(2, '0')}-${horaCode}`;
+          
+          return codigoFinal;
       }
   },
   watch: {
+            activo(newVal) {
+                this.actualizarCodigo();
+            },
+            denominacion(newVal) {
+                this.actualizarCodigo();
+            },
+            codigoCompleto: {
+                handler: function(newVal) {
+                    // Validar código en tiempo real (sin actualizar this.codigo para evitar bucle infinito)
+                    if (newVal && newVal.length > 0) {
+                        this.verificarCodigoExistente(newVal);
+                    }
+                },
+                debounce: 500
+            },
             codigo: 'generarCodigoQR',
             fecha_compra: 'generarCodigoQR',
             fecha_garantia: 'generarCodigoQR',
             ncategoria: 'generarCodigoQR',
             arrayAccesorio: {
-                deep: true, // Observar cambios profundos en el array
+                deep: true,
                 handler: function () {
                     // Cuando el array cambie, actualizar los códigos QR
                     this.arrayAccesorio.forEach((accesorio) => {
@@ -539,19 +794,110 @@ export default {
                     accesorio.codigoQR = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${textoCodificado}`;
                     });
                 },
-            },
-            // Watcher para validar código en tiempo real
-            codigo: {
-                handler: function(newVal) {
-                    if (newVal && newVal.length > 0) {
-                        this.verificarCodigoExistente(newVal);
-                    }
-                },
-                debounce: 500 // Esperar 500ms después de que el usuario deje de escribir
             }
         },
   methods : {
-    
+    abrirModalEliminarAccesorios() {
+        const modalEliminar = this.$refs.modalEliminarAccesorios;
+        document.body.appendChild(modalEliminar);
+        modalEliminar.classList.add('mostrar');
+        this.buscarEliminar = this.buscar;
+        this.condicionEliminar = this.condicion;
+        this.listarAccesoriosEliminar(1);
+    },
+    cerrarModalEliminarAccesorios() {
+        const modalEliminar = this.$refs.modalEliminarAccesorios;
+        modalEliminar.classList.remove('mostrar');
+        this.arrayAccesorioEliminar = [];
+        this.selectedAccesorios = [];
+    },
+    listarAccesoriosEliminar(page) {
+        let url = '/accesorio?page=' + page + '&buscar=' + this.buscarEliminar + '&condicion=' + this.condicionEliminar;
+        axios.get(url).then((response) => {
+            let respuesta = response.data;
+            this.arrayAccesorioEliminar = respuesta.accesorios.data;
+            this.paginationEliminar = respuesta.pagination;
+            this.selectedAccesorios = [];
+        }).catch((error) => {
+            console.log(error);
+        });
+    },
+    cambiarPaginaEliminarAccesorios(page) {
+        this.paginationEliminar.current_page = page;
+        this.listarAccesoriosEliminar(page);
+    },
+    toggleSeleccionAccesoriosVisibles() {
+        const idsVisibles = this.arrayAccesorioEliminar.map(accesorio => accesorio.id);
+
+        if (this.todosAccesoriosVisiblesSeleccionados) {
+            this.selectedAccesorios = this.selectedAccesorios.filter(id => !idsVisibles.includes(id));
+            return;
+        }
+
+        idsVisibles.forEach(id => {
+            if (!this.selectedAccesorios.includes(id)) {
+                this.selectedAccesorios.push(id);
+            }
+        });
+    },
+    eliminarAccesoriosSeleccionados() {
+        if (this.selectedAccesorios.length === 0) {
+            return;
+        }
+
+        Swal.fire({
+            title: '¿Eliminar accesorios seleccionados?',
+            text: 'Se eliminarán los registros y sus imágenes de la carpeta.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (!result.isConfirmed) return;
+
+            axios.delete('/accesorio/eliminar-multiple', {
+                data: { ids: this.selectedAccesorios }
+            }).then((response) => {
+                this.selectedAccesorios = [];
+                this.listarAccesorio(this.pagination.current_page, this.buscar, this.condicion);
+                this.listarAccesoriosEliminar(this.paginationEliminar.current_page || 1);
+                Swal.fire('Eliminado', response.data.message || 'Accesorios eliminados correctamente.', 'success');
+            }).catch((error) => {
+                let mensaje = 'No se pudieron eliminar los accesorios.';
+                if (error.response && error.response.data && error.response.data.message) {
+                    mensaje = error.response.data.message;
+                }
+                Swal.fire('Error', mensaje, 'error');
+            });
+        });
+    },
+    actualizarCodigo() {
+            // Obtener las primeras dos letras de la categoría
+            const categoriaSeleccionada = this.arrayCategoria.find(c => c.id === this.activo);
+            const categoriaCode = categoriaSeleccionada ? categoriaSeleccionada.nombre.slice(0, 2).toUpperCase() : '';
+            
+            // Obtener las primeras dos letras de la denominación
+            const denominacionCode = (this.denominacion && this.denominacion.slice(0, 2).toUpperCase()) || '';
+            
+            if (!categoriaCode || !denominacionCode) {
+                this.codigo = '';
+                return;
+            }
+            
+            // Generar solo la base del código (CAT-DEN)
+            // El número secuencial y hora se agregarán en codigoCompleto
+            this.codigo = `${categoriaCode}-${denominacionCode}`;
+        },
+        cargarTodosLosCodigos() {
+            let me = this;
+            axios.get('/accesorio/todos-los-codigos').then(function (response) {
+                me.todosLosCodigos = response.data.codigos || [];
+                console.log('Códigos cargados:', me.todosLosCodigos);
+            }).catch(function (error) {
+                console.log('Error al cargar códigos:', error);
+                me.todosLosCodigos = [];
+            });
+        },
     formatDate(date) {
                 return moment(date).format('YYYY-MM-DD HH:mm:ss');  // El formato que prefieras
             },
@@ -727,6 +1073,7 @@ export default {
               var respuesta= response.data;
               me.arrayAccesorio = respuesta.accesorios.data;
               me.pagination= respuesta.pagination;
+              me.selectedAccesorios = [];
           })
           .catch(function (error) {
               console.log(error);
@@ -740,6 +1087,18 @@ export default {
               //console.log(response);
               var respuesta= response.data;
               me.arrayCategoria = respuesta.categorias;
+          })
+          .catch(function (error) {
+              console.log(error);
+          });
+      },
+      selectEstado(){
+          let me=this;
+          var url= '/estado/selectEstado';
+          axios.get(url).then(function (response) {
+              //console.log(response);
+              var respuesta= response.data;
+              me.arrayEstado = respuesta.estados;
           })
           .catch(function (error) {
               console.log(error);
@@ -768,7 +1127,8 @@ export default {
         this.wasValidated = true;
          // Validar campos requeridos
          if (!this.campoValido(this.activo) || 
-                    !this.campoValido(this.codigo) || 
+                    !this.campoValido(this.denominacion) ||
+                    !this.campoValido(this.codigoCompleto) || 
                     !this.campoValido(this.fecha_compra) || 
                     !this.campoValido(this.descripcion)) {
                     
@@ -812,7 +1172,9 @@ export default {
           let me = this;
           let formData = new FormData();
           formData.append('activo', this.activo);
-          formData.append('codigo', this.codigo);
+          formData.append('idestado', this.idestado);
+          formData.append('codigo', this.codigoCompleto || this.codigo);
+          formData.append('denominacion', this.denominacion);
           formData.append('descripcion', this.descripcion);
           formData.append('fecha_compra', this.fecha_compra);
           
@@ -909,7 +1271,8 @@ export default {
                 
                 // Validar campos requeridos
                 if (!this.campoValido(this.activo) || 
-                    !this.campoValido(this.codigo) || 
+                    !this.campoValido(this.denominacion) ||
+                    !this.campoValido(this.codigoCompleto) || 
                     !this.campoValido(this.fecha_compra) || 
                     !this.campoValido(this.descripcion)) {
                     
@@ -954,9 +1317,11 @@ export default {
           let formData = new FormData();
           formData.append('id', this.editandoId);
           formData.append('activo', this.activo);
+          formData.append('idestado', this.idestado);
           formData.append('fecha_compra', this.fecha_compra);
           formData.append('fecha_garantia', this.fecha_garantia);
-          formData.append('codigo', this.codigo);
+          formData.append('codigo', this.codigoCompleto || this.codigo);
+          formData.append('denominacion', this.denominacion);
           formData.append('descripcion', this.descripcion);
           formData.append('imagen', this.imagen);
 
@@ -1002,7 +1367,10 @@ export default {
             modal.classList.remove('mostrar');
           this.tituloModal='';
           this.activo= '';
+          this.idestado=0;
+          this.denominacion='';
           this.codigo = '';
+          this.codigoOriginal = '';
           this.fecha_compra = '';
           this.fecha_garantia = '';
           this.descripcion = '';
@@ -1013,6 +1381,8 @@ export default {
           this.codigoExiste = false;
           this.validandoCodigo = false;
           this.editandoId = null;
+          this.editando = false;
+          this.articulo_id = null;
           this.errorMostrarMsjArticulo = [];
           if (this.$refs.fileInput) {
                     this.$refs.fileInput.value = '';
@@ -1073,34 +1443,57 @@ export default {
               case "accesorio":
               {                        
               this.selectCategoria();
+              this.selectEstado();
                   switch(accion){
                       case 'registrar':
                       {
                         this.openModal(); 
                           this.tituloModal = 'Registrar Accesorio';
                           this.codigo=''; 
-                          this.activo='';                          
+                          this.activo='';
+                          this.idestado=0;
+                          this.denominacion='';
                           this.imagen = '';
                           this.imagenmin = '/imagenes/accesorios/producto.png';
                           this.exp ='0';
                           this.tipoAccion = 1;
+                          this.editando = false;
+                          
+                          // Cargar todos los códigos de la BD para verificar duplicados al registrar
+                          this.cargarTodosLosCodigos();
+                          
+                          if (this.$refs.fileInput) {
+                              this.$refs.fileInput.value = '';
+                          }
                           break;
                       }
                       case 'actualizar':
                       {
                           //console.log(data);
+                          this.editando = true;
                           this.openModal(); 
                           this.tituloModal='Actualizar Accesorio';
                           this.tipoAccion=2;
+                          
+                          // Cargar todos los códigos de la BD para verificar duplicados
+                          this.cargarTodosLosCodigos();
+                          
+                          // Asignar todos los datos, incluido el 'articulo_id', antes de manipular el código
+                          this.articulo_id = data['id'];
                           this.editandoId = data['id'];
                           this.activo=data['idcategoria'];
+                          this.idestado=data['idestado'] || 0;
+                          this.denominacion=data['denominacion'] || '';
                           this.fecha_compra=data['fecha_compra'];
                           this.fecha_garantia=data['fecha_garantia'];
-                          this.codigo=data['codigo'];
                           this.descripcion= data['descripcion'];
                           this.imagen= data['imagen'];
                           this.imagenmin= data['imagen'] ? '/imagenes/accesorios/' + data['imagen'] : '/imagenes/accesorios/producto.png';
                           this.exp= '1';
+                          
+                          // Preservar el código original para que codigoCompleto pueda validarlo
+                          this.codigoOriginal = data['codigo'];
+                          
                           break;
                       }
                   }

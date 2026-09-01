@@ -37,7 +37,7 @@
                                                     <option value="0">Desactivados</option>
                                                     <option value="1">Activados</option>                                              
                                                 </select> 
-                                            <input type="text-GT Eesti Pro Display Light" v-model="buscar" @keyup="listarDispositivo(1,buscar,condicion,estado)" class="form-control" placeholder="Texto a buscar">
+                                            <input type="text" v-model="buscar" @keyup="listarDispositivo(1,buscar,condicion,estado)" class="form-control" placeholder="Texto a buscar">
                                             <button type="submit" @click="listarDispositivo(1,buscar,condicion,estado)" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
                                             <button type="button" @click="abrirModal('dispositivo','registrar')" class="btn btn-secondary float-right">
                                                 <i class="fa fa-plus" aria-hidden="true"></i>&nbsp;Dispositivo
@@ -59,6 +59,7 @@
                             <table class="align-middle mb-0 table table-borderless table-striped table-hover">
 						<thead>
 							<tr >
+								<th class="text-center">N°</th>
 								<th class="text-center">Imagen</th>
                                     <th class="text-center">Categoría</th>								    
                                     <th class="text-center">Marca</th>                                   
@@ -69,7 +70,8 @@
 							</tr>
 						</thead>
 						  <tbody v-if="dispositivosFiltrados.length > 0">
-                                <tr v-for="dispositivo in dispositivosFiltrados" :key="dispositivo.id" :class="{'blink-warning': isNearMaintenance(dispositivo.fecha_mantenimiento_proximo) && blinkOn}">
+                                <tr v-for="(dispositivo, index) in dispositivosFiltrados" :key="dispositivo.id" :class="{'blink-warning': isNearMaintenance(dispositivo.fecha_mantenimiento_proximo) && blinkOn}">
+                                    <td class="text-center text-muted" v-text="numeroRegistro(index)"></td>
                                     <td class="text-center text-muted"><img class = "rounded-circle" :src="dispositivo.imagen ? '/imagenes/dispositivos/' + dispositivo.imagen : '/imagenes/dispositivos/producto.png'" width="70" height="70" @click="verDispositivo(dispositivo.id)"></td>
                                     <td class="text-center text-muted">
                                         <span>{{dispositivo.ncategoria}}</span><br>
@@ -123,12 +125,15 @@
                             </tbody>
                             <tbody v-else>
                                 <tr>
-                                    <td colspan="7" style="text-align: center;"><i class="fa fa-info-circle"></i>No hay dispositivos registrados</td>
+                                    <td colspan="8" style="text-align: center;"><i class="fa fa-info-circle"></i>No hay dispositivos registrados</td>
                                 </tr>
                             </tbody>
 					</table>                    
 				</div>
-                <div class="d-block text-center card-footer">
+                <div class="d-block text-center card-footer" style="position: relative; min-height: 56px;">
+                 <button type="button" @click="abrirModalEliminarDispositivos" class="btn btn-danger" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);">
+                    <i class="fa fa-trash"></i>&nbsp; Eliminar múltiples
+                 </button>
                  <nav style="display:flex; justify-content:center;">
                             <ul class="pagination">
                                 <li class="page-item" v-if="pagination.current_page > 1">
@@ -251,6 +256,195 @@
                         </div>
                     </div>
                 </template>
+            </div>
+            <div ref="modalEliminarDispositivos" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-lg" style="margin-top: 5% !important;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <i class="zmdi zmdi-delete"></i>
+                            <h4 class="modal-title">Eliminar dispositivos</h4>
+                            <button type="button" @click="cerrarModalEliminarDispositivos()" style="margin: 0;" class="btn-close" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="input-group mb-3">
+                                <select v-model="condicionEliminar" @change="listarDispositivosEliminar(1)" class="form-select">
+                                    <option value="">Todos</option>
+                                    <option value="1">Asignados</option>
+                                    <option value="0">No Asignados</option>
+                                </select>
+                                <select v-model="estadoEliminar" @change="listarDispositivosEliminar(1)" class="form-select">
+                                    <option value="">Todos</option>
+                                    <option value="0">Desactivados</option>
+                                    <option value="1">Activados</option>
+                                </select>
+                                <input type="text" v-model="buscarEliminar" @keyup.enter="listarDispositivosEliminar(1)" class="form-control" placeholder="Texto a buscar">
+                                <button type="button" @click="listarDispositivosEliminar(1)" class="btn btn-primary">
+                                    <i class="fa fa-search"></i> Buscar
+                                </button>
+                                <button v-if="selectedDispositivos.length > 0" type="button" @click="eliminarDispositivosSeleccionados" class="btn btn-danger">
+                                    <i class="fa fa-trash"></i> Eliminar ({{ selectedDispositivos.length }})
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="align-middle mb-0 table table-borderless table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">
+                                                <input type="checkbox" :checked="todosDispositivosVisiblesSeleccionados" @change="toggleSeleccionDispositivosVisibles">
+                                            </th>
+                                            <th class="text-center">Imagen</th>
+                                            <th class="text-center">Categoría</th>
+                                            <th class="text-center">Descripción</th>
+                                            <th class="text-center">Estado</th>
+                                            <th class="text-center">Asignación</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody v-if="arrayDispositivoEliminar.length > 0">
+                                        <tr v-for="dispositivo in arrayDispositivoEliminar" :key="dispositivo.id">
+                                            <td class="text-center"><input type="checkbox" :value="dispositivo.id" v-model="selectedDispositivos"></td>
+                                            <td class="text-center"><img class="rounded-circle" :src="dispositivo.imagen ? '/imagenes/dispositivos/' + dispositivo.imagen : '/imagenes/dispositivos/producto.png'" width="50" height="50"></td>
+                                            <td class="text-center">{{ dispositivo.ncategoria }}<br><strong>{{ dispositivo.codigo }}</strong></td>
+                                            <td class="text-center" v-text="dispositivo.descripcion"></td>
+                                            <td class="text-center" v-text="dispositivo.nestado"></td>
+                                            <td class="text-center">
+                                                <div v-if="dispositivo.condicion == 1">
+                                                    <span class="badge bg-success">Asignado</span><br>
+                                                    <span class="badge bg-info" style="color: white;">{{ dispositivo.asignado }}</span>
+                                                </div>
+                                                <span v-else class="badge bg-danger">No Asignado</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody v-else>
+                                        <tr>
+                                            <td colspan="6" class="text-center"><i class="fa fa-info-circle"></i> No hay dispositivos para eliminar</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="d-block text-center card-footer">
+                                <nav style="display:flex; justify-content:center;">
+                                    <ul class="pagination">
+                                        <li class="page-item" v-if="paginationEliminar.current_page > 1">
+                                            <a class="page-link" href="#" @click.prevent="cambiarPaginaEliminarDispositivos(paginationEliminar.current_page - 1)">Ant</a>
+                                        </li>
+                                        <li class="page-item" v-for="page in pagesNumberEliminar" :key="page" :class="[page == paginationEliminar.current_page ? 'active' : '']">
+                                            <a class="page-link" href="#" @click.prevent="cambiarPaginaEliminarDispositivos(page)" v-text="page"></a>
+                                        </li>
+                                        <li class="page-item" v-if="paginationEliminar.current_page < paginationEliminar.last_page">
+                                            <a class="page-link" href="#" @click.prevent="cambiarPaginaEliminarDispositivos(paginationEliminar.current_page + 1)">Sig</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="modal-footer" style="place-content: center;">
+                            <button type="button" @click="cerrarModalEliminarDispositivos()" class="btn btn-secondary">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div ref="modalDetalle" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-lg" style="margin-top: 5% !important;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <i class="zmdi zmdi-washing-machine"></i>
+                            <h4 class="modal-title">Detalle del Dispositivo</h4>
+                            <button type="button" @click="cerrarModalDetalle()" style="margin: 0;" class="btn-close" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="table-responsive">
+                                <table style="text-align: center;" class="align-middle mb-0 table table-borderless table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Imagen</th>
+                                            <th>Categoría</th>
+                                            <th>Marca</th>
+                                            <th>Modelo</th>
+                                            <th>Serie</th>
+                                            <th>Color</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody v-if="arrayDispositivoDetalle.length">
+                                        <tr v-for="dispositivo in arrayDispositivoDetalle" :key="dispositivo.id">
+                                            <td><img class="rounded-circle" :src="dispositivo.imagen ? '/imagenes/dispositivos/' + dispositivo.imagen : '/imagenes/dispositivos/producto.png'" width="90" height="90" style="cursor: pointer;" @click="abrirImagenGrande(dispositivo.imagen ? '/imagenes/dispositivos/' + dispositivo.imagen : '/imagenes/dispositivos/producto.png')"></td>
+                                            <td v-text="dispositivo.ncategoria"></td>
+                                            <td v-text="dispositivo.marca"></td>
+                                            <td v-text="dispositivo.modelo"></td>
+                                            <td v-text="dispositivo.serial"></td>
+                                            <td v-text="dispositivo.color"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="table-responsive mt-3">
+                                <table style="text-align: center;" class="align-middle mb-0 table table-borderless table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha Compra</th>
+                                            <th>Estado</th>
+                                            <th>Asignado a</th>
+                                            <th>Área</th>
+                                            <th>Fecha Asignación</th>
+                                            <th>Fecha Próximo Mantenimiento</th>
+                                            <th>Fecha Registro</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody v-if="arrayDispositivoDetalle.length">
+                                        <tr v-for="dispositivo in arrayDispositivoDetalle" :key="dispositivo.id">
+                                            <td v-text="dispositivo.fecha_compra"></td>
+                                            <td v-text="dispositivo.nestado"></td>
+                                            <td v-text="dispositivo.asignado ? dispositivo.asignado : 'Sin Asignar'"></td>
+                                            <td v-text="dispositivo.area ? dispositivo.area : 'Sin Asignar'"></td>
+                                            <td v-text="dispositivo.fecha_asignacion ? dispositivo.fecha_asignacion : 'Sin Asignar'"></td>
+                                            <td style="color: red;" v-text="dispositivo.fecha_mantenimiento_proximo ? dispositivo.fecha_mantenimiento_proximo : 'Sin Fecha de Mantenimiento'"></td>
+                                            <td v-text="formatDate(dispositivo.created_at)"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="table-responsive mt-3">
+                                <table style="text-align: center;" class="align-middle mb-0 table table-borderless table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Descripción</th>
+                                            <th>IP Red</th>
+                                            <th>Código QR</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody v-if="arrayDispositivoDetalle.length">
+                                        <tr v-for="dispositivo in arrayDispositivoDetalle" :key="dispositivo.id">
+                                            <td v-text="dispositivo.descripcion"></td>
+                                            <td v-text="dispositivo.ipred"></td>
+                                            <td>
+                                                <img v-if="dispositivo.codigoQR" :src="dispositivo.codigoQR" width="90" height="90" style="border-radius: 0px;">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="modal-footer" style="place-content: center;">
+                            <button type="button" @click="cerrarModalDetalle()" class="btn btn-primary">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div ref="modalImagenGrande" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-lg" style="margin-top: 5% !important;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">Imagen del Dispositivo</h4>
+                            <button type="button" @click="cerrarImagenGrande()" style="margin: 0;" class="btn-close" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body text-center">
+                            <img :src="imagenGrande" class="img-fluid" style="max-height: 75vh;" @error="imagenGrande = '/imagenes/dispositivos/producto.png'">
+                        </div>
+                        <div class="modal-footer" style="place-content: center;">
+                            <button type="button" @click="cerrarImagenGrande()" class="btn btn-primary">Cerrar imagen</button>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div ref="modalrep" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-lg" style="margin-top: 5% !important;">
@@ -477,7 +671,7 @@
                                             </legend>
                                         </div>
                                         <div class="col-md-6">
-                                            <legend class="text-condensedLight2"><i class="zmdi zmdi-border-color"></i> &nbsp; Fecha Mantenimiento:
+                                            <legend class="text-condensedLight2"><i class="zmdi zmdi-border-color"></i> &nbsp; Próximo Mantenimiento (Opcional):
                                             <input type="date" v-model="fecha_mantenimiento_proximo" class="form-control">
                                         </legend>
                                         </div>                                   
@@ -691,7 +885,7 @@
                                 </div>
                                 </div>
                                 <div class="form-group d-flex flex-column align-items-center text-center">
-                                <div style="margin-top: 2%;margin-right: 0.8%;margin-bottom: 0.8%;margin-left: 0.8%;width: -webkit-fill-available;padding: 1%;border: ridge;"><label style="font-weight: bold;font-size: larger;">Fecha Próximo Mantenimiento</label></div>
+                                <div style="margin-top: 2%;margin-right: 0.8%;margin-bottom: 0.8%;margin-left: 0.8%;width: -webkit-fill-available;padding: 1%;border: ridge;"><label style="font-weight: bold;font-size: larger;">Fecha Próximo Mantenimiento (Opcional)</label></div>
                                 <div style="width: -webkit-fill-available;" class="d-flex justify-content-center gap-3">
                                     <div style="margin-bottom: 1.5%; width: 50%" class="form-check form-check-inline custom-checkbox">
                                     <input type="date" v-model="fecha_mantenimiento_proximo" class="form-control" style="text-align: center;">
@@ -755,7 +949,11 @@
                 fecha_asignacion : '',
                 imagenmin:'',
                 imagen:'',
+                imagenGrande: '/imagenes/dispositivos/producto.png',
                 arrayDispositivo : [],
+                arrayDispositivoDetalle : [],
+                arrayDispositivoEliminar: [],
+                selectedDispositivos: [],
                 arrayDispositivoPrint : [],
                 listado: 1,
                 tituloModal : '',
@@ -770,11 +968,22 @@
                     'from' : 0,
                     'to' : 0,
                 },
+                paginationEliminar : {
+                    'total' : 0,
+                    'current_page' : 0,
+                    'per_page' : 0,
+                    'last_page' : 0,
+                    'from' : 0,
+                    'to' : 0,
+                },
                 arrayCategoria :[],
                 arrayEstado :[],
                 arrayPersona :[],
                 offset : 3,
                 buscar : '',
+                buscarEliminar : '',
+                condicionEliminar : '',
+                estadoEliminar : '',
                 fecha_mantenimiento_proximo : '',
                 blinkOn: false,
                 cantidadParpadeantes: 0,
@@ -896,6 +1105,33 @@
                 }
                 return this.arrayDispositivo;
             },
+            todosDispositivosVisiblesSeleccionados() {
+                return this.arrayDispositivoEliminar.length > 0 && this.arrayDispositivoEliminar.every(dispositivo =>
+                    this.selectedDispositivos.includes(dispositivo.id)
+                );
+            },
+            pagesNumberEliminar: function() {
+                if(!this.paginationEliminar.to) {
+                    return [];
+                }
+                
+                var from = this.paginationEliminar.current_page - this.offset; 
+                if(from < 1) {
+                    from = 1;
+                }
+
+                var to = from + (this.offset * 2); 
+                if(to >= this.paginationEliminar.last_page){
+                    to = this.paginationEliminar.last_page;
+                }  
+
+                var pagesArray = [];
+                while(from <= to) {
+                    pagesArray.push(from);
+                    from++;
+                }
+                return pagesArray;             
+            },
             codigoCompleto() {
                 const base = this.codigo || '';
                 if (!base) return '';
@@ -966,6 +1202,138 @@
         },
 
         methods : {
+            numeroRegistro(index) {
+                return (this.pagination.from || 1) + index;
+            },
+            abrirModalEliminarDispositivos() {
+                const modalEliminar = this.$refs.modalEliminarDispositivos;
+                document.body.appendChild(modalEliminar);
+                modalEliminar.classList.add('mostrar');
+                this.buscarEliminar = this.buscar;
+                this.condicionEliminar = this.condicion;
+                this.estadoEliminar = this.estado;
+                this.listarDispositivosEliminar(1);
+            },
+            cerrarModalEliminarDispositivos() {
+                const modalEliminar = this.$refs.modalEliminarDispositivos;
+                modalEliminar.classList.remove('mostrar');
+                this.arrayDispositivoEliminar = [];
+                this.selectedDispositivos = [];
+            },
+            listarDispositivosEliminar(page) {
+                let url = '/dispositivo?page=' + page + '&buscar=' + encodeURIComponent(this.buscarEliminar || '') + '&condicion=' + encodeURIComponent(this.condicionEliminar || '') + '&estado=' + encodeURIComponent(this.estadoEliminar || '');
+                axios.get(url).then((response) => {
+                    let respuesta = response.data;
+                    this.arrayDispositivoEliminar = respuesta.dispositivos.data;
+                    this.paginationEliminar = respuesta.pagination;
+                    this.selectedDispositivos = [];
+                }).catch((error) => {
+                    console.log(error);
+                });
+            },
+            cambiarPaginaEliminarDispositivos(page) {
+                this.paginationEliminar.current_page = page;
+                this.listarDispositivosEliminar(page);
+            },
+            toggleSeleccionDispositivosVisibles() {
+                const idsVisibles = this.arrayDispositivoEliminar.map(dispositivo => dispositivo.id);
+
+                if (this.todosDispositivosVisiblesSeleccionados) {
+                    this.selectedDispositivos = this.selectedDispositivos.filter(id => !idsVisibles.includes(id));
+                    return;
+                }
+
+                idsVisibles.forEach(id => {
+                    if (!this.selectedDispositivos.includes(id)) {
+                        this.selectedDispositivos.push(id);
+                    }
+                });
+            },
+            formatearListaEquiposEliminar(equipos) {
+                if (!equipos || equipos.length === 0) {
+                    return '';
+                }
+
+                return '<ul style="text-align:left; margin: 8px 0 0 18px; padding: 0;">' +
+                    equipos.map((equipo) => {
+                        const descripcion = equipo.descripcion ? ' - ' + equipo.descripcion : '';
+                        return '<li><strong>' + equipo.codigo + '</strong>' + descripcion + '</li>';
+                    }).join('') +
+                    '</ul>';
+            },
+            eliminarDispositivosSeleccionados() {
+                if (this.selectedDispositivos.length === 0) {
+                    return;
+                }
+
+                axios.post('/dispositivo/verificar-eliminacion-multiple', {
+                    ids: this.selectedDispositivos
+                }).then((response) => {
+                    const data = response.data;
+                    let html = '';
+
+                    if (data.total_eliminar > 0) {
+                        html += '<p><strong>Se eliminarán ' + data.total_eliminar + ' equipo(s):</strong></p>';
+                        html += this.formatearListaEquiposEliminar(data.eliminar);
+                    }
+
+                    if (data.total_bloqueados > 0) {
+                        html += '<p style="margin-top: 12px; color: #dc3545;"><strong>' + data.total_bloqueados + ' equipo(s) no se eliminarán</strong> (tienen mantenimientos registrados):</p>';
+                        html += this.formatearListaEquiposEliminar(data.bloqueados);
+                    }
+
+                    if (data.total_eliminar === 0) {
+                        Swal.fire({
+                            title: 'Atención',
+                            html: html,
+                            icon: 'warning',
+                            confirmButtonText: 'Entendido'
+                        });
+                        return;
+                    }
+
+                    html += '<p style="margin-top: 14px;">¿Desea continuar con la eliminación?</p>';
+
+                    Swal.fire({
+                        title: 'Confirmar eliminación',
+                        html: html,
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Continuar',
+                        cancelButtonText: 'Cancelar',
+                        width: 650
+                    }).then((result) => {
+                        if (!result.isConfirmed) return;
+
+                        axios.delete('/dispositivo/eliminar-multiple', {
+                            data: { ids: data.ids_eliminar }
+                        }).then((deleteResponse) => {
+                            this.selectedDispositivos = [];
+                            this.listarDispositivo(this.pagination.current_page, this.buscar, this.condicion, this.estado);
+                            this.listarDispositivosEliminar(this.paginationEliminar.current_page || 1);
+
+                            let mensajeFinal = deleteResponse.data.message || 'Dispositivos eliminados correctamente.';
+                            if (data.total_bloqueados > 0) {
+                                mensajeFinal += ' ' + data.total_bloqueados + ' equipo(s) no se eliminaron por tener mantenimientos.';
+                            }
+
+                            Swal.fire('Eliminado', mensajeFinal, 'success');
+                        }).catch((error) => {
+                            let mensaje = 'No se pudieron eliminar los dispositivos.';
+                            if (error.response && error.response.data && error.response.data.message) {
+                                mensaje = error.response.data.message;
+                            }
+                            Swal.fire('Error', mensaje, 'error');
+                        });
+                    });
+                }).catch((error) => {
+                    let mensaje = 'No se pudo verificar la eliminación de los dispositivos.';
+                    if (error.response && error.response.data && error.response.data.message) {
+                        mensaje = error.response.data.message;
+                    }
+                    Swal.fire('Error', mensaje, 'error');
+                });
+            },
             activar(id) {
                 Swal.fire({
                     title: '¿Estás seguro?',
@@ -1196,16 +1564,6 @@
                         icon: 'error',
                         title: 'Error!',
                         text: 'Debe ingresar las recomendaciones',
-                        confirmButtonText: 'Entendido'
-                    });
-                    return;
-                }
-
-                if (!this.fecha_mantenimiento_proximo) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error!',
-                        text: 'Debe seleccionar la fecha del próximo mantenimiento',
                         confirmButtonText: 'Entendido'
                     });
                     return;
@@ -1555,7 +1913,7 @@
                     }
                 });
                 
-                const url = `/dispositivo/pdf?buscar=${buscar}&condicion=${condicion}&estado=${estado}&mantenimiento=${this.filtroMantenimiento}`;
+                const url = `/dispositivo/pdf?buscar=${encodeURIComponent(buscar || '')}&condicion=${encodeURIComponent(condicion || '')}&estado=${encodeURIComponent(estado || '')}&mantenimiento=${this.filtroMantenimiento}`;
                 
                 axios.get(url, { responseType: 'blob' })
                     .then(response => {
@@ -1612,9 +1970,8 @@
 
                verDispositivo(id){
                 let me=this;
-                me.listado=2;
-
-               var arrayDispositivo=[];
+                me.arrayDispositivoDetalle = [];
+                var arrayDispositivo=[];
                 var url= '/dispositivo/obtenerCabecera?id=' + id;
 
                 axios.get(url).then(function (response) {
@@ -1636,12 +1993,34 @@
                 axios.get(url).then(function (response) {
                     console.log(response);
                     var respuesta= response.data;
-                    me.arrayDispositivo = respuesta.dispositivos;
+                    me.arrayDispositivoDetalle = respuesta.dispositivos;
+                    me.openModalDetalle();
 
                 })
                 .catch(function (error) {
                     console.log(error);
                 });
+            },
+            openModalDetalle() {
+                const modalDetalle = this.$refs.modalDetalle;
+                document.body.appendChild(modalDetalle);
+                modalDetalle.classList.add('mostrar');
+            },
+            cerrarModalDetalle() {
+                const modalDetalle = this.$refs.modalDetalle;
+                modalDetalle.classList.remove('mostrar');
+                this.arrayDispositivoDetalle = [];
+            },
+            abrirImagenGrande(imagen) {
+                this.imagenGrande = imagen || '/imagenes/dispositivos/producto.png';
+                const modalImagenGrande = this.$refs.modalImagenGrande;
+                document.body.appendChild(modalImagenGrande);
+                modalImagenGrande.classList.add('mostrar');
+            },
+            cerrarImagenGrande() {
+                const modalImagenGrande = this.$refs.modalImagenGrande;
+                modalImagenGrande.classList.remove('mostrar');
+                this.imagenGrande = '/imagenes/dispositivos/producto.png';
             },
 
             obtimage(e){
@@ -1659,7 +2038,7 @@
             },
             listarDispositivo(page, buscar, condicion, estado) {
                 let me = this;
-                let url = '/dispositivo?page=' + page + '&buscar=' + buscar + '&condicion=' + condicion + '&estado=' + estado;
+                let url = '/dispositivo?page=' + page + '&buscar=' + encodeURIComponent(buscar || '') + '&condicion=' + encodeURIComponent(condicion || '') + '&estado=' + encodeURIComponent(estado || '');
                 
                 // Si estamos filtrando por mantenimiento, agregamos el parámetro
                 if (this.filtroMantenimiento) {
@@ -1670,6 +2049,7 @@
                     var respuesta = response.data;
                     me.arrayDispositivo = respuesta.dispositivos.data;
                     me.pagination = respuesta.pagination;
+                    me.selectedDispositivos = [];
                 })
                 .catch(function (error) {
                     console.log(error);
@@ -1677,7 +2057,7 @@
             },
             listarDispositivoPrint(buscarprint){
                 let me=this;
-                var url= '/dispositivo/print?buscarprint='+ buscarprint;
+                var url= '/dispositivo/print?buscarprint='+ encodeURIComponent(buscarprint || '');
                 axios.get(url).then(function (response) {
                     var respuesta= response.data;
                     me.arrayDispositivoPrint = respuesta.dispositivos.data;

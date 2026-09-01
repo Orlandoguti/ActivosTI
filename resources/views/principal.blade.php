@@ -44,7 +44,10 @@
 
         <!-- /Fin del contenido principal -->
     </div>
-    <script src="{{ asset('js/app.js') }}" async></script>
+    @php
+        $appJsVersion = file_exists(public_path('js/app.js')) ? filemtime(public_path('js/app.js')) : time();
+    @endphp
+    <script src="{{ asset('js/app.js') }}?v={{ $appJsVersion }}"></script>
 
 </body>
 

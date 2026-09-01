@@ -44,6 +44,12 @@
             <template v-if="menu==21">
             <boleta-activos></boleta-activos>
             </template>
+            <template v-if="menu==22">
+            <importacion-activos></importacion-activos>
+            </template>
+            <template v-if="menu==23">
+            <backups></backups>
+            </template>
 
             @elseif (Auth::user()->idrol == 2)
 

@@ -87,7 +87,7 @@
         </tr>
         <tr>
             <td style="font-weight: bold;">Fecha del mantenimiento</td>
-            <td colspan="9">{{ $mantenimiento->fecha_mantenimiento ?? '' }}</td>
+            <td colspan="9">{{ $mantenimiento->fecha_mantenimiento ? date('Y-m-d', strtotime($mantenimiento->fecha_mantenimiento)) : '' }}</td>
         </tr>
         <tr>
             <td style="font-weight: bold;">Responsable TI</td>
@@ -95,11 +95,11 @@
         </tr>
         <tr>
             <td style="font-weight: bold;">Área del usuario</td>
-            <td colspan="9">{{ $mantenimiento->idpersona ? ($mantenimiento->area ?? 'Sin área asignada') : 'Dispositivo no asignado' }}</td>
+            <td colspan="9">{{ $mantenimiento->idusuario_mantenimiento ? ($mantenimiento->area ?? 'Sin área asignada') : 'Dispositivo no asignado' }}</td>
         </tr>
         <tr>
             <td style="font-weight: bold;">Usuario del equipo</td>
-            <td colspan="9">{{ $mantenimiento->idpersona ? ($mantenimiento->usuario ?? 'Sin usuario asignado') : 'Dispositivo no asignado' }}</td>
+            <td colspan="9">{{ $mantenimiento->idusuario_mantenimiento ? ($mantenimiento->usuario ?? 'Sin usuario asignado') : 'Dispositivo no asignado' }}</td>
         </tr>
         <tr>
             <td style="font-weight: bold;">Tipo de mantenimiento</td>

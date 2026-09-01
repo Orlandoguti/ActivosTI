@@ -56,7 +56,7 @@
     <table>
         <thead>
             <tr>
-                <th>ID</th>
+                <th>Nø</th>
                 <th>Dispositivo</th>
                 <th>Tipo</th>
                 <th>Fecha</th>
@@ -71,14 +71,14 @@
             ?>    
             @foreach($mantenimientos as $mantenimiento)
             <tr>
-                <td>{{ $mantenimiento->id }}</td>
+                <td>{{ $contador }}</td>
                 <td>
                     <strong>{{ $mantenimiento->asignado }}</strong><br>
                     {{ $mantenimiento->codigo }} - {{ $mantenimiento->modelo }}
                 </td>
                 <td>{{ $mantenimiento->tipo_mantenimiento }}</td>
-                <td>{{ $mantenimiento->fecha_mantenimiento }}</td>
-                <td>{{ $mantenimiento->fecha_mantenimiento_proximo }}</td>
+                <td>{{ $mantenimiento->fecha_mantenimiento ? date('Y-m-d', strtotime($mantenimiento->fecha_mantenimiento)) : '' }}</td>
+                <td>{{ $mantenimiento->fecha_mantenimiento_proximo ? date('Y-m-d', strtotime($mantenimiento->fecha_mantenimiento_proximo)) : '' }}</td>
                 <td>{{ $mantenimiento->estado_final }}</td>
             </tr>
                 <?php $contador++; // Incrementamos el contador en cada iteraci¨®n ?>

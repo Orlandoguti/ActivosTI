@@ -60536,13 +60536,124 @@ __webpack_require__.r(__webpack_exports__);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
-function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : String(i); }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -60989,16 +61100,23 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   data: function data() {
-    return _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty({
+    var _ref;
+    return _ref = {
       loadingPdf: false,
       wasValidated: false,
       codigoExiste: false,
       validandoCodigo: false,
       editandoId: null,
+      editando: false,
+      codigoOriginal: '',
+      articulo_id: null,
+      todosLosCodigos: [],
       id: '',
       codigoQR: null,
       activo: '',
       idpersona: null,
+      idestado: 0,
+      denominacion: '',
       codigo: '',
       descripcion: '',
       fecha_compra: '',
@@ -61006,21 +61124,31 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       imagenmin: '',
       imagen: '',
       arrayAccesorio: [],
+      arrayAccesorioEliminar: [],
+      selectedAccesorios: [],
       arrayPersona: [],
+      arrayEstado: [],
       arrayDispositivoPrint: [],
       selectedDevices: [],
       listado: 1,
       modal: null,
       modalrep: null,
       modalprint: null
-    }, "modalrep", 0), "tituloModal", ''), "tipoAccion", 0), "errorArticulo", 0), "errorMostrarMsjArticulo", []), "pagination", {
+    }, _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_ref, "modalrep", 0), "tituloModal", ''), "tipoAccion", 0), "errorArticulo", 0), "errorMostrarMsjArticulo", []), "pagination", {
       'total': 0,
       'current_page': 0,
       'per_page': 0,
       'last_page': 0,
       'from': 0,
       'to': 0
-    }), "arrayCategoria", []), "offset", 3), "buscar", ''), "condicion", '');
+    }), "paginationEliminar", {
+      'total': 0,
+      'current_page': 0,
+      'per_page': 0,
+      'last_page': 0,
+      'from': 0,
+      'to': 0
+    }), "arrayCategoria", []), "offset", 3), "buscar", ''), _defineProperty(_defineProperty(_defineProperty(_ref, "buscarEliminar", ''), "condicion", ''), "condicionEliminar", '');
   },
   computed: {
     imagenm: function imagenm() {
@@ -61048,16 +61176,150 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         from++;
       }
       return pagesArray;
+    },
+    todosAccesoriosVisiblesSeleccionados: function todosAccesoriosVisiblesSeleccionados() {
+      var _this = this;
+      return this.arrayAccesorioEliminar.length > 0 && this.arrayAccesorioEliminar.every(function (accesorio) {
+        return _this.selectedAccesorios.includes(accesorio.id);
+      });
+    },
+    pagesNumberEliminar: function pagesNumberEliminar() {
+      if (!this.paginationEliminar.to) {
+        return [];
+      }
+      var from = this.paginationEliminar.current_page - this.offset;
+      if (from < 1) {
+        from = 1;
+      }
+      var to = from + this.offset * 2;
+      if (to >= this.paginationEliminar.last_page) {
+        to = this.paginationEliminar.last_page;
+      }
+      var pagesArray = [];
+      while (from <= to) {
+        pagesArray.push(from);
+        from++;
+      }
+      return pagesArray;
+    },
+    codigoCompleto: function codigoCompleto() {
+      var _this2 = this;
+      var base = this.codigo || '';
+      if (!base) return '';
+
+      // Si estamos editando, verificar si la base del código no ha cambiado
+      if (this.editando && this.codigoOriginal) {
+        // Extraer la base del código original (CAT-DEN)
+        var partesOriginal = this.codigoOriginal.split('-');
+        if (partesOriginal.length >= 2) {
+          var baseOriginal = "".concat(partesOriginal[0], "-").concat(partesOriginal[1]);
+
+          // Si la base no ha cambiado, mantener el código original
+          if (base === baseOriginal) {
+            // Verificar si el código original sigue siendo único
+            var codigoOriginalExiste = this.arrayAccesorio.some(function (a) {
+              return a.id !== _this2.articulo_id && a.codigo === _this2.codigoOriginal;
+            });
+
+            // Si el código original es único, lo mantenemos
+            if (!codigoOriginalExiste) {
+              return this.codigoOriginal;
+            }
+          }
+        }
+      }
+
+      // Obtener los 2 primeros dígitos de la hora actual
+      var ahora = new Date();
+      var horas = String(ahora.getHours()).padStart(2, '0');
+      var horaCode = horas.substring(0, 2);
+
+      // Excluye el accesorio actual (si se está editando) para no contarlo como usado
+      var otrosAccesorios = this.editando ? this.arrayAccesorio.filter(function (a) {
+        return a.id !== _this2.articulo_id;
+      }) : this.arrayAccesorio;
+
+      // Filtra los accesorios con el mismo código base (CAT-DEN)
+      // Solo buscar códigos que tengan el formato correcto: CAT-DEN-##-HH
+      var usados = otrosAccesorios.filter(function (a) {
+        if (!a.codigo || !a.codigo.startsWith(base + '-')) return false;
+        // Verificar que tenga el formato correcto (al menos 4 partes: CAT-DEN-##-HH)
+        var partes = a.codigo.split('-');
+        return partes.length >= 4;
+      });
+
+      // Si tenemos todos los códigos cargados, usarlos para verificar duplicados
+      if (this.todosLosCodigos.length > 0) {
+        var codigosBD = this.todosLosCodigos.filter(function (codigo) {
+          if (!codigo.startsWith(base + '-')) return false;
+          if (_this2.editando && codigo === _this2.codigoOriginal) return false;
+          // Verificar formato correcto
+          var partes = codigo.split('-');
+          return partes.length >= 4;
+        });
+        // Combinar con los códigos de la página actual
+        var codigosCombinados = _toConsumableArray(new Set([].concat(_toConsumableArray(usados.map(function (a) {
+          return a.codigo;
+        })), _toConsumableArray(codigosBD))));
+        usados = codigosCombinados.map(function (codigo) {
+          return {
+            codigo: codigo
+          };
+        });
+      }
+
+      // Buscar el siguiente número disponible
+      var siguiente = 1;
+      if (usados.length > 0) {
+        var numeros = usados.map(function (a) {
+          // Formato esperado: CAT-DEN-##-HH
+          var partes = a.codigo.split('-');
+          if (partes.length >= 3) {
+            var num = parseInt(partes[2], 10);
+            // Solo considerar números válidos
+            if (!isNaN(num) && num > 0) {
+              return num;
+            }
+          }
+          return null;
+        }).filter(function (n) {
+          return n !== null;
+        });
+
+        // Encontrar el siguiente número disponible
+        while (numeros.includes(siguiente)) {
+          siguiente++;
+        }
+      }
+
+      // Formato: CAT-DEN-##-HH
+      // Ejemplo: AD-SI-01-16
+      var codigoFinal = "".concat(base, "-").concat(String(siguiente).padStart(2, '0'), "-").concat(horaCode);
+      return codigoFinal;
     }
   },
-  watch: _defineProperty({
+  watch: {
+    activo: function activo(newVal) {
+      this.actualizarCodigo();
+    },
+    denominacion: function denominacion(newVal) {
+      this.actualizarCodigo();
+    },
+    codigoCompleto: {
+      handler: function handler(newVal) {
+        // Validar código en tiempo real (sin actualizar this.codigo para evitar bucle infinito)
+        if (newVal && newVal.length > 0) {
+          this.verificarCodigoExistente(newVal);
+        }
+      },
+      debounce: 500
+    },
     codigo: 'generarCodigoQR',
     fecha_compra: 'generarCodigoQR',
     fecha_garantia: 'generarCodigoQR',
     ncategoria: 'generarCodigoQR',
     arrayAccesorio: {
       deep: true,
-      // Observar cambios profundos en el array
       handler: function handler() {
         // Cuando el array cambie, actualizar los códigos QR
         this.arrayAccesorio.forEach(function (accesorio) {
@@ -61066,15 +61328,116 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         });
       }
     }
-  }, "codigo", {
-    handler: function handler(newVal) {
-      if (newVal && newVal.length > 0) {
-        this.verificarCodigoExistente(newVal);
-      }
-    },
-    debounce: 500 // Esperar 500ms después de que el usuario deje de escribir
-  }),
+  },
   methods: {
+    abrirModalEliminarAccesorios: function abrirModalEliminarAccesorios() {
+      var modalEliminar = this.$refs.modalEliminarAccesorios;
+      document.body.appendChild(modalEliminar);
+      modalEliminar.classList.add('mostrar');
+      this.buscarEliminar = this.buscar;
+      this.condicionEliminar = this.condicion;
+      this.listarAccesoriosEliminar(1);
+    },
+    cerrarModalEliminarAccesorios: function cerrarModalEliminarAccesorios() {
+      var modalEliminar = this.$refs.modalEliminarAccesorios;
+      modalEliminar.classList.remove('mostrar');
+      this.arrayAccesorioEliminar = [];
+      this.selectedAccesorios = [];
+    },
+    listarAccesoriosEliminar: function listarAccesoriosEliminar(page) {
+      var _this3 = this;
+      var url = '/accesorio?page=' + page + '&buscar=' + this.buscarEliminar + '&condicion=' + this.condicionEliminar;
+      axios.get(url).then(function (response) {
+        var respuesta = response.data;
+        _this3.arrayAccesorioEliminar = respuesta.accesorios.data;
+        _this3.paginationEliminar = respuesta.pagination;
+        _this3.selectedAccesorios = [];
+      })["catch"](function (error) {
+        console.log(error);
+      });
+    },
+    cambiarPaginaEliminarAccesorios: function cambiarPaginaEliminarAccesorios(page) {
+      this.paginationEliminar.current_page = page;
+      this.listarAccesoriosEliminar(page);
+    },
+    toggleSeleccionAccesoriosVisibles: function toggleSeleccionAccesoriosVisibles() {
+      var _this4 = this;
+      var idsVisibles = this.arrayAccesorioEliminar.map(function (accesorio) {
+        return accesorio.id;
+      });
+      if (this.todosAccesoriosVisiblesSeleccionados) {
+        this.selectedAccesorios = this.selectedAccesorios.filter(function (id) {
+          return !idsVisibles.includes(id);
+        });
+        return;
+      }
+      idsVisibles.forEach(function (id) {
+        if (!_this4.selectedAccesorios.includes(id)) {
+          _this4.selectedAccesorios.push(id);
+        }
+      });
+    },
+    eliminarAccesoriosSeleccionados: function eliminarAccesoriosSeleccionados() {
+      var _this5 = this;
+      if (this.selectedAccesorios.length === 0) {
+        return;
+      }
+      Swal.fire({
+        title: '¿Eliminar accesorios seleccionados?',
+        text: 'Se eliminarán los registros y sus imágenes de la carpeta.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Sí, eliminar',
+        cancelButtonText: 'Cancelar'
+      }).then(function (result) {
+        if (!result.isConfirmed) return;
+        axios["delete"]('/accesorio/eliminar-multiple', {
+          data: {
+            ids: _this5.selectedAccesorios
+          }
+        }).then(function (response) {
+          _this5.selectedAccesorios = [];
+          _this5.listarAccesorio(_this5.pagination.current_page, _this5.buscar, _this5.condicion);
+          _this5.listarAccesoriosEliminar(_this5.paginationEliminar.current_page || 1);
+          Swal.fire('Eliminado', response.data.message || 'Accesorios eliminados correctamente.', 'success');
+        })["catch"](function (error) {
+          var mensaje = 'No se pudieron eliminar los accesorios.';
+          if (error.response && error.response.data && error.response.data.message) {
+            mensaje = error.response.data.message;
+          }
+          Swal.fire('Error', mensaje, 'error');
+        });
+      });
+    },
+    actualizarCodigo: function actualizarCodigo() {
+      var _this6 = this;
+      // Obtener las primeras dos letras de la categoría
+      var categoriaSeleccionada = this.arrayCategoria.find(function (c) {
+        return c.id === _this6.activo;
+      });
+      var categoriaCode = categoriaSeleccionada ? categoriaSeleccionada.nombre.slice(0, 2).toUpperCase() : '';
+
+      // Obtener las primeras dos letras de la denominación
+      var denominacionCode = this.denominacion && this.denominacion.slice(0, 2).toUpperCase() || '';
+      if (!categoriaCode || !denominacionCode) {
+        this.codigo = '';
+        return;
+      }
+
+      // Generar solo la base del código (CAT-DEN)
+      // El número secuencial y hora se agregarán en codigoCompleto
+      this.codigo = "".concat(categoriaCode, "-").concat(denominacionCode);
+    },
+    cargarTodosLosCodigos: function cargarTodosLosCodigos() {
+      var me = this;
+      axios.get('/accesorio/todos-los-codigos').then(function (response) {
+        me.todosLosCodigos = response.data.codigos || [];
+        console.log('Códigos cargados:', me.todosLosCodigos);
+      })["catch"](function (error) {
+        console.log('Error al cargar códigos:', error);
+        me.todosLosCodigos = [];
+      });
+    },
     formatDate: function formatDate(date) {
       return moment__WEBPACK_IMPORTED_MODULE_0___default()(date).format('YYYY-MM-DD HH:mm:ss'); // El formato que prefieras
     },
@@ -61083,7 +61446,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.imprimirEtiquetas();
     },
     imprimirEtiquetas: function imprimirEtiquetas() {
-      var _this = this;
+      var _this7 = this;
       var dispositivosParaImprimir = this.selectedDevices;
 
       // Promesa para cargar una imagen
@@ -61156,7 +61519,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
         // Cerrar el modal después de la impresión utilizando el evento onafterprint
         printWindow.onafterprint = function () {
-          _this.cerrarModalprint(); // Llamar a la función que cierra el modal
+          _this7.cerrarModalprint(); // Llamar a la función que cierra el modal
         };
       })["catch"](function (error) {
         console.error("Error al cargar imágenes:", error);
@@ -61185,10 +61548,10 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       modalrep.classList.add('mostrar'); // Mostrarlo con la clase 'mostrar'
     },
     GenerarPdf: function GenerarPdf(buscar, condicion) {
-      var _this2 = this;
+      var _this8 = this;
       this.loadingPdf = true;
       this.$nextTick(function () {
-        var modal = _this2.$refs.modalLoading;
+        var modal = _this8.$refs.modalLoading;
         if (modal) {
           document.body.appendChild(modal);
           modal.classList.add('mostrar');
@@ -61206,12 +61569,12 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       })["catch"](function (error) {
         console.error('Error al generar el PDF:', error);
       })["finally"](function () {
-        var modal = _this2.$refs.modalLoading;
+        var modal = _this8.$refs.modalLoading;
         if (modal && modal.parentNode === document.body) {
           modal.classList.remove('mostrar');
           document.body.removeChild(modal);
         }
-        _this2.loadingPdf = false;
+        _this8.loadingPdf = false;
       });
     },
     generarCodigoQR: function generarCodigoQR() {
@@ -61230,10 +61593,10 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.cargarImagen(file);
     },
     cargarImagen: function cargarImagen(file) {
-      var _this3 = this;
+      var _this9 = this;
       var reader = new FileReader();
       reader.onload = function (e) {
-        _this3.imagenmin = e.target.result;
+        _this9.imagenmin = e.target.result;
       };
       reader.readAsDataURL(file);
     },
@@ -61255,6 +61618,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         var respuesta = response.data;
         me.arrayAccesorio = respuesta.accesorios.data;
         me.pagination = respuesta.pagination;
+        me.selectedAccesorios = [];
       })["catch"](function (error) {
         console.log(error);
       });
@@ -61266,6 +61630,17 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         //console.log(response);
         var respuesta = response.data;
         me.arrayCategoria = respuesta.categorias;
+      })["catch"](function (error) {
+        console.log(error);
+      });
+    },
+    selectEstado: function selectEstado() {
+      var me = this;
+      var url = '/estado/selectEstado';
+      axios.get(url).then(function (response) {
+        //console.log(response);
+        var respuesta = response.data;
+        me.arrayEstado = respuesta.estados;
       })["catch"](function (error) {
         console.log(error);
       });
@@ -61289,10 +61664,10 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       me.listarAccesorio(page, buscar, condicion);
     },
     registrarAccesorio: function registrarAccesorio() {
-      var _this4 = this;
+      var _this10 = this;
       this.wasValidated = true;
       // Validar campos requeridos
-      if (!this.campoValido(this.activo) || !this.campoValido(this.codigo) || !this.campoValido(this.fecha_compra) || !this.campoValido(this.descripcion)) {
+      if (!this.campoValido(this.activo) || !this.campoValido(this.denominacion) || !this.campoValido(this.codigoCompleto) || !this.campoValido(this.fecha_compra) || !this.campoValido(this.descripcion)) {
         Swal.fire({
           icon: 'warning',
           title: 'Campos Requeridos',
@@ -61329,14 +61704,16 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         reverseButtons: true
       }).then(function (result) {
         if (result.isConfirmed) {
-          var me = _this4;
+          var me = _this10;
           var formData = new FormData();
-          formData.append('activo', _this4.activo);
-          formData.append('codigo', _this4.codigo);
-          formData.append('descripcion', _this4.descripcion);
-          formData.append('fecha_compra', _this4.fecha_compra);
-          formData.append('fecha_garantia', _this4.fecha_garantia);
-          formData.append('imagen', _this4.imagen);
+          formData.append('activo', _this10.activo);
+          formData.append('idestado', _this10.idestado);
+          formData.append('codigo', _this10.codigoCompleto || _this10.codigo);
+          formData.append('denominacion', _this10.denominacion);
+          formData.append('descripcion', _this10.descripcion);
+          formData.append('fecha_compra', _this10.fecha_compra);
+          formData.append('fecha_garantia', _this10.fecha_garantia);
+          formData.append('imagen', _this10.imagen);
           axios.post('/accesorio/registrar', formData).then(function (response) {
             me.cerrarModal();
             me.listarAccesorio(1, '', 'codigo');
@@ -61367,7 +61744,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       });
     },
     asignarAccesorio: function asignarAccesorio() {
-      var _this5 = this;
+      var _this11 = this;
       var swalWithBootstrapButtons = Swal.mixin({
         customClass: {
           confirmButton: 'btn2 btn-success',
@@ -61385,10 +61762,10 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         reverseButtons: true
       }).then(function (result) {
         if (result.isConfirmed) {
-          var me = _this5;
+          var me = _this11;
           var formData = new FormData();
-          formData.append('id', _this5.id);
-          formData.append('idpersona', _this5.idpersona);
+          formData.append('id', _this11.id);
+          formData.append('idpersona', _this11.idpersona);
           axios.post('/accesorio/asignar', formData).then(function (response) {
             me.cerrarModalrep();
             Swal.fire('Asignado!', 'El Accesorio ha sido asignado con éxito.', 'success');
@@ -61405,11 +61782,11 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       return valor && valor.toString().trim().length > 0;
     },
     actualizarAccesorio: function actualizarAccesorio() {
-      var _this6 = this;
+      var _this12 = this;
       this.wasValidated = true;
 
       // Validar campos requeridos
-      if (!this.campoValido(this.activo) || !this.campoValido(this.codigo) || !this.campoValido(this.fecha_compra) || !this.campoValido(this.descripcion)) {
+      if (!this.campoValido(this.activo) || !this.campoValido(this.denominacion) || !this.campoValido(this.codigoCompleto) || !this.campoValido(this.fecha_compra) || !this.campoValido(this.descripcion)) {
         Swal.fire({
           icon: 'warning',
           title: 'Campos Requeridos',
@@ -61446,15 +61823,17 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         reverseButtons: true
       }).then(function (result) {
         if (result.isConfirmed) {
-          var me = _this6;
+          var me = _this12;
           var formData = new FormData();
-          formData.append('id', _this6.editandoId);
-          formData.append('activo', _this6.activo);
-          formData.append('fecha_compra', _this6.fecha_compra);
-          formData.append('fecha_garantia', _this6.fecha_garantia);
-          formData.append('codigo', _this6.codigo);
-          formData.append('descripcion', _this6.descripcion);
-          formData.append('imagen', _this6.imagen);
+          formData.append('id', _this12.editandoId);
+          formData.append('activo', _this12.activo);
+          formData.append('idestado', _this12.idestado);
+          formData.append('fecha_compra', _this12.fecha_compra);
+          formData.append('fecha_garantia', _this12.fecha_garantia);
+          formData.append('codigo', _this12.codigoCompleto || _this12.codigo);
+          formData.append('denominacion', _this12.denominacion);
+          formData.append('descripcion', _this12.descripcion);
+          formData.append('imagen', _this12.imagen);
           axios.post('/accesorio/actualizar', formData).then(function (response) {
             me.cerrarModal();
             me.listarAccesorio(pagination.current_page, '', 'codigo');
@@ -61488,7 +61867,10 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       modal.classList.remove('mostrar');
       this.tituloModal = '';
       this.activo = '';
+      this.idestado = 0;
+      this.denominacion = '';
       this.codigo = '';
+      this.codigoOriginal = '';
       this.fecha_compra = '';
       this.fecha_garantia = '';
       this.descripcion = '';
@@ -61499,6 +61881,8 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.codigoExiste = false;
       this.validandoCodigo = false;
       this.editandoId = null;
+      this.editando = false;
+      this.articulo_id = null;
       this.errorMostrarMsjArticulo = [];
       if (this.$refs.fileInput) {
         this.$refs.fileInput.value = '';
@@ -61562,6 +61946,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         case "accesorio":
           {
             this.selectCategoria();
+            this.selectEstado();
             switch (accion) {
               case 'registrar':
                 {
@@ -61569,27 +61954,47 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
                   this.tituloModal = 'Registrar Accesorio';
                   this.codigo = '';
                   this.activo = '';
+                  this.idestado = 0;
+                  this.denominacion = '';
                   this.imagen = '';
                   this.imagenmin = '/imagenes/accesorios/producto.png';
                   this.exp = '0';
                   this.tipoAccion = 1;
+                  this.editando = false;
+
+                  // Cargar todos los códigos de la BD para verificar duplicados al registrar
+                  this.cargarTodosLosCodigos();
+                  if (this.$refs.fileInput) {
+                    this.$refs.fileInput.value = '';
+                  }
                   break;
                 }
               case 'actualizar':
                 {
                   //console.log(data);
+                  this.editando = true;
                   this.openModal();
                   this.tituloModal = 'Actualizar Accesorio';
                   this.tipoAccion = 2;
+
+                  // Cargar todos los códigos de la BD para verificar duplicados
+                  this.cargarTodosLosCodigos();
+
+                  // Asignar todos los datos, incluido el 'articulo_id', antes de manipular el código
+                  this.articulo_id = data['id'];
                   this.editandoId = data['id'];
                   this.activo = data['idcategoria'];
+                  this.idestado = data['idestado'] || 0;
+                  this.denominacion = data['denominacion'] || '';
                   this.fecha_compra = data['fecha_compra'];
                   this.fecha_garantia = data['fecha_garantia'];
-                  this.codigo = data['codigo'];
                   this.descripcion = data['descripcion'];
                   this.imagen = data['imagen'];
                   this.imagenmin = data['imagen'] ? '/imagenes/accesorios/' + data['imagen'] : '/imagenes/accesorios/producto.png';
                   this.exp = '1';
+
+                  // Preservar el código original para que codigoCompleto pueda validarlo
+                  this.codigoOriginal = data['codigo'];
                   break;
                 }
             }
@@ -61597,7 +62002,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       }
     },
     verificarCodigoExistente: function verificarCodigoExistente(codigo) {
-      var _this7 = this;
+      var _this13 = this;
       if (!codigo || codigo.trim().length === 0) {
         this.codigoExiste = false;
         this.validandoCodigo = false;
@@ -61619,22 +62024,22 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       // Puedes hacer una solicitud a tu servidor para verificar el código
       // Aquí se asume que el servidor tiene una ruta para verificar el código
       axios.post('/accesorio/verificar-codigo', datos).then(function (response) {
-        _this7.validandoCodigo = false;
+        _this13.validandoCodigo = false;
         if (response.data.existe) {
-          _this7.codigoExiste = true;
-          _this7.errorArticulo = 1;
-          _this7.errorMostrarMsjArticulo = ['El código del accesorio ya existe en el sistema.'];
+          _this13.codigoExiste = true;
+          _this13.errorArticulo = 1;
+          _this13.errorMostrarMsjArticulo = ['El código del accesorio ya existe en el sistema.'];
         } else {
-          _this7.codigoExiste = false;
-          _this7.errorArticulo = 0;
-          _this7.errorMostrarMsjArticulo = [];
+          _this13.codigoExiste = false;
+          _this13.errorArticulo = 0;
+          _this13.errorMostrarMsjArticulo = [];
         }
       })["catch"](function (error) {
         console.error('Error al verificar el código:', error);
-        _this7.validandoCodigo = false;
-        _this7.codigoExiste = false;
-        _this7.errorArticulo = 0;
-        _this7.errorMostrarMsjArticulo = [];
+        _this13.validandoCodigo = false;
+        _this13.codigoExiste = false;
+        _this13.errorArticulo = 0;
+        _this13.errorMostrarMsjArticulo = [];
       });
     }
   },
@@ -62174,6 +62579,457 @@ __webpack_require__.r(__webpack_exports__);
     this.selectPersona();
     this.listarDispositivo(1, this.buscar);
     this.listarAccesorio(1, this.buscar);
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Backups.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Backups.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  data: function data() {
+    return {
+      listado: 1,
+      buscar: '',
+      buscarUsuario: '',
+      arrayBackup: [],
+      arrayUsuario: [],
+      detalleBackup: null,
+      detalleUsuarios: [],
+      pagination: {
+        total: 0,
+        current_page: 0,
+        per_page: 0,
+        last_page: 0,
+        from: 0,
+        to: 0
+      },
+      offset: 3,
+      fecha_backup: '',
+      tipo_backup: 'COMPLETO',
+      mediosAlmacenamiento: ['LOCAL', 'NAS', 'DISCO EXTERNO', 'ONEDRIVE', 'GOOGLE DRIVE', 'SERVIDOR'],
+      rutasSugeridas: ['C:\\Backups', '\\\\Servidor\\Backups', '\\\\NAS\\Backups', 'D:\\Backups'],
+      medio_almacenamiento: '',
+      ruta_ubicacion: '',
+      observaciones: '',
+      usuarios: [],
+      guardando: false
+    };
+  },
+  computed: {
+    isActived: function isActived() {
+      return this.pagination.current_page;
+    },
+    pagesNumber: function pagesNumber() {
+      if (!this.pagination.to) {
+        return [];
+      }
+      var from = this.pagination.current_page - this.offset;
+      if (from < 1) {
+        from = 1;
+      }
+      var to = from + this.offset * 2;
+      if (to >= this.pagination.last_page) {
+        to = this.pagination.last_page;
+      }
+      var pagesArray = [];
+      while (from <= to) {
+        pagesArray.push(from);
+        from++;
+      }
+      return pagesArray;
+    },
+    usuariosFiltrados: function usuariosFiltrados() {
+      var buscar = this.buscarUsuario.toLowerCase();
+      if (!buscar) {
+        return this.arrayUsuario;
+      }
+      return this.arrayUsuario.filter(function (usuario) {
+        return (usuario.nombre || '').toLowerCase().indexOf(buscar) !== -1 || (usuario.cargo || '').toLowerCase().indexOf(buscar) !== -1 || (usuario.area || '').toLowerCase().indexOf(buscar) !== -1 || (usuario.email || '').toLowerCase().indexOf(buscar) !== -1 || (usuario.interno || '').toLowerCase().indexOf(buscar) !== -1;
+      });
+    }
+  },
+  methods: {
+    listarBackup: function listarBackup(page, buscar) {
+      var _this = this;
+      var url = '/backup?page=' + page + '&buscar=' + buscar;
+      axios.get(url).then(function (response) {
+        var respuesta = response.data;
+        _this.arrayBackup = respuesta.backups.data;
+        _this.pagination = respuesta.pagination;
+      });
+    },
+    cargarUsuarios: function cargarUsuarios() {
+      var _this2 = this;
+      axios.get('/backup/usuarios').then(function (response) {
+        _this2.arrayUsuario = response.data.usuarios;
+      });
+    },
+    cambiarPagina: function cambiarPagina(page, buscar) {
+      this.pagination.current_page = page;
+      this.listarBackup(page, buscar);
+    },
+    abrirFormulario: function abrirFormulario() {
+      this.limpiarFormulario();
+      this.listado = 2;
+    },
+    cerrarFormulario: function cerrarFormulario() {
+      this.listado = 1;
+      this.listarBackup(1, this.buscar);
+    },
+    limpiarFormulario: function limpiarFormulario() {
+      this.fecha_backup = new Date().toISOString().slice(0, 10);
+      this.tipo_backup = 'COMPLETO';
+      this.medio_almacenamiento = '';
+      this.ruta_ubicacion = '';
+      this.observaciones = '';
+      this.usuarios = [];
+      this.buscarUsuario = '';
+    },
+    seleccionarTodosFiltrados: function seleccionarTodosFiltrados() {
+      var _this3 = this;
+      this.usuariosFiltrados.forEach(function (usuario) {
+        if (_this3.usuarios.indexOf(usuario.id) === -1) {
+          _this3.usuarios.push(usuario.id);
+        }
+      });
+    },
+    limpiarSeleccion: function limpiarSeleccion() {
+      this.usuarios = [];
+    },
+    registrarBackup: function registrarBackup() {
+      var _this4 = this;
+      if (!this.fecha_backup || !this.medio_almacenamiento || !this.ruta_ubicacion) {
+        Swal.fire('Campos requeridos', 'Ingrese fecha, medio de almacenamiento y ruta/carpeta para generar el CSV.', 'warning');
+        return;
+      }
+      if (this.tipo_backup === 'MANUAL' && this.usuarios.length === 0) {
+        Swal.fire('Seleccione usuarios', 'El backup manual necesita al menos un usuario.', 'warning');
+        return;
+      }
+      this.guardando = true;
+      axios.post('/backup/registrar', {
+        fecha_backup: this.fecha_backup,
+        tipo_backup: this.tipo_backup,
+        medio_almacenamiento: this.medio_almacenamiento,
+        ruta_ubicacion: this.ruta_ubicacion,
+        observaciones: this.observaciones,
+        usuarios: this.usuarios
+      }).then(function () {
+        _this4.guardando = false;
+        Swal.fire('Backup registrado', 'El archivo CSV fue generado y guardado correctamente.', 'success');
+        _this4.cerrarFormulario();
+      })["catch"](function (error) {
+        _this4.guardando = false;
+        var mensaje = 'No se pudo registrar el backup.';
+        if (error.response && error.response.data && error.response.data.message) {
+          mensaje = error.response.data.message;
+        }
+        if (error.response && error.response.data && error.response.data.errors) {
+          mensaje = Object.values(error.response.data.errors).map(function (errorCampo) {
+            return errorCampo.join(' ');
+          }).join(' ');
+        }
+        Swal.fire('Error', mensaje, 'error');
+      });
+    },
+    verDetalle: function verDetalle(id) {
+      var _this5 = this;
+      axios.get('/backup/detalle/' + id).then(function (response) {
+        _this5.detalleBackup = response.data.backup;
+        _this5.detalleUsuarios = response.data.usuarios;
+      });
+    },
+    cerrarDetalle: function cerrarDetalle() {
+      this.detalleBackup = null;
+      this.detalleUsuarios = [];
+    },
+    claseEstado: function claseEstado(estado) {
+      if (estado === 'CORRECTO') {
+        return 'badge bg-success';
+      }
+      if (estado === 'ERROR') {
+        return 'badge bg-danger';
+      }
+      return 'badge bg-warning';
+    }
+  },
+  mounted: function mounted() {
+    this.listarBackup(1, this.buscar);
+    this.cargarUsuarios();
+    this.limpiarFormulario();
   }
 });
 
@@ -65014,6 +65870,200 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -65047,7 +66097,11 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       fecha_asignacion: '',
       imagenmin: '',
       imagen: '',
+      imagenGrande: '/imagenes/dispositivos/producto.png',
       arrayDispositivo: [],
+      arrayDispositivoDetalle: [],
+      arrayDispositivoEliminar: [],
+      selectedDispositivos: [],
       arrayDispositivoPrint: [],
       listado: 1,
       tituloModal: '',
@@ -65062,11 +66116,22 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         'from': 0,
         'to': 0
       },
+      paginationEliminar: {
+        'total': 0,
+        'current_page': 0,
+        'per_page': 0,
+        'last_page': 0,
+        'from': 0,
+        'to': 0
+      },
       arrayCategoria: [],
       arrayEstado: [],
       arrayPersona: [],
       offset: 3,
       buscar: '',
+      buscarEliminar: '',
+      condicionEliminar: '',
+      estadoEliminar: '',
       fecha_mantenimiento_proximo: '',
       blinkOn: false,
       cantidadParpadeantes: 0,
@@ -65180,8 +66245,33 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       }
       return this.arrayDispositivo;
     },
-    codigoCompleto: function codigoCompleto() {
+    todosDispositivosVisiblesSeleccionados: function todosDispositivosVisiblesSeleccionados() {
       var _this2 = this;
+      return this.arrayDispositivoEliminar.length > 0 && this.arrayDispositivoEliminar.every(function (dispositivo) {
+        return _this2.selectedDispositivos.includes(dispositivo.id);
+      });
+    },
+    pagesNumberEliminar: function pagesNumberEliminar() {
+      if (!this.paginationEliminar.to) {
+        return [];
+      }
+      var from = this.paginationEliminar.current_page - this.offset;
+      if (from < 1) {
+        from = 1;
+      }
+      var to = from + this.offset * 2;
+      if (to >= this.paginationEliminar.last_page) {
+        to = this.paginationEliminar.last_page;
+      }
+      var pagesArray = [];
+      while (from <= to) {
+        pagesArray.push(from);
+        from++;
+      }
+      return pagesArray;
+    },
+    codigoCompleto: function codigoCompleto() {
+      var _this3 = this;
       var base = this.codigo || '';
       if (!base) return '';
 
@@ -65194,7 +66284,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         if (base === baseOriginal) {
           // Verificar si el código original sigue siendo único
           var codigoOriginalExiste = this.arrayDispositivo.some(function (d) {
-            return d.id !== _this2.articulo_id && d.codigo === _this2.codigoOriginal;
+            return d.id !== _this3.articulo_id && d.codigo === _this3.codigoOriginal;
           });
 
           // Si el código original es único, lo mantenemos
@@ -65207,7 +66297,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
       // Excluye el dispositivo actual (si se está editando) para no contarlo como usado
       var otrosDispositivos = this.editando ? this.arrayDispositivo.filter(function (d) {
-        return d.id !== _this2.articulo_id;
+        return d.id !== _this3.articulo_id;
       }) : this.arrayDispositivo;
 
       // Filtra los dispositivos con el mismo código base y sufijo
@@ -65218,7 +66308,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       // Si tenemos todos los códigos cargados, usarlos para verificar duplicados
       if (this.todosLosCodigos.length > 0) {
         var codigosBD = this.todosLosCodigos.filter(function (codigo) {
-          return codigo.startsWith(base + '-') && (_this2.editando ? codigo !== _this2.codigoOriginal : true);
+          return codigo.startsWith(base + '-') && (_this3.editando ? codigo !== _this3.codigoOriginal : true);
         });
         // Combinar con los códigos de la página actual
         var codigosCombinados = _toConsumableArray(new Set([].concat(_toConsumableArray(usados.map(function (d) {
@@ -65255,8 +66345,135 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     }
   },
   methods: {
+    numeroRegistro: function numeroRegistro(index) {
+      return (this.pagination.from || 1) + index;
+    },
+    abrirModalEliminarDispositivos: function abrirModalEliminarDispositivos() {
+      var modalEliminar = this.$refs.modalEliminarDispositivos;
+      document.body.appendChild(modalEliminar);
+      modalEliminar.classList.add('mostrar');
+      this.buscarEliminar = this.buscar;
+      this.condicionEliminar = this.condicion;
+      this.estadoEliminar = this.estado;
+      this.listarDispositivosEliminar(1);
+    },
+    cerrarModalEliminarDispositivos: function cerrarModalEliminarDispositivos() {
+      var modalEliminar = this.$refs.modalEliminarDispositivos;
+      modalEliminar.classList.remove('mostrar');
+      this.arrayDispositivoEliminar = [];
+      this.selectedDispositivos = [];
+    },
+    listarDispositivosEliminar: function listarDispositivosEliminar(page) {
+      var _this4 = this;
+      var url = '/dispositivo?page=' + page + '&buscar=' + encodeURIComponent(this.buscarEliminar || '') + '&condicion=' + encodeURIComponent(this.condicionEliminar || '') + '&estado=' + encodeURIComponent(this.estadoEliminar || '');
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get(url).then(function (response) {
+        var respuesta = response.data;
+        _this4.arrayDispositivoEliminar = respuesta.dispositivos.data;
+        _this4.paginationEliminar = respuesta.pagination;
+        _this4.selectedDispositivos = [];
+      })["catch"](function (error) {
+        console.log(error);
+      });
+    },
+    cambiarPaginaEliminarDispositivos: function cambiarPaginaEliminarDispositivos(page) {
+      this.paginationEliminar.current_page = page;
+      this.listarDispositivosEliminar(page);
+    },
+    toggleSeleccionDispositivosVisibles: function toggleSeleccionDispositivosVisibles() {
+      var _this5 = this;
+      var idsVisibles = this.arrayDispositivoEliminar.map(function (dispositivo) {
+        return dispositivo.id;
+      });
+      if (this.todosDispositivosVisiblesSeleccionados) {
+        this.selectedDispositivos = this.selectedDispositivos.filter(function (id) {
+          return !idsVisibles.includes(id);
+        });
+        return;
+      }
+      idsVisibles.forEach(function (id) {
+        if (!_this5.selectedDispositivos.includes(id)) {
+          _this5.selectedDispositivos.push(id);
+        }
+      });
+    },
+    formatearListaEquiposEliminar: function formatearListaEquiposEliminar(equipos) {
+      if (!equipos || equipos.length === 0) {
+        return '';
+      }
+      return '<ul style="text-align:left; margin: 8px 0 0 18px; padding: 0;">' + equipos.map(function (equipo) {
+        var descripcion = equipo.descripcion ? ' - ' + equipo.descripcion : '';
+        return '<li><strong>' + equipo.codigo + '</strong>' + descripcion + '</li>';
+      }).join('') + '</ul>';
+    },
+    eliminarDispositivosSeleccionados: function eliminarDispositivosSeleccionados() {
+      var _this6 = this;
+      if (this.selectedDispositivos.length === 0) {
+        return;
+      }
+      axios__WEBPACK_IMPORTED_MODULE_0___default().post('/dispositivo/verificar-eliminacion-multiple', {
+        ids: this.selectedDispositivos
+      }).then(function (response) {
+        var data = response.data;
+        var html = '';
+        if (data.total_eliminar > 0) {
+          html += '<p><strong>Se eliminarán ' + data.total_eliminar + ' equipo(s):</strong></p>';
+          html += _this6.formatearListaEquiposEliminar(data.eliminar);
+        }
+        if (data.total_bloqueados > 0) {
+          html += '<p style="margin-top: 12px; color: #dc3545;"><strong>' + data.total_bloqueados + ' equipo(s) no se eliminarán</strong> (tienen mantenimientos registrados):</p>';
+          html += _this6.formatearListaEquiposEliminar(data.bloqueados);
+        }
+        if (data.total_eliminar === 0) {
+          Swal.fire({
+            title: 'Atención',
+            html: html,
+            icon: 'warning',
+            confirmButtonText: 'Entendido'
+          });
+          return;
+        }
+        html += '<p style="margin-top: 14px;">¿Desea continuar con la eliminación?</p>';
+        Swal.fire({
+          title: 'Confirmar eliminación',
+          html: html,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Continuar',
+          cancelButtonText: 'Cancelar',
+          width: 650
+        }).then(function (result) {
+          if (!result.isConfirmed) return;
+          axios__WEBPACK_IMPORTED_MODULE_0___default()["delete"]('/dispositivo/eliminar-multiple', {
+            data: {
+              ids: data.ids_eliminar
+            }
+          }).then(function (deleteResponse) {
+            _this6.selectedDispositivos = [];
+            _this6.listarDispositivo(_this6.pagination.current_page, _this6.buscar, _this6.condicion, _this6.estado);
+            _this6.listarDispositivosEliminar(_this6.paginationEliminar.current_page || 1);
+            var mensajeFinal = deleteResponse.data.message || 'Dispositivos eliminados correctamente.';
+            if (data.total_bloqueados > 0) {
+              mensajeFinal += ' ' + data.total_bloqueados + ' equipo(s) no se eliminaron por tener mantenimientos.';
+            }
+            Swal.fire('Eliminado', mensajeFinal, 'success');
+          })["catch"](function (error) {
+            var mensaje = 'No se pudieron eliminar los dispositivos.';
+            if (error.response && error.response.data && error.response.data.message) {
+              mensaje = error.response.data.message;
+            }
+            Swal.fire('Error', mensaje, 'error');
+          });
+        });
+      })["catch"](function (error) {
+        var mensaje = 'No se pudo verificar la eliminación de los dispositivos.';
+        if (error.response && error.response.data && error.response.data.message) {
+          mensaje = error.response.data.message;
+        }
+        Swal.fire('Error', mensaje, 'error');
+      });
+    },
     activar: function activar(id) {
-      var _this3 = this;
+      var _this7 = this;
       Swal.fire({
         title: '¿Estás seguro?',
         text: 'Esta acción activará el dispositivo',
@@ -65275,12 +66492,12 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
               text: 'El dispositivo ha sido activado con éxito.',
               confirmButtonText: 'Entendido'
             });
-            _this3.listarDispositivo(_this3.pagination.current_page, _this3.buscar, _this3.condicion, _this3.estado);
+            _this7.listarDispositivo(_this7.pagination.current_page, _this7.buscar, _this7.condicion, _this7.estado);
             if (window.actualizarAlertaMantenimiento) {
               window.actualizarAlertaMantenimiento();
             }
-            _this3.actualizarConteoParpadeantes();
-            _this3.cargarEstadisticas();
+            _this7.actualizarConteoParpadeantes();
+            _this7.cargarEstadisticas();
           })["catch"](function (error) {
             var _error$response;
             console.error('Error al activar el dispositivo:', error);
@@ -65295,7 +66512,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       });
     },
     desactivar: function desactivar(id) {
-      var _this4 = this;
+      var _this8 = this;
       Swal.fire({
         title: '¿Estás seguro?',
         text: 'Esta acción desactivará el dispositivo',
@@ -65314,12 +66531,12 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
               text: 'El dispositivo ha sido desactivado con éxito.',
               confirmButtonText: 'Entendido'
             });
-            _this4.listarDispositivo(_this4.pagination.current_page, _this4.buscar, _this4.condicion, _this4.estado);
+            _this8.listarDispositivo(_this8.pagination.current_page, _this8.buscar, _this8.condicion, _this8.estado);
             if (window.actualizarAlertaMantenimiento) {
               window.actualizarAlertaMantenimiento();
             }
-            _this4.actualizarConteoParpadeantes();
-            _this4.cargarEstadisticas();
+            _this8.actualizarConteoParpadeantes();
+            _this8.cargarEstadisticas();
           })["catch"](function (error) {
             var _error$response2;
             console.error('Error al desactivar el dispositivo:', error);
@@ -65430,7 +66647,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.confirmarRegistro();
     },
     confirmarRegistro: function confirmarRegistro() {
-      var _this5 = this;
+      var _this9 = this;
       if (!this.estadoInicial) {
         Swal.fire({
           icon: 'error',
@@ -65477,21 +66694,12 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         });
         return;
       }
-      if (!this.fecha_mantenimiento_proximo) {
-        Swal.fire({
-          icon: 'error',
-          title: 'Error!',
-          text: 'Debe seleccionar la fecha del próximo mantenimiento',
-          confirmButtonText: 'Entendido'
-        });
-        return;
-      }
 
       // Si hay datos de repuesto en los campos individuales, agrégalos al arrayRepuestos antes de guardar
       if (this.cdato2 && (this.otrocdato2 || this.otrocdato3 || this.otrocdato4)) {
         // Evita duplicados si ya existe uno igual
         var existe = this.arrayRepuestos.some(function (r) {
-          return r.componente === _this5.otrocdato2 && r.detalle_codigo === _this5.otrocdato3 && r.estado_componente === _this5.otrocdato4;
+          return r.componente === _this9.otrocdato2 && r.detalle_codigo === _this9.otrocdato3 && r.estado_componente === _this9.otrocdato4;
         });
         if (!existe) {
           this.arrayRepuestos.push({
@@ -65520,20 +66728,20 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         reverseButtons: true
       }).then(function (result) {
         if (result.isConfirmed) {
-          var me = _this5;
+          var me = _this9;
           var mantenimientoData = {
-            'iddispositivo': _this5.dispositivoSeleccionado,
-            'idusuario': _this5.idusuario,
+            'iddispositivo': _this9.dispositivoSeleccionado,
+            'idusuario': _this9.idusuario,
             'tipo_mantenimiento': tipoMantenimiento,
-            'estado_inicial': _this5.estadoInicial,
-            'mantenimiento_preventivo': _this5.mdato1 || _this5.mdato2 || _this5.mdato3 || _this5.mdato4 || _this5.mdato5 || _this5.mdato6 || _this5.mdato7 && _this5.otromdato7 ? JSON.stringify(_this5.getMantenimientoPreventivo()) : null,
-            'mantenimiento_correctivo': _this5.cdato1 || _this5.cdato2 || _this5.cdato3 || _this5.cdato4 || _this5.cdato5 || _this5.cdato6 || _this5.cdato7 && _this5.otrocdato7 ? JSON.stringify(_this5.getMantenimientoCorrectivo()) : null,
-            'observaciones_tecnicas': _this5.observaciones,
-            'recomendaciones': _this5.recomendaciones,
-            'estado_final': _this5.estadoFinal,
-            'fecha_mantenimiento_proximo': _this5.fecha_mantenimiento_proximo,
+            'estado_inicial': _this9.estadoInicial,
+            'mantenimiento_preventivo': _this9.mdato1 || _this9.mdato2 || _this9.mdato3 || _this9.mdato4 || _this9.mdato5 || _this9.mdato6 || _this9.mdato7 && _this9.otromdato7 ? JSON.stringify(_this9.getMantenimientoPreventivo()) : null,
+            'mantenimiento_correctivo': _this9.cdato1 || _this9.cdato2 || _this9.cdato3 || _this9.cdato4 || _this9.cdato5 || _this9.cdato6 || _this9.cdato7 && _this9.otrocdato7 ? JSON.stringify(_this9.getMantenimientoCorrectivo()) : null,
+            'observaciones_tecnicas': _this9.observaciones,
+            'recomendaciones': _this9.recomendaciones,
+            'estado_final': _this9.estadoFinal,
+            'fecha_mantenimiento_proximo': _this9.fecha_mantenimiento_proximo,
             'estado': 1,
-            'repuestos': JSON.stringify(_this5.arrayRepuestos)
+            'repuestos': JSON.stringify(_this9.arrayRepuestos)
           };
           axios__WEBPACK_IMPORTED_MODULE_0___default().post('/mantenimiento/registrar', mantenimientoData).then(function (response) {
             console.log('Respuesta completa:', response.data);
@@ -65680,10 +66888,10 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.pasoActual++;
     },
     actualizarCodigo: function actualizarCodigo() {
-      var _this6 = this;
+      var _this10 = this;
       // Asegurarse de que los valores no sean undefined o null
       var categoriaSeleccionada = this.arrayCategoria.find(function (c) {
-        return c.id === _this6.idcategoria;
+        return c.id === _this10.idcategoria;
       });
       // Extraer las primeras dos letras de la categoria seleccionada
       var categoriaCode = categoriaSeleccionada ? categoriaSeleccionada.nombre.slice(0, 2).toUpperCase() : '';
@@ -65714,7 +66922,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.imprimirEtiquetas();
     },
     imprimirEtiquetas: function imprimirEtiquetas() {
-      var _this7 = this;
+      var _this11 = this;
       var dispositivosParaImprimir = this.selectedDevices;
 
       // Promesa para cargar una imagen
@@ -65787,7 +66995,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
         // Cerrar el modal después de la impresión utilizando el evento onafterprint
         printWindow.onafterprint = function () {
-          _this7.cerrarModalprint(); // Llamar a la función que cierra el modal
+          _this11.cerrarModalprint(); // Llamar a la función que cierra el modal
         };
       })["catch"](function (error) {
         console.error("Error al cargar imágenes:", error);
@@ -65818,16 +67026,16 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.listarDispositivoPrint(this.buscarprint = ''); // Mostrarlo con la clase 'mostrar'
     },
     GenerarPdf: function GenerarPdf(buscar, condicion, estado) {
-      var _this8 = this;
+      var _this12 = this;
       this.loadingPdf = true;
       this.$nextTick(function () {
-        var modal = _this8.$refs.modalLoading;
+        var modal = _this12.$refs.modalLoading;
         if (modal) {
           document.body.appendChild(modal);
           modal.classList.add('mostrar');
         }
       });
-      var url = "/dispositivo/pdf?buscar=".concat(buscar, "&condicion=").concat(condicion, "&estado=").concat(estado, "&mantenimiento=").concat(this.filtroMantenimiento);
+      var url = "/dispositivo/pdf?buscar=".concat(encodeURIComponent(buscar || ''), "&condicion=").concat(encodeURIComponent(condicion || ''), "&estado=").concat(encodeURIComponent(estado || ''), "&mantenimiento=").concat(this.filtroMantenimiento);
       axios__WEBPACK_IMPORTED_MODULE_0___default().get(url, {
         responseType: 'blob'
       }).then(function (response) {
@@ -65839,12 +67047,12 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       })["catch"](function (error) {
         console.error('Error al generar el PDF:', error);
       })["finally"](function () {
-        var modal = _this8.$refs.modalLoading;
+        var modal = _this12.$refs.modalLoading;
         if (modal && modal.parentNode === document.body) {
           modal.classList.remove('mostrar');
           document.body.removeChild(modal);
         }
-        _this8.loadingPdf = false;
+        _this12.loadingPdf = false;
       });
     },
     selectPersona: function selectPersona() {
@@ -65879,7 +67087,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     },
     verDispositivo: function verDispositivo(id) {
       var me = this;
-      me.listado = 2;
+      me.arrayDispositivoDetalle = [];
       var arrayDispositivo = [];
       var url = '/dispositivo/obtenerCabecera?id=' + id;
       axios__WEBPACK_IMPORTED_MODULE_0___default().get(url).then(function (response) {
@@ -65897,10 +67105,32 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       axios__WEBPACK_IMPORTED_MODULE_0___default().get(url).then(function (response) {
         console.log(response);
         var respuesta = response.data;
-        me.arrayDispositivo = respuesta.dispositivos;
+        me.arrayDispositivoDetalle = respuesta.dispositivos;
+        me.openModalDetalle();
       })["catch"](function (error) {
         console.log(error);
       });
+    },
+    openModalDetalle: function openModalDetalle() {
+      var modalDetalle = this.$refs.modalDetalle;
+      document.body.appendChild(modalDetalle);
+      modalDetalle.classList.add('mostrar');
+    },
+    cerrarModalDetalle: function cerrarModalDetalle() {
+      var modalDetalle = this.$refs.modalDetalle;
+      modalDetalle.classList.remove('mostrar');
+      this.arrayDispositivoDetalle = [];
+    },
+    abrirImagenGrande: function abrirImagenGrande(imagen) {
+      this.imagenGrande = imagen || '/imagenes/dispositivos/producto.png';
+      var modalImagenGrande = this.$refs.modalImagenGrande;
+      document.body.appendChild(modalImagenGrande);
+      modalImagenGrande.classList.add('mostrar');
+    },
+    cerrarImagenGrande: function cerrarImagenGrande() {
+      var modalImagenGrande = this.$refs.modalImagenGrande;
+      modalImagenGrande.classList.remove('mostrar');
+      this.imagenGrande = '/imagenes/dispositivos/producto.png';
     },
     obtimage: function obtimage(e) {
       var file = e.target.files[0];
@@ -65908,16 +67138,16 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.cargarImagen(file);
     },
     cargarImagen: function cargarImagen(file) {
-      var _this9 = this;
+      var _this13 = this;
       var reader = new FileReader();
       reader.onload = function (e) {
-        _this9.imagenmin = e.target.result;
+        _this13.imagenmin = e.target.result;
       };
       reader.readAsDataURL(file);
     },
     listarDispositivo: function listarDispositivo(page, buscar, condicion, estado) {
       var me = this;
-      var url = '/dispositivo?page=' + page + '&buscar=' + buscar + '&condicion=' + condicion + '&estado=' + estado;
+      var url = '/dispositivo?page=' + page + '&buscar=' + encodeURIComponent(buscar || '') + '&condicion=' + encodeURIComponent(condicion || '') + '&estado=' + encodeURIComponent(estado || '');
 
       // Si estamos filtrando por mantenimiento, agregamos el parámetro
       if (this.filtroMantenimiento) {
@@ -65927,13 +67157,14 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         var respuesta = response.data;
         me.arrayDispositivo = respuesta.dispositivos.data;
         me.pagination = respuesta.pagination;
+        me.selectedDispositivos = [];
       })["catch"](function (error) {
         console.log(error);
       });
     },
     listarDispositivoPrint: function listarDispositivoPrint(buscarprint) {
       var me = this;
-      var url = '/dispositivo/print?buscarprint=' + buscarprint;
+      var url = '/dispositivo/print?buscarprint=' + encodeURIComponent(buscarprint || '');
       axios__WEBPACK_IMPORTED_MODULE_0___default().get(url).then(function (response) {
         var respuesta = response.data;
         me.arrayDispositivoPrint = respuesta.dispositivos.data;
@@ -65972,7 +67203,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       me.listarDispositivo(page, buscar, condicion, estado);
     },
     registrarDispositivo: function registrarDispositivo() {
-      var _this10 = this;
+      var _this14 = this;
       // Activar validación
       this.wasValidated = true;
 
@@ -66003,22 +67234,22 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         reverseButtons: true
       }).then(function (result) {
         if (result.isConfirmed) {
-          _this10.loadingGuardar = true;
-          var me = _this10;
+          _this14.loadingGuardar = true;
+          var me = _this14;
           var formData = new FormData();
-          formData.append('idcategoria', _this10.idcategoria);
-          formData.append('idestado', _this10.idestado);
-          formData.append('fecha_mantenimiento_proximo', _this10.fecha_mantenimiento_proximo);
-          formData.append('marca', _this10.marca);
-          formData.append('modelo', _this10.modelo);
-          formData.append('serial', _this10.serial);
-          formData.append('color', _this10.color);
-          formData.append('codigo', _this10.codigoCompleto);
-          formData.append('descripcion', _this10.descripcion);
-          formData.append('ipred', _this10.ipred);
-          formData.append('fecha_compra', _this10.fecha_compra);
-          formData.append('fecha_asignacion', _this10.fecha_asignacion);
-          formData.append('imagen', _this10.imagen);
+          formData.append('idcategoria', _this14.idcategoria);
+          formData.append('idestado', _this14.idestado);
+          formData.append('fecha_mantenimiento_proximo', _this14.fecha_mantenimiento_proximo);
+          formData.append('marca', _this14.marca);
+          formData.append('modelo', _this14.modelo);
+          formData.append('serial', _this14.serial);
+          formData.append('color', _this14.color);
+          formData.append('codigo', _this14.codigoCompleto);
+          formData.append('descripcion', _this14.descripcion);
+          formData.append('ipred', _this14.ipred);
+          formData.append('fecha_compra', _this14.fecha_compra);
+          formData.append('fecha_asignacion', _this14.fecha_asignacion);
+          formData.append('imagen', _this14.imagen);
           axios__WEBPACK_IMPORTED_MODULE_0___default().post('/dispositivo/registrar', formData).then(function (response) {
             Swal.fire('Registrado!', 'El Dispositivo ha sido registrado con éxito.', 'success');
             me.cerrarModal();
@@ -66032,7 +67263,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       });
     },
     asignarDispositivo: function asignarDispositivo() {
-      var _this11 = this;
+      var _this15 = this;
       var swalWithBootstrapButtons = Swal.mixin({
         customClass: {
           confirmButton: 'btn2 btn-success',
@@ -66050,10 +67281,10 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         reverseButtons: true
       }).then(function (result) {
         if (result.isConfirmed) {
-          var me = _this11;
+          var me = _this15;
           var formData = new FormData();
-          formData.append('id', _this11.id);
-          formData.append('idpersona', _this11.idpersona);
+          formData.append('id', _this15.id);
+          formData.append('idpersona', _this15.idpersona);
           axios__WEBPACK_IMPORTED_MODULE_0___default().post('/dispositivo/asignar', formData).then(function (response) {
             me.cerrarModalrep();
             Swal.fire('Asignado!', 'El Dispositivo ha sido asignado con éxito.', 'success');
@@ -66066,7 +67297,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       });
     },
     actualizarDispositivo: function actualizarDispositivo() {
-      var _this12 = this;
+      var _this16 = this;
       this.wasValidated = true;
 
       // Validar campos requeridos
@@ -66096,23 +67327,23 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         reverseButtons: true
       }).then(function (result) {
         if (result.isConfirmed) {
-          _this12.loadingGuardar = true;
-          var me = _this12;
+          _this16.loadingGuardar = true;
+          var me = _this16;
           var formData = new FormData();
-          formData.append('id', _this12.articulo_id);
-          formData.append('idcategoria', _this12.idcategoria);
-          formData.append('idestado', _this12.idestado);
-          formData.append('fecha_mantenimiento_proximo', _this12.fecha_mantenimiento_proximo);
-          formData.append('codigo', _this12.codigoCompleto);
-          formData.append('marca', _this12.marca);
-          formData.append('color', _this12.color);
-          formData.append('modelo', _this12.modelo);
-          formData.append('serial', _this12.serial);
-          formData.append('fecha_compra', _this12.fecha_compra);
-          formData.append('fecha_asignacion', _this12.fecha_asignacion);
-          formData.append('descripcion', _this12.descripcion);
-          formData.append('ipred', _this12.ipred);
-          formData.append('imagen', _this12.imagen);
+          formData.append('id', _this16.articulo_id);
+          formData.append('idcategoria', _this16.idcategoria);
+          formData.append('idestado', _this16.idestado);
+          formData.append('fecha_mantenimiento_proximo', _this16.fecha_mantenimiento_proximo);
+          formData.append('codigo', _this16.codigoCompleto);
+          formData.append('marca', _this16.marca);
+          formData.append('color', _this16.color);
+          formData.append('modelo', _this16.modelo);
+          formData.append('serial', _this16.serial);
+          formData.append('fecha_compra', _this16.fecha_compra);
+          formData.append('fecha_asignacion', _this16.fecha_asignacion);
+          formData.append('descripcion', _this16.descripcion);
+          formData.append('ipred', _this16.ipred);
+          formData.append('imagen', _this16.imagen);
           axios__WEBPACK_IMPORTED_MODULE_0___default().post('/dispositivo/actualizar', formData).then(function (response) {
             Swal.fire('Actualizado!', 'El Dispositivo se ha sido actualizado con éxito.', 'success');
             me.cerrarModal();
@@ -66339,25 +67570,25 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       });
     },
     cargarEstadisticas: function cargarEstadisticas() {
-      var _this13 = this;
+      var _this17 = this;
       axios__WEBPACK_IMPORTED_MODULE_0___default().get('/dispositivo/estadisticas').then(function (response) {
-        _this13.estadisticas = response.data;
+        _this17.estadisticas = response.data;
       })["catch"](function (error) {
         console.error('Error al cargar estadísticas:', error);
       });
     }
   },
   mounted: function mounted() {
-    var _this14 = this;
+    var _this18 = this;
     this.listarDispositivo(1, '', '', '');
     this.cargarEstadisticas();
     this.actualizarConteoParpadeantes();
     setInterval(function () {
-      _this14.blinkOn = !_this14.blinkOn;
+      _this18.blinkOn = !_this18.blinkOn;
     }, 1000);
     // Actualizar el conteo cada minuto
     setInterval(function () {
-      _this14.actualizarConteoParpadeantes();
+      _this18.actualizarConteoParpadeantes();
     }, 60000);
   }
 });
@@ -67278,6 +68509,253 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  data: function data() {
+    return {
+      tipoActivo: 'accesorio',
+      // Pre-seleccionado como accesorio
+      archivoSeleccionado: null,
+      procesando: false,
+      resultado: null
+    };
+  },
+  methods: {
+    onFileChange: function onFileChange(event) {
+      var file = event.target.files[0];
+      if (file) {
+        this.archivoSeleccionado = file;
+        this.resultado = null;
+      }
+    },
+    limpiarFormulario: function limpiarFormulario() {
+      this.tipoActivo = '';
+      this.archivoSeleccionado = null;
+      this.resultado = null;
+      if (this.$refs.fileInput) {
+        this.$refs.fileInput.value = '';
+      }
+    },
+    procesarImportacion: function procesarImportacion() {
+      var _this = this;
+      if (!this.tipoActivo || !this.archivoSeleccionado) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Campos Requeridos',
+          text: 'Por favor seleccione el tipo de activo y un archivo Excel',
+          confirmButtonText: 'Entendido'
+        });
+        return;
+      }
+      this.procesando = true;
+      this.resultado = null;
+      var formData = new FormData();
+      formData.append('tipo_activo', this.tipoActivo);
+      formData.append('archivo', this.archivoSeleccionado);
+      axios.post('/importacion/procesar', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      }).then(function (response) {
+        _this.procesando = false;
+        _this.resultado = {
+          exito: true,
+          mensaje: response.data.mensaje || 'Importación completada exitosamente',
+          detalles: response.data.detalles || []
+        };
+
+        // Construir el HTML para mostrar los detalles
+        var detallesHtml = '';
+        if (response.data.detalles && response.data.detalles.length > 0) {
+          detallesHtml = ''; //comentado para no mostrar los detalles de las columnas 
+        }
+        Swal.fire({
+          icon: response.data.errores > 0 ? 'warning' : 'success',
+          title: response.data.errores > 0 ? 'Importación con Errores' : 'Importación Exitosa',
+          html: (response.data.mensaje || 'Los activos se han importado correctamente') + detallesHtml,
+          confirmButtonText: 'Entendido',
+          width: '600px'
+        });
+
+        // Limpiar formulario después de 3 segundos solo si no hay errores
+        if (response.data.errores === 0) {
+          setTimeout(function () {
+            _this.limpiarFormulario();
+          }, 3000);
+        }
+      })["catch"](function (error) {
+        _this.procesando = false;
+        var mensaje = 'Error al procesar la importación';
+        var detalles = [];
+        if (error.response && error.response.data) {
+          mensaje = error.response.data.mensaje || mensaje;
+          detalles = error.response.data.detalles || [];
+        }
+        _this.resultado = {
+          exito: false,
+          mensaje: mensaje,
+          detalles: detalles
+        };
+
+        // Construir el HTML para mostrar los detalles
+        var detallesHtml = '';
+        if (detalles.length > 0) {
+          detallesHtml = '<div style="text-align: left; margin-top: 15px;"><strong>Detalles de errores:</strong><ul style="margin-top: 10px;">';
+          detalles.forEach(function (detalle) {
+            detallesHtml += "<li style=\"margin-bottom: 5px;\">".concat(detalle, "</li>");
+          });
+          detallesHtml += '</ul></div>';
+        }
+        Swal.fire({
+          icon: 'error',
+          title: 'Error en la Importación',
+          html: mensaje + detallesHtml,
+          confirmButtonText: 'Entendido',
+          width: '600px'
+        });
+      });
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Mantenimiento.vue?vue&type=script&lang=js&":
 /*!********************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Mantenimiento.vue?vue&type=script&lang=js& ***!
@@ -67582,6 +69060,39 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -67591,7 +69102,10 @@ __webpack_require__.r(__webpack_exports__);
       loadingPdf: false,
       registros: [],
       modalVer: 0,
+      modalFecha: 0,
       mantenimiento: null,
+      mantenimientoFechaId: null,
+      fechaRegistroEditar: '',
       condicion: '',
       buscar: '',
       estadisticas: {
@@ -67637,6 +69151,13 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   methods: {
+    numeroRegistro: function numeroRegistro(index) {
+      return (this.pagination.from || 1) + index;
+    },
+    formatearFecha: function formatearFecha(fecha) {
+      if (!fecha) return '';
+      return String(fecha).substring(0, 10);
+    },
     cargarEstadisticas: function cargarEstadisticas() {
       var me = this;
       axios.get('/mantenimiento/estadisticas').then(function (response) {
@@ -67708,7 +69229,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     listarMantenimiento: function listarMantenimiento(page, buscar, condicion) {
       var me = this;
-      var url = '/mantenimiento?page=' + page + '&buscar=' + buscar + '&condicion=' + condicion;
+      var url = '/mantenimiento?page=' + page + '&buscar=' + encodeURIComponent(buscar || '') + '&condicion=' + encodeURIComponent(condicion || '');
       axios.get(url).then(function (response) {
         var respuesta = response.data;
         me.registros = respuesta.mantenimientos.data;
@@ -67744,37 +69265,38 @@ __webpack_require__.r(__webpack_exports__);
       this.tituloModal = '';
       this.listarMantenimiento(this.page, this.buscar, this.condicion);
     },
-    GenerarPdf: function GenerarPdf(buscar, condicion) {
+    abrirModalFecha: function abrirModalFecha(mantenimiento) {
+      this.mantenimientoFechaId = mantenimiento.id;
+      this.fechaRegistroEditar = this.formatearFecha(mantenimiento.fecha_mantenimiento);
+      var modalFecha = this.$refs.modalFecha;
+      document.body.appendChild(modalFecha);
+      modalFecha.classList.add('mostrar');
+    },
+    cerrarModalFecha: function cerrarModalFecha() {
+      var modalFecha = this.$refs.modalFecha;
+      modalFecha.classList.remove('mostrar');
+      this.mantenimientoFechaId = null;
+      this.fechaRegistroEditar = '';
+    },
+    actualizarFechaRegistro: function actualizarFechaRegistro() {
       var _this = this;
-      this.loadingPdf = true;
-      this.$nextTick(function () {
-        var modal = _this.$refs.modalLoading;
-        if (modal) {
-          document.body.appendChild(modal);
-          modal.classList.add('mostrar');
-        }
-      });
-      var url = "/mantenimiento/pdf?buscar=".concat(buscar, "&condicion=").concat(condicion);
-      axios.get(url, {
-        responseType: 'blob'
-      }).then(function (response) {
-        var pdfBlob = new Blob([response.data], {
-          type: 'application/pdf'
-        });
-        var pdfUrl = URL.createObjectURL(pdfBlob);
-        window.open(pdfUrl, '_blank');
+      if (!this.fechaRegistroEditar) {
+        Swal.fire('Fecha requerida', 'Seleccione una fecha de registro.', 'warning');
+        return;
+      }
+      axios.put('/mantenimiento/actualizar-fecha', {
+        id: this.mantenimientoFechaId,
+        fecha_mantenimiento: this.fechaRegistroEditar
+      }).then(function () {
+        _this.cerrarModalFecha();
+        _this.listarMantenimiento(_this.pagination.current_page || 1, _this.buscar, _this.condicion);
+        Swal.fire('Actualizado', 'La fecha de registro fue actualizada.', 'success');
       })["catch"](function (error) {
-        console.error('Error al generar el PDF:', error);
-      })["finally"](function () {
-        var modal = _this.$refs.modalLoading;
-        if (modal && modal.parentNode === document.body) {
-          modal.classList.remove('mostrar');
-          document.body.removeChild(modal);
-        }
-        _this.loadingPdf = false;
+        console.log(error);
+        Swal.fire('Error', 'No se pudo actualizar la fecha de registro.', 'error');
       });
     },
-    pdfMantenimiento: function pdfMantenimiento(id) {
+    GenerarPdf: function GenerarPdf(buscar, condicion) {
       var _this2 = this;
       this.loadingPdf = true;
       this.$nextTick(function () {
@@ -67784,7 +69306,7 @@ __webpack_require__.r(__webpack_exports__);
           modal.classList.add('mostrar');
         }
       });
-      var url = "/mantenimientos/".concat(id, "/boleta-conformidad");
+      var url = "/mantenimiento/pdf?buscar=".concat(buscar, "&condicion=").concat(condicion);
       axios.get(url, {
         responseType: 'blob'
       }).then(function (response) {
@@ -67804,8 +69326,38 @@ __webpack_require__.r(__webpack_exports__);
         _this2.loadingPdf = false;
       });
     },
-    eliminarMantenimiento: function eliminarMantenimiento(id) {
+    pdfMantenimiento: function pdfMantenimiento(id) {
       var _this3 = this;
+      this.loadingPdf = true;
+      this.$nextTick(function () {
+        var modal = _this3.$refs.modalLoading;
+        if (modal) {
+          document.body.appendChild(modal);
+          modal.classList.add('mostrar');
+        }
+      });
+      var url = "/mantenimientos/".concat(id, "/boleta-conformidad");
+      axios.get(url, {
+        responseType: 'blob'
+      }).then(function (response) {
+        var pdfBlob = new Blob([response.data], {
+          type: 'application/pdf'
+        });
+        var pdfUrl = URL.createObjectURL(pdfBlob);
+        window.open(pdfUrl, '_blank');
+      })["catch"](function (error) {
+        console.error('Error al generar el PDF:', error);
+      })["finally"](function () {
+        var modal = _this3.$refs.modalLoading;
+        if (modal && modal.parentNode === document.body) {
+          modal.classList.remove('mostrar');
+          document.body.removeChild(modal);
+        }
+        _this3.loadingPdf = false;
+      });
+    },
+    eliminarMantenimiento: function eliminarMantenimiento(id) {
+      var _this4 = this;
       var swalWithBootstrapButtons = Swal.mixin({
         customClass: {
           confirmButton: 'btn2 btn-success',
@@ -67823,7 +69375,7 @@ __webpack_require__.r(__webpack_exports__);
         reverseButtons: true
       }).then(function (result) {
         if (result.isConfirmed) {
-          var me = _this3;
+          var me = _this4;
           axios["delete"]('/mantenimiento/eliminar', {
             data: {
               id: id
@@ -69201,7 +70753,9 @@ vue__WEBPACK_IMPORTED_MODULE_1__["default"].component('herramienta', (__webpack_
 vue__WEBPACK_IMPORTED_MODULE_1__["default"].component('dashboard', (__webpack_require__(/*! ./components/Dashboard.vue */ "./resources/js/components/Dashboard.vue")["default"]));
 vue__WEBPACK_IMPORTED_MODULE_1__["default"].component('home', (__webpack_require__(/*! ./components/Home.vue */ "./resources/js/components/Home.vue")["default"]));
 vue__WEBPACK_IMPORTED_MODULE_1__["default"].component('import-excel', (__webpack_require__(/*! ./components/Importacion.vue */ "./resources/js/components/Importacion.vue")["default"]));
+vue__WEBPACK_IMPORTED_MODULE_1__["default"].component('importacion-activos', (__webpack_require__(/*! ./components/ImportacionActivos.vue */ "./resources/js/components/ImportacionActivos.vue")["default"]));
 vue__WEBPACK_IMPORTED_MODULE_1__["default"].component('boleta-activos', (__webpack_require__(/*! ./components/BoletaActivos.vue */ "./resources/js/components/BoletaActivos.vue")["default"]));
+vue__WEBPACK_IMPORTED_MODULE_1__["default"].component('backups', (__webpack_require__(/*! ./components/Backups.vue */ "./resources/js/components/Backups.vue")["default"]));
 var app = new vue__WEBPACK_IMPORTED_MODULE_1__["default"]({
   el: '#app',
   data: {
@@ -69243,6 +70797,9 @@ setTimeout(function () {
 }, 2000); // 3000 milisegundos = 3 segundos
 
 // --- ALERTA DE MANTENIMIENTOS GLOBALES Y MODAL ---
+var mantenimientosModal = [];
+var paginaMantenimientos = 1;
+var porPaginaMantenimientos = 10;
 function actualizarAlertaMantenimiento() {
   fetch('/dispositivo/proximos-mantenimientos').then(function (res) {
     return res.json();
@@ -69261,6 +70818,61 @@ function actualizarAlertaMantenimiento() {
     }
   });
 }
+function renderizarMantenimientos() {
+  var tbody = document.querySelector('#tablaMantenimientos tbody');
+  var paginacion = document.getElementById('paginacionMantenimientos');
+  var resumen = document.getElementById('mantenimientosResumen');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  if (paginacion) paginacion.innerHTML = '';
+  if (!mantenimientosModal.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center">No hay dispositivos próximos a mantenimiento</td></tr>';
+    if (resumen) resumen.textContent = '';
+    return;
+  }
+  var totalPaginas = Math.ceil(mantenimientosModal.length / porPaginaMantenimientos);
+  if (paginaMantenimientos > totalPaginas) paginaMantenimientos = totalPaginas;
+  var inicio = (paginaMantenimientos - 1) * porPaginaMantenimientos;
+  var fin = inicio + porPaginaMantenimientos;
+  var dispositivosPagina = mantenimientosModal.slice(inicio, fin);
+  dispositivosPagina.forEach(function (d) {
+    var imagen = d.imagen_url || '/imagenes/dispositivos/producto.png';
+    var fila = "<tr>\n            <td class='text-center text-muted'><img class='rounded-circle' src='".concat(imagen, "' width='50' height='50' onerror=\"this.onerror=null;this.src='/imagenes/dispositivos/producto.png';\"></td>\n            <td class='text-center text-muted'>").concat(d.ncategoria || '', "</td>\n            <td class='text-center text-muted'>").concat(d.marca || '', "</td>\n            <td class='text-center text-muted'>").concat(d.asignado ? d.asignado : 'Sin Asignar', "</td>\n            <td class='text-center'>").concat(d.fecha_mantenimiento_proximo ? "<span class=\"badge bg-danger\">".concat(d.fecha_mantenimiento_proximo, "</span>") : '', "</td>\n        </tr>");
+    tbody.innerHTML += fila;
+  });
+  if (resumen) {
+    resumen.textContent = "Mostrando ".concat(inicio + 1, " a ").concat(Math.min(fin, mantenimientosModal.length), " de ").concat(mantenimientosModal.length);
+  }
+  if (!paginacion) return;
+  var botonAnterior = "<li class=\"page-item ".concat(paginaMantenimientos === 1 ? 'disabled' : '', "\">\n        <a class=\"page-link\" href=\"#\" data-page=\"").concat(paginaMantenimientos - 1, "\">Ant</a>\n    </li>");
+  var botones = '';
+  paginasVisiblesMantenimientos(totalPaginas).forEach(function (pagina) {
+    if (pagina === '...') {
+      botones += "<li class=\"page-item disabled\"><span class=\"page-link\">...</span></li>";
+      return;
+    }
+    botones += "<li class=\"page-item ".concat(pagina === paginaMantenimientos ? 'active' : '', "\">\n            <a class=\"page-link\" href=\"#\" data-page=\"").concat(pagina, "\">").concat(pagina, "</a>\n        </li>");
+  });
+  var botonSiguiente = "<li class=\"page-item ".concat(paginaMantenimientos === totalPaginas ? 'disabled' : '', "\">\n        <a class=\"page-link\" href=\"#\" data-page=\"").concat(paginaMantenimientos + 1, "\">Sig</a>\n    </li>");
+  paginacion.innerHTML = botonAnterior + botones + botonSiguiente;
+}
+function paginasVisiblesMantenimientos(totalPaginas) {
+  var paginas = [];
+  for (var pagina = 1; pagina <= totalPaginas; pagina++) {
+    var esPrimeraOUltima = pagina === 1 || pagina === totalPaginas;
+    var cercaActual = Math.abs(pagina - paginaMantenimientos) <= 2;
+    if (esPrimeraOUltima || cercaActual) {
+      paginas.push(pagina);
+    }
+  }
+  return paginas.reduce(function (resultado, pagina, index) {
+    if (index > 0 && pagina - paginas[index - 1] > 1) {
+      resultado.push('...');
+    }
+    resultado.push(pagina);
+    return resultado;
+  }, []);
+}
 function cargarMantenimientos() {
   var tbody = document.querySelector('#tablaMantenimientos tbody');
   if (tbody) {
@@ -69270,15 +70882,9 @@ function cargarMantenimientos() {
     return res.json();
   }).then(function (data) {
     if (!tbody) return;
-    tbody.innerHTML = '';
-    if (data && data.dispositivos && data.dispositivos.length > 0) {
-      data.dispositivos.forEach(function (d) {
-        var fila = "<tr>\n                        <td class='text-center text-muted'><img class='rounded-circle' src='/imagenes/dispositivos/".concat(d.imagen, " ? '/imagenes/dispositivos/producto.png' : '/imagenes/dispositivos/").concat(d.imagen, "' width='50' height='50'></td>\n                        <td class='text-center text-muted'>").concat(d.ncategoria || '', "</td>\n                        <td class='text-center text-muted'>").concat(d.marca || '', "</td>\n                        <td class='text-center text-muted'>").concat(d.asignado ? d.asignado : 'Sin Asignar' || 0, "</td>\n                       <td class='text-center'>\n                        ").concat(d.fecha_mantenimiento_proximo ? "<span class=\"badge bg-danger\">".concat(d.fecha_mantenimiento_proximo, "</span>") : '', "\n                        </td>\n                    </tr>");
-        tbody.innerHTML += fila;
-      });
-    } else {
-      tbody.innerHTML = '<tr><td colspan="5" class="text-center">No hay dispositivos pr��ximos a mantenimiento</td></tr>';
-    }
+    mantenimientosModal = data && data.dispositivos ? data.dispositivos : [];
+    paginaMantenimientos = 1;
+    renderizarMantenimientos();
   });
 }
 function abrirModalMantenimientos() {
@@ -69290,6 +70896,24 @@ window.cargarMantenimientos = cargarMantenimientos;
 document.addEventListener('DOMContentLoaded', function () {
   actualizarAlertaMantenimiento();
   var modal = document.getElementById('modalMantenimientos');
+  var selectPorPagina = document.getElementById('mantenimientosPorPagina');
+  var paginacion = document.getElementById('paginacionMantenimientos');
+  if (selectPorPagina) {
+    selectPorPagina.addEventListener('change', function () {
+      porPaginaMantenimientos = parseInt(this.value, 10);
+      paginaMantenimientos = 1;
+      renderizarMantenimientos();
+    });
+  }
+  if (paginacion) {
+    paginacion.addEventListener('click', function (event) {
+      event.preventDefault();
+      var link = event.target.closest('a[data-page]');
+      if (!link || link.parentElement.classList.contains('disabled')) return;
+      paginaMantenimientos = parseInt(link.dataset.page, 10);
+      renderizarMantenimientos();
+    });
+  }
   if (modal) {
     modal.addEventListener('show.bs.modal', abrirModalMantenimientos);
     modal.addEventListener('hidden.bs.modal', function () {
@@ -90427,6 +92051,30 @@ ___CSS_LOADER_EXPORT___.push([module.id, "\n.datos[data-v-f2b6376c]{\r\n    text
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.spinner-border[data-v-7ecad0ad] {\r\n    width: 3rem;\r\n    height: 3rem;\n}\r\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Mantenimiento.vue?vue&type=style&index=0&id=f3a2462a&scoped=true&lang=css&":
 /*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Mantenimiento.vue?vue&type=style&index=0&id=f3a2462a&scoped=true&lang=css& ***!
@@ -90444,7 +92092,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* Estilos para el modal */\n.modal.mostrar[data-v-f3a2462a] {\n  position: fixed !important;\n  top: 0 !important;\n  left: 0 !important;\n  width: 100% !important;\n  height: 100% !important;\n  display: block !important;\n  opacity: 1 !important;\n  background: rgba(0, 0, 0, 0.5) !important;\n  z-index: 99999 !important;\n  overflow-y: auto !important;\n}\n.modal.mostrar .modal-dialog[data-v-f3a2462a] {\n  position: relative !important;\n  z-index: 100000 !important;\n  margin: 5% auto !important;\n}\n.modal.mostrar .modal-content[data-v-f3a2462a] {\n  position: relative !important;\n  background-color: #1a1a1a !important;\n  color: white !important;\n  z-index: 100001 !important;\n  border: none !important;\n  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5) !important;\n}\n.modal.mostrar .modal-header[data-v-f3a2462a] {\n  background-color: #343a40;\n  color: white;\n  border-bottom: none;\n  padding: 1rem;\n}\n.modal.mostrar .modal-header .close[data-v-f3a2462a] {\ncolor: #ffffff;\nbackground-color: #343a40;\nopacity: 1;\nfont-size: 1.5rem;\n}\n.modal.mostrar .modal-body[data-v-f3a2462a] {\n  background-color: #1a1a1a;\n  color: white;\n  padding: 1.5rem;\n}\n.modal.mostrar .modal-footer[data-v-f3a2462a] {\n  justify-content: center;\n  background-color: #343a40;\n  border-top: none;\n  padding: 1rem;\n}\n.modal.mostrar h5[data-v-f3a2462a] {\n  color: #ff6f00;\n  border-bottom: 1px solid #ff6f00;\n  padding-bottom: 5px;\n  margin-bottom: 15px;\n}\n.modal.mostrar p[data-v-f3a2462a] {\n  margin-bottom: 10px;\n}\n.modal.mostrar ul[data-v-f3a2462a] {\n  list-style-type: none;\n  padding-left: 0;\n}\n.modal.mostrar ul li[data-v-f3a2462a] {\n  margin-bottom: 5px;\n  padding-left: 20px;\n  position: relative;\n}\n.modal.mostrar ul li[data-v-f3a2462a]:before {\n  content: \"•\";\n  color: #ff6f00;\n  position: absolute;\n  left: 0;\n}\n.modal.mostrar .table[data-v-f3a2462a] {\n  color: white;\n  background-color: #1a1a1a;\n  margin-bottom: 0;\n}\n.modal.mostrar .table th[data-v-f3a2462a] {\n  background-color: #343a40;\n  border-color: #454d55;\n  padding: 0.75rem;\n}\n.modal.mostrar .table td[data-v-f3a2462a] {\n  border-color: #454d55;\n  padding: 0.75rem;\n}\n\n/* Asegurar que el modal esté por encima de todo */\n.modal-backdrop[data-v-f3a2462a] {\n  z-index: 99998 !important;\n}\n.modal-open[data-v-f3a2462a] {\n  overflow: hidden;\n}\n.spinner-circulo[data-v-f3a2462a] {\nborder: 10px solid #f3f3f3;\nborder-top: 10px solid #d9534f;\nborder-radius: 50%;\nwidth: 70px;\nheight: 70px;\nanimation: spin-data-v-f3a2462a 1s linear infinite;\n}\n@keyframes spin-data-v-f3a2462a {\n0% { transform: rotate(0deg);\n}\n100% { transform: rotate(360deg);\n}\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* Estilos para el modal */\n.modal.mostrar[data-v-f3a2462a] {\n  position: fixed !important;\n  top: 0 !important;\n  left: 0 !important;\n  width: 100% !important;\n  height: 100% !important;\n  display: block !important;\n  opacity: 1 !important;\n  background: rgba(0, 0, 0, 0.5) !important;\n  z-index: 99999 !important;\n  overflow-y: auto !important;\n}\n.modal.mostrar .modal-dialog[data-v-f3a2462a] {\n  position: relative !important;\n  z-index: 100000 !important;\n  margin: 5% auto !important;\n}\n.modal.mostrar .modal-content[data-v-f3a2462a] {\n  position: relative !important;\n  background-color: #1a1a1a !important;\n  color: white !important;\n  z-index: 100001 !important;\n  border: none !important;\n  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5) !important;\n}\n.modal.mostrar .modal-header[data-v-f3a2462a] {\n  background-color: #343a40;\n  color: white;\n  border-bottom: none;\n  padding: 1rem;\n}\n.modal.mostrar .modal-header .close[data-v-f3a2462a] {\ncolor: #ffffff;\nbackground-color: #343a40;\nopacity: 1;\nfont-size: 1.5rem;\n}\n.modal.mostrar .modal-body[data-v-f3a2462a] {\n  background-color: #1a1a1a;\n  color: white;\n  padding: 1.5rem;\n}\n.modal.mostrar .modal-footer[data-v-f3a2462a] {\n  justify-content: center;\n  background-color: #343a40;\n  border-top: none;\n  padding: 1rem;\n}\n.modal-fecha-normal.mostrar[data-v-f3a2462a] {\n  background: rgba(0, 0, 0, 0.5) !important;\n}\n.modal-fecha-normal.mostrar .modal-dialog[data-v-f3a2462a] {\n  margin: 10% auto !important;\n}\n.modal-fecha-normal.mostrar .modal-content[data-v-f3a2462a] {\n  background-color: #ffffff !important;\n  color: #212529 !important;\n  border: 1px solid rgba(0, 0, 0, 0.2) !important;\n  border-radius: 0.3rem !important;\n  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;\n}\n.modal-fecha-normal.mostrar .modal-header[data-v-f3a2462a] {\n  background-color: #ffffff !important;\n  color: #212529 !important;\n  border-bottom: 1px solid #dee2e6 !important;\n}\n.modal-fecha-normal.mostrar .modal-body[data-v-f3a2462a] {\n  background-color: #ffffff !important;\n  color: #212529 !important;\n}\n.modal-fecha-normal.mostrar .modal-footer[data-v-f3a2462a] {\n  background-color: #ffffff !important;\n  border-top: 1px solid #dee2e6 !important;\n  justify-content: center !important;\n}\n.modal-fecha-normal.mostrar h4[data-v-f3a2462a],\n.modal-fecha-normal.mostrar label[data-v-f3a2462a] {\n  color: #212529 !important;\n}\n.modal.mostrar h5[data-v-f3a2462a] {\n  color: #ff6f00;\n  border-bottom: 1px solid #ff6f00;\n  padding-bottom: 5px;\n  margin-bottom: 15px;\n}\n.modal.mostrar p[data-v-f3a2462a] {\n  margin-bottom: 10px;\n}\n.modal.mostrar ul[data-v-f3a2462a] {\n  list-style-type: none;\n  padding-left: 0;\n}\n.modal.mostrar ul li[data-v-f3a2462a] {\n  margin-bottom: 5px;\n  padding-left: 20px;\n  position: relative;\n}\n.modal.mostrar ul li[data-v-f3a2462a]:before {\n  content: \"•\";\n  color: #ff6f00;\n  position: absolute;\n  left: 0;\n}\n.modal.mostrar .table[data-v-f3a2462a] {\n  color: white;\n  background-color: #1a1a1a;\n  margin-bottom: 0;\n}\n.modal.mostrar .table th[data-v-f3a2462a] {\n  background-color: #343a40;\n  border-color: #454d55;\n  padding: 0.75rem;\n}\n.modal.mostrar .table td[data-v-f3a2462a] {\n  border-color: #454d55;\n  padding: 0.75rem;\n}\n\n/* Asegurar que el modal esté por encima de todo */\n.modal-backdrop[data-v-f3a2462a] {\n  z-index: 99998 !important;\n}\n.modal-open[data-v-f3a2462a] {\n  overflow: hidden;\n}\n.spinner-circulo[data-v-f3a2462a] {\nborder: 10px solid #f3f3f3;\nborder-top: 10px solid #d9534f;\nborder-radius: 50%;\nwidth: 70px;\nheight: 70px;\nanimation: spin-data-v-f3a2462a 1s linear infinite;\n}\n@keyframes spin-data-v-f3a2462a {\n0% { transform: rotate(0deg);\n}\n100% { transform: rotate(360deg);\n}\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -142221,6 +143869,36 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ImportacionActivos_vue_vue_type_style_index_0_id_7ecad0ad_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css& */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css&");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ImportacionActivos_vue_vue_type_style_index_0_id_7ecad0ad_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ImportacionActivos_vue_vue_type_style_index_0_id_7ecad0ad_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Mantenimiento.vue?vue&type=style&index=0&id=f3a2462a&scoped=true&lang=css&":
 /*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Mantenimiento.vue?vue&type=style&index=0&id=f3a2462a&scoped=true&lang=css& ***!
@@ -142642,6 +144320,45 @@ component.options.__file = "resources/js/components/Asignacion.vue"
 
 /***/ }),
 
+/***/ "./resources/js/components/Backups.vue":
+/*!*********************************************!*\
+  !*** ./resources/js/components/Backups.vue ***!
+  \*********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Backups_vue_vue_type_template_id_1b468bd6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Backups.vue?vue&type=template&id=1b468bd6& */ "./resources/js/components/Backups.vue?vue&type=template&id=1b468bd6&");
+/* harmony import */ var _Backups_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Backups.vue?vue&type=script&lang=js& */ "./resources/js/components/Backups.vue?vue&type=script&lang=js&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+;
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Backups_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Backups_vue_vue_type_template_id_1b468bd6___WEBPACK_IMPORTED_MODULE_0__.render,
+  _Backups_vue_vue_type_template_id_1b468bd6___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/Backups.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
 /***/ "./resources/js/components/BoletaActivos.vue":
 /*!***************************************************!*\
   !*** ./resources/js/components/BoletaActivos.vue ***!
@@ -142968,6 +144685,47 @@ component.options.__file = "resources/js/components/Importacion.vue"
 
 /***/ }),
 
+/***/ "./resources/js/components/ImportacionActivos.vue":
+/*!********************************************************!*\
+  !*** ./resources/js/components/ImportacionActivos.vue ***!
+  \********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _ImportacionActivos_vue_vue_type_template_id_7ecad0ad_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ImportacionActivos.vue?vue&type=template&id=7ecad0ad&scoped=true& */ "./resources/js/components/ImportacionActivos.vue?vue&type=template&id=7ecad0ad&scoped=true&");
+/* harmony import */ var _ImportacionActivos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ImportacionActivos.vue?vue&type=script&lang=js& */ "./resources/js/components/ImportacionActivos.vue?vue&type=script&lang=js&");
+/* harmony import */ var _ImportacionActivos_vue_vue_type_style_index_0_id_7ecad0ad_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css& */ "./resources/js/components/ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+;
+
+
+/* normalize component */
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _ImportacionActivos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ImportacionActivos_vue_vue_type_template_id_7ecad0ad_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render,
+  _ImportacionActivos_vue_vue_type_template_id_7ecad0ad_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  "7ecad0ad",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/ImportacionActivos.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
 /***/ "./resources/js/components/Mantenimiento.vue":
 /*!***************************************************!*\
   !*** ./resources/js/components/Mantenimiento.vue ***!
@@ -143079,6 +144837,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Asignacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Asignacion.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Asignacion.vue?vue&type=script&lang=js&");
  /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Asignacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/Backups.vue?vue&type=script&lang=js&":
+/*!**********************************************************************!*\
+  !*** ./resources/js/components/Backups.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Backups_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Backups.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Backups.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Backups_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -143207,6 +144981,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Importacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Importacion.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Importacion.vue?vue&type=script&lang=js&");
  /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Importacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/ImportacionActivos.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************!*\
+  !*** ./resources/js/components/ImportacionActivos.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ImportacionActivos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ImportacionActivos.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ImportacionActivos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -143359,6 +145149,19 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css&":
+/*!*****************************************************************************************************************!*\
+  !*** ./resources/js/components/ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ImportacionActivos_vue_vue_type_style_index_0_id_7ecad0ad_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=style&index=0&id=7ecad0ad&scoped=true&lang=css&");
+
+
+/***/ }),
+
 /***/ "./resources/js/components/Mantenimiento.vue?vue&type=style&index=0&id=f3a2462a&scoped=true&lang=css&":
 /*!************************************************************************************************************!*\
   !*** ./resources/js/components/Mantenimiento.vue?vue&type=style&index=0&id=f3a2462a&scoped=true&lang=css& ***!
@@ -143415,6 +145218,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Asignacion_vue_vue_type_template_id_1d071673_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
 /* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Asignacion_vue_vue_type_template_id_1d071673_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Asignacion.vue?vue&type=template&id=1d071673&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Asignacion.vue?vue&type=template&id=1d071673&scoped=true&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/Backups.vue?vue&type=template&id=1b468bd6&":
+/*!****************************************************************************!*\
+  !*** ./resources/js/components/Backups.vue?vue&type=template&id=1b468bd6& ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Backups_vue_vue_type_template_id_1b468bd6___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Backups_vue_vue_type_template_id_1b468bd6___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Backups_vue_vue_type_template_id_1b468bd6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Backups.vue?vue&type=template&id=1b468bd6& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Backups.vue?vue&type=template&id=1b468bd6&");
 
 
 /***/ }),
@@ -143551,6 +145371,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Importacion_vue_vue_type_template_id_6f918e86___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
 /* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Importacion_vue_vue_type_template_id_6f918e86___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Importacion.vue?vue&type=template&id=6f918e86& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Importacion.vue?vue&type=template&id=6f918e86&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/ImportacionActivos.vue?vue&type=template&id=7ecad0ad&scoped=true&":
+/*!***************************************************************************************************!*\
+  !*** ./resources/js/components/ImportacionActivos.vue?vue&type=template&id=7ecad0ad&scoped=true& ***!
+  \***************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ImportacionActivos_vue_vue_type_template_id_7ecad0ad_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ImportacionActivos_vue_vue_type_template_id_7ecad0ad_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ImportacionActivos_vue_vue_type_template_id_7ecad0ad_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ImportacionActivos.vue?vue&type=template&id=7ecad0ad&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=template&id=7ecad0ad&scoped=true&");
 
 
 /***/ }),
@@ -144044,8 +145881,33 @@ var render = function () {
                     _vm._v(" "),
                     _c(
                       "div",
-                      { staticClass: "d-block text-center card-footer" },
+                      {
+                        staticClass: "d-block text-center card-footer",
+                        staticStyle: {
+                          position: "relative",
+                          "min-height": "56px",
+                        },
+                      },
                       [
+                        _c(
+                          "button",
+                          {
+                            staticClass: "btn btn-danger",
+                            staticStyle: {
+                              position: "absolute",
+                              right: "1rem",
+                              top: "50%",
+                              transform: "translateY(-50%)",
+                            },
+                            attrs: { type: "button" },
+                            on: { click: _vm.abrirModalEliminarAccesorios },
+                          },
+                          [
+                            _c("i", { staticClass: "fa fa-trash" }),
+                            _vm._v("  Eliminar múltiples\n                "),
+                          ]
+                        ),
+                        _vm._v(" "),
                         _c("nav", [
                           _c(
                             "ul",
@@ -144330,6 +146192,449 @@ var render = function () {
     _c(
       "div",
       {
+        ref: "modalEliminarAccesorios",
+        staticClass: "modal fade bd-example-modal-lg",
+        attrs: { tabindex: "-1", role: "dialog", "aria-hidden": "true" },
+      },
+      [
+        _c(
+          "div",
+          {
+            staticClass: "modal-dialog modal-lg",
+            staticStyle: { "margin-top": "5%" },
+          },
+          [
+            _c("div", { staticClass: "modal-content" }, [
+              _c("div", { staticClass: "modal-header" }, [
+                _c("i", { staticClass: "zmdi zmdi-delete" }),
+                _vm._v(" "),
+                _c("h4", { staticClass: "modal-title" }, [
+                  _vm._v("Eliminar accesorios"),
+                ]),
+                _vm._v(" "),
+                _c("button", {
+                  staticClass: "btn-close",
+                  staticStyle: { margin: "0" },
+                  attrs: { type: "button", "aria-label": "Close" },
+                  on: {
+                    click: function ($event) {
+                      return _vm.cerrarModalEliminarAccesorios()
+                    },
+                  },
+                }),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "modal-body" }, [
+                _c("div", { staticClass: "input-group mb-3" }, [
+                  _c(
+                    "select",
+                    {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.condicionEliminar,
+                          expression: "condicionEliminar",
+                        },
+                      ],
+                      staticClass: "form-select",
+                      on: {
+                        change: [
+                          function ($event) {
+                            var $$selectedVal = Array.prototype.filter
+                              .call($event.target.options, function (o) {
+                                return o.selected
+                              })
+                              .map(function (o) {
+                                var val = "_value" in o ? o._value : o.value
+                                return val
+                              })
+                            _vm.condicionEliminar = $event.target.multiple
+                              ? $$selectedVal
+                              : $$selectedVal[0]
+                          },
+                          function ($event) {
+                            return _vm.listarAccesoriosEliminar(1)
+                          },
+                        ],
+                      },
+                    },
+                    [
+                      _c("option", { attrs: { value: "" } }, [_vm._v("Todos")]),
+                      _vm._v(" "),
+                      _c("option", { attrs: { value: "1" } }, [
+                        _vm._v("Asignados"),
+                      ]),
+                      _vm._v(" "),
+                      _c("option", { attrs: { value: "0" } }, [
+                        _vm._v("No Asignados"),
+                      ]),
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.buscarEliminar,
+                        expression: "buscarEliminar",
+                      },
+                    ],
+                    staticClass: "form-control",
+                    attrs: { type: "text", placeholder: "Texto a buscar" },
+                    domProps: { value: _vm.buscarEliminar },
+                    on: {
+                      keyup: function ($event) {
+                        if (
+                          !$event.type.indexOf("key") &&
+                          _vm._k(
+                            $event.keyCode,
+                            "enter",
+                            13,
+                            $event.key,
+                            "Enter"
+                          )
+                        ) {
+                          return null
+                        }
+                        return _vm.listarAccesoriosEliminar(1)
+                      },
+                      input: function ($event) {
+                        if ($event.target.composing) {
+                          return
+                        }
+                        _vm.buscarEliminar = $event.target.value
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-primary",
+                      attrs: { type: "button" },
+                      on: {
+                        click: function ($event) {
+                          return _vm.listarAccesoriosEliminar(1)
+                        },
+                      },
+                    },
+                    [
+                      _c("i", { staticClass: "fa fa-search" }),
+                      _vm._v(" Buscar\n                            "),
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _vm.selectedAccesorios.length > 0
+                    ? _c(
+                        "button",
+                        {
+                          staticClass: "btn btn-danger",
+                          attrs: { type: "button" },
+                          on: { click: _vm.eliminarAccesoriosSeleccionados },
+                        },
+                        [
+                          _c("i", { staticClass: "fa fa-trash" }),
+                          _vm._v(
+                            " Eliminar (" +
+                              _vm._s(_vm.selectedAccesorios.length) +
+                              ")\n                            "
+                          ),
+                        ]
+                      )
+                    : _vm._e(),
+                ]),
+                _vm._v(" "),
+                _c(
+                  "div",
+                  {
+                    staticClass: "table-responsive",
+                    staticStyle: { "text-align": "center" },
+                  },
+                  [
+                    _c(
+                      "table",
+                      {
+                        staticClass:
+                          "align-middle mb-0 table table-borderless table-striped table-hover",
+                      },
+                      [
+                        _c("thead", [
+                          _c("tr", [
+                            _c("th", [
+                              _c("input", {
+                                attrs: { type: "checkbox" },
+                                domProps: {
+                                  checked:
+                                    _vm.todosAccesoriosVisiblesSeleccionados,
+                                },
+                                on: {
+                                  change: _vm.toggleSeleccionAccesoriosVisibles,
+                                },
+                              }),
+                            ]),
+                            _vm._v(" "),
+                            _c("th", [_vm._v("Imagen")]),
+                            _vm._v(" "),
+                            _c("th", [_vm._v("Accesorio")]),
+                            _vm._v(" "),
+                            _c("th", [_vm._v("Código")]),
+                            _vm._v(" "),
+                            _c("th", [_vm._v("Fecha Compra")]),
+                            _vm._v(" "),
+                            _c("th", [_vm._v("Detalle")]),
+                          ]),
+                        ]),
+                        _vm._v(" "),
+                        _vm.arrayAccesorioEliminar.length > 0
+                          ? _c(
+                              "tbody",
+                              _vm._l(
+                                _vm.arrayAccesorioEliminar,
+                                function (accesorio) {
+                                  return _c("tr", { key: accesorio.id }, [
+                                    _c("td", [
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value: _vm.selectedAccesorios,
+                                            expression: "selectedAccesorios",
+                                          },
+                                        ],
+                                        attrs: { type: "checkbox" },
+                                        domProps: {
+                                          value: accesorio.id,
+                                          checked: Array.isArray(
+                                            _vm.selectedAccesorios
+                                          )
+                                            ? _vm._i(
+                                                _vm.selectedAccesorios,
+                                                accesorio.id
+                                              ) > -1
+                                            : _vm.selectedAccesorios,
+                                        },
+                                        on: {
+                                          change: function ($event) {
+                                            var $$a = _vm.selectedAccesorios,
+                                              $$el = $event.target,
+                                              $$c = $$el.checked ? true : false
+                                            if (Array.isArray($$a)) {
+                                              var $$v = accesorio.id,
+                                                $$i = _vm._i($$a, $$v)
+                                              if ($$el.checked) {
+                                                $$i < 0 &&
+                                                  (_vm.selectedAccesorios =
+                                                    $$a.concat([$$v]))
+                                              } else {
+                                                $$i > -1 &&
+                                                  (_vm.selectedAccesorios = $$a
+                                                    .slice(0, $$i)
+                                                    .concat($$a.slice($$i + 1)))
+                                              }
+                                            } else {
+                                              _vm.selectedAccesorios = $$c
+                                            }
+                                          },
+                                        },
+                                      }),
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _c("img", {
+                                        staticClass: "rounded-circle",
+                                        attrs: {
+                                          src:
+                                            "/imagenes/accesorios/" +
+                                            accesorio.imagen,
+                                          width: "50",
+                                          height: "50",
+                                        },
+                                      }),
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      domProps: {
+                                        textContent: _vm._s(
+                                          accesorio.ncategoria
+                                        ),
+                                      },
+                                    }),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      domProps: {
+                                        textContent: _vm._s(accesorio.codigo),
+                                      },
+                                    }),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      domProps: {
+                                        textContent: _vm._s(
+                                          accesorio.fecha_compra
+                                        ),
+                                      },
+                                    }),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      accesorio.condicion == 1
+                                        ? _c("div", [
+                                            _c(
+                                              "span",
+                                              {
+                                                staticClass: "badge bg-success",
+                                              },
+                                              [_vm._v("Asignado")]
+                                            ),
+                                            _c("br"),
+                                            _vm._v(" "),
+                                            _c(
+                                              "span",
+                                              {
+                                                staticClass: "badge bg-info",
+                                                staticStyle: { color: "white" },
+                                              },
+                                              [
+                                                _vm._v(
+                                                  _vm._s(accesorio.asignado)
+                                                ),
+                                              ]
+                                            ),
+                                          ])
+                                        : _c(
+                                            "span",
+                                            { staticClass: "badge bg-danger" },
+                                            [_vm._v("No Asignado")]
+                                          ),
+                                    ]),
+                                  ])
+                                }
+                              ),
+                              0
+                            )
+                          : _c("tbody", [_vm._m(7)]),
+                      ]
+                    ),
+                  ]
+                ),
+                _vm._v(" "),
+                _c("div", { staticClass: "d-block text-center card-footer" }, [
+                  _c("nav", [
+                    _c(
+                      "ul",
+                      { staticClass: "pagination" },
+                      [
+                        _vm.paginationEliminar.current_page > 1
+                          ? _c("li", { staticClass: "page-item" }, [
+                              _c(
+                                "a",
+                                {
+                                  staticClass: "page-link",
+                                  attrs: { href: "#" },
+                                  on: {
+                                    click: function ($event) {
+                                      $event.preventDefault()
+                                      return _vm.cambiarPaginaEliminarAccesorios(
+                                        _vm.paginationEliminar.current_page - 1
+                                      )
+                                    },
+                                  },
+                                },
+                                [_vm._v("Ant")]
+                              ),
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        _vm._l(_vm.pagesNumberEliminar, function (page) {
+                          return _c(
+                            "li",
+                            {
+                              key: page,
+                              staticClass: "page-item",
+                              class: [
+                                page == _vm.paginationEliminar.current_page
+                                  ? "active"
+                                  : "",
+                              ],
+                            },
+                            [
+                              _c("a", {
+                                staticClass: "page-link",
+                                attrs: { href: "#" },
+                                domProps: { textContent: _vm._s(page) },
+                                on: {
+                                  click: function ($event) {
+                                    $event.preventDefault()
+                                    return _vm.cambiarPaginaEliminarAccesorios(
+                                      page
+                                    )
+                                  },
+                                },
+                              }),
+                            ]
+                          )
+                        }),
+                        _vm._v(" "),
+                        _vm.paginationEliminar.current_page <
+                        _vm.paginationEliminar.last_page
+                          ? _c("li", { staticClass: "page-item" }, [
+                              _c(
+                                "a",
+                                {
+                                  staticClass: "page-link",
+                                  attrs: { href: "#" },
+                                  on: {
+                                    click: function ($event) {
+                                      $event.preventDefault()
+                                      return _vm.cambiarPaginaEliminarAccesorios(
+                                        _vm.paginationEliminar.current_page + 1
+                                      )
+                                    },
+                                  },
+                                },
+                                [_vm._v("Sig")]
+                              ),
+                            ])
+                          : _vm._e(),
+                      ],
+                      2
+                    ),
+                  ]),
+                ]),
+              ]),
+              _vm._v(" "),
+              _c(
+                "div",
+                {
+                  staticClass: "modal-footer",
+                  staticStyle: { "place-content": "center" },
+                },
+                [
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-secondary",
+                      attrs: { type: "button" },
+                      on: {
+                        click: function ($event) {
+                          return _vm.cerrarModalEliminarAccesorios()
+                        },
+                      },
+                    },
+                    [_vm._v("Cerrar")]
+                  ),
+                ]
+              ),
+            ]),
+          ]
+        ),
+      ]
+    ),
+    _vm._v(" "),
+    _c(
+      "div",
+      {
         ref: "modalrep",
         staticClass: "modal fade bd-example-modal-lg",
         attrs: {
@@ -144394,7 +146699,7 @@ var render = function () {
                           staticStyle: { width: "100%" },
                         },
                         [
-                          _vm._m(7),
+                          _vm._m(8),
                           _vm._v(" "),
                           _vm.arrayAccesorio.length
                             ? _c(
@@ -144686,7 +146991,7 @@ var render = function () {
                           staticStyle: { width: "100%" },
                         },
                         [
-                          _vm._m(8),
+                          _vm._m(9),
                           _vm._v(" "),
                           _vm.arrayDispositivoPrint.length
                             ? _c(
@@ -145032,122 +147337,255 @@ var render = function () {
                                       staticClass: "zmdi zmdi-border-color",
                                     }),
                                     _vm._v(
-                                      "   Codigo:\n                              "
+                                      "   Estado:\n                              "
                                     ),
                                     _c(
-                                      "div",
-                                      { staticStyle: { position: "relative" } },
+                                      "select",
+                                      {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value: _vm.idestado,
+                                            expression: "idestado",
+                                          },
+                                        ],
+                                        staticClass: "form-select",
+                                        on: {
+                                          change: function ($event) {
+                                            var $$selectedVal =
+                                              Array.prototype.filter
+                                                .call(
+                                                  $event.target.options,
+                                                  function (o) {
+                                                    return o.selected
+                                                  }
+                                                )
+                                                .map(function (o) {
+                                                  var val =
+                                                    "_value" in o
+                                                      ? o._value
+                                                      : o.value
+                                                  return val
+                                                })
+                                            _vm.idestado = $event.target
+                                              .multiple
+                                              ? $$selectedVal
+                                              : $$selectedVal[0]
+                                          },
+                                        },
+                                      },
                                       [
-                                        _c("input", {
-                                          directives: [
-                                            {
-                                              name: "model",
-                                              rawName: "v-model",
-                                              value: _vm.codigo,
-                                              expression: "codigo",
-                                            },
-                                          ],
-                                          staticClass: "form-control",
-                                          class: {
-                                            "is-valid":
-                                              _vm.wasValidated &&
-                                              _vm.campoValido(_vm.codigo) &&
-                                              !_vm.codigoExiste,
-                                            "is-invalid":
-                                              _vm.wasValidated &&
-                                              (!_vm.campoValido(_vm.codigo) ||
-                                                _vm.codigoExiste),
+                                        _c(
+                                          "option",
+                                          {
+                                            attrs: { value: "0", disabled: "" },
                                           },
-                                          staticStyle: {
-                                            "background-image": "none",
-                                          },
-                                          attrs: {
-                                            type: "text",
-                                            placeholder:
-                                              "Ingrese Codigo de Accesorio - 0001",
-                                          },
-                                          domProps: { value: _vm.codigo },
-                                          on: {
-                                            input: function ($event) {
-                                              if ($event.target.composing) {
-                                                return
-                                              }
-                                              _vm.codigo = $event.target.value
-                                            },
-                                          },
-                                        }),
+                                          [_vm._v("Seleccione el Estado")]
+                                        ),
                                         _vm._v(" "),
-                                        _vm.validandoCodigo
-                                          ? _c(
-                                              "div",
-                                              {
-                                                staticStyle: {
-                                                  position: "absolute",
-                                                  right: "10px",
-                                                  top: "50%",
-                                                  transform: "translateY(-50%)",
-                                                },
+                                        _vm._l(
+                                          _vm.arrayEstado,
+                                          function (estado) {
+                                            return _c("option", {
+                                              key: estado.id,
+                                              domProps: {
+                                                value: estado.id,
+                                                textContent: _vm._s(
+                                                  estado.nombre
+                                                ),
                                               },
-                                              [
-                                                _c("i", {
-                                                  staticClass:
-                                                    "fa fa-spinner fa-spin",
-                                                  staticStyle: {
-                                                    color: "#007bff",
-                                                  },
-                                                }),
-                                              ]
-                                            )
-                                          : _vm.codigoExiste
-                                          ? _c(
-                                              "div",
-                                              {
-                                                staticStyle: {
-                                                  position: "absolute",
-                                                  right: "10px",
-                                                  top: "50%",
-                                                  transform: "translateY(-50%)",
-                                                },
-                                              },
-                                              [
-                                                _c("i", {
-                                                  staticClass:
-                                                    "fa fa-times-circle",
-                                                  staticStyle: {
-                                                    color: "#dc3545",
-                                                  },
-                                                }),
-                                              ]
-                                            )
-                                          : _vm.codigo && !_vm.codigoExiste
-                                          ? _c(
-                                              "div",
-                                              {
-                                                staticStyle: {
-                                                  position: "absolute",
-                                                  right: "10px",
-                                                  top: "50%",
-                                                  transform: "translateY(-50%)",
-                                                },
-                                              },
-                                              [
-                                                _c("i", {
-                                                  staticClass:
-                                                    "fa fa-check-circle",
-                                                  staticStyle: {
-                                                    color: "#28a745",
-                                                  },
-                                                }),
-                                              ]
-                                            )
-                                          : _vm._e(),
-                                      ]
+                                            })
+                                          }
+                                        ),
+                                      ],
+                                      2
                                     ),
                                   ]
                                 ),
                               ]),
                             ]
                           ),
+                        ]),
+                        _vm._v(" "),
+                        _c("div", { staticClass: "form-group row" }, [
+                          _c(
+                            "div",
+                            {
+                              staticClass: "col-md-12",
+                              staticStyle: { display: "flex" },
+                            },
+                            [
+                              _c("div", { staticClass: "col-md-12" }, [
+                                _c(
+                                  "legend",
+                                  { staticClass: "text-condensedLight2" },
+                                  [
+                                    _c("i", {
+                                      staticClass: "zmdi zmdi-border-color",
+                                    }),
+                                    _vm._v(
+                                      "   Denominación:  \n                                    "
+                                    ),
+                                    _c("input", {
+                                      directives: [
+                                        {
+                                          name: "model",
+                                          rawName: "v-model",
+                                          value: _vm.denominacion,
+                                          expression: "denominacion",
+                                        },
+                                      ],
+                                      staticClass: "form-control",
+                                      class: {
+                                        "is-valid":
+                                          _vm.wasValidated &&
+                                          _vm.campoValido(_vm.denominacion),
+                                        "is-invalid":
+                                          _vm.wasValidated &&
+                                          !_vm.campoValido(_vm.denominacion),
+                                      },
+                                      attrs: {
+                                        type: "text",
+                                        placeholder:
+                                          "Ingrese la Denominación (ej: Silla, Mesa, Cargador, etc.)",
+                                      },
+                                      domProps: { value: _vm.denominacion },
+                                      on: {
+                                        input: [
+                                          function ($event) {
+                                            if ($event.target.composing) {
+                                              return
+                                            }
+                                            _vm.denominacion =
+                                              $event.target.value
+                                          },
+                                          function ($event) {
+                                            return _vm.actualizarCodigo()
+                                          },
+                                        ],
+                                      },
+                                    }),
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "small",
+                                  { staticClass: "form-text text-muted" },
+                                  [
+                                    _vm._v(
+                                      "Se tomarán las 2 primeras letras de la categoría + 2 primeras letras de la denominación para el código"
+                                    ),
+                                  ]
+                                ),
+                              ]),
+                            ]
+                          ),
+                        ]),
+                        _vm._v(" "),
+                        _c("div", { staticClass: "form-group row" }, [
+                          _c("div", { staticClass: "col-md-12" }, [
+                            _c(
+                              "legend",
+                              { staticClass: "text-condensedLight2" },
+                              [
+                                _c("i", {
+                                  staticClass: "zmdi zmdi-border-color",
+                                }),
+                                _vm._v(
+                                  "   Codigo:\n                              "
+                                ),
+                                _c(
+                                  "div",
+                                  { staticStyle: { position: "relative" } },
+                                  [
+                                    _c("input", {
+                                      staticClass: "form-control",
+                                      class: {
+                                        "is-valid":
+                                          _vm.wasValidated &&
+                                          _vm.campoValido(_vm.codigoCompleto) &&
+                                          !_vm.codigoExiste,
+                                        "is-invalid":
+                                          _vm.wasValidated &&
+                                          (!_vm.campoValido(
+                                            _vm.codigoCompleto
+                                          ) ||
+                                            _vm.codigoExiste),
+                                      },
+                                      staticStyle: {
+                                        "background-image": "none",
+                                      },
+                                      attrs: {
+                                        type: "text",
+                                        placeholder:
+                                          "Código generado automáticamente",
+                                        readonly: "",
+                                      },
+                                      domProps: { value: _vm.codigoCompleto },
+                                    }),
+                                    _vm._v(" "),
+                                    _vm.validandoCodigo
+                                      ? _c(
+                                          "div",
+                                          {
+                                            staticStyle: {
+                                              position: "absolute",
+                                              right: "10px",
+                                              top: "50%",
+                                              transform: "translateY(-50%)",
+                                            },
+                                          },
+                                          [
+                                            _c("i", {
+                                              staticClass:
+                                                "fa fa-spinner fa-spin",
+                                              staticStyle: { color: "#007bff" },
+                                            }),
+                                          ]
+                                        )
+                                      : _vm.codigoExiste
+                                      ? _c(
+                                          "div",
+                                          {
+                                            staticStyle: {
+                                              position: "absolute",
+                                              right: "10px",
+                                              top: "50%",
+                                              transform: "translateY(-50%)",
+                                            },
+                                          },
+                                          [
+                                            _c("i", {
+                                              staticClass: "fa fa-times-circle",
+                                              staticStyle: { color: "#dc3545" },
+                                            }),
+                                          ]
+                                        )
+                                      : _vm.codigoCompleto && !_vm.codigoExiste
+                                      ? _c(
+                                          "div",
+                                          {
+                                            staticStyle: {
+                                              position: "absolute",
+                                              right: "10px",
+                                              top: "50%",
+                                              transform: "translateY(-50%)",
+                                            },
+                                          },
+                                          [
+                                            _c("i", {
+                                              staticClass: "fa fa-check-circle",
+                                              staticStyle: { color: "#28a745" },
+                                            }),
+                                          ]
+                                        )
+                                      : _vm._e(),
+                                  ]
+                                ),
+                              ]
+                            ),
+                          ]),
                         ]),
                         _vm._v(" "),
                         _c("div", { staticClass: "form-group row" }, [
@@ -145345,7 +147783,7 @@ var render = function () {
                               },
                             },
                             [
-                              _vm._m(9),
+                              _vm._m(10),
                               _vm._v(" "),
                               _c("div", { staticClass: "col-md-12" }, [
                                 _c("input", {
@@ -145491,7 +147929,7 @@ var render = function () {
         staticClass: "modal fade",
         attrs: { tabindex: "-1", role: "dialog", "aria-hidden": "true" },
       },
-      [_vm._m(10)]
+      [_vm._m(11)]
     ),
   ])
 }
@@ -145620,6 +148058,17 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "col-md-2" }, [
       _c("div", { staticClass: "form-group" }),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("tr", [
+      _c("td", { staticClass: "text-center", attrs: { colspan: "6" } }, [
+        _c("i", { staticClass: "fa fa-info-circle" }),
+        _vm._v(" No hay accesorios para eliminar"),
+      ]),
     ])
   },
   function () {
@@ -146705,6 +149154,1120 @@ var staticRenderFns = [
         _c("th", [_vm._v("Código")]),
         _vm._v(" "),
         _c("th", [_vm._v("Descripción")]),
+      ]),
+    ])
+  },
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Backups.vue?vue&type=template&id=1b468bd6&":
+/*!*******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Backups.vue?vue&type=template&id=1b468bd6& ***!
+  \*******************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render),
+/* harmony export */   staticRenderFns: () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("main", { staticClass: "main" }, [
+    _vm._m(0),
+    _vm._v(" "),
+    _c(
+      "div",
+      { staticClass: "container-fluid" },
+      [
+        _vm.listado == 1
+          ? [
+              _c("div", { staticClass: "row" }, [
+                _c("div", { staticClass: "col-md-12" }, [
+                  _c("div", { staticClass: "main-card mb-3 card" }, [
+                    _c("div", { staticClass: "card-header" }, [
+                      _vm._v(
+                        "\n                            Registro de backups\n                            "
+                      ),
+                      _c("div", { staticClass: "btn-actions-pane-right" }, [
+                        _c("div", { staticClass: "input-group" }, [
+                          _c("input", {
+                            directives: [
+                              {
+                                name: "model",
+                                rawName: "v-model",
+                                value: _vm.buscar,
+                                expression: "buscar",
+                              },
+                            ],
+                            staticClass: "form-control",
+                            attrs: {
+                              type: "text",
+                              placeholder: "Buscar backup",
+                            },
+                            domProps: { value: _vm.buscar },
+                            on: {
+                              keyup: function ($event) {
+                                if (
+                                  !$event.type.indexOf("key") &&
+                                  _vm._k(
+                                    $event.keyCode,
+                                    "enter",
+                                    13,
+                                    $event.key,
+                                    "Enter"
+                                  )
+                                ) {
+                                  return null
+                                }
+                                return _vm.listarBackup(1, _vm.buscar)
+                              },
+                              input: function ($event) {
+                                if ($event.target.composing) {
+                                  return
+                                }
+                                _vm.buscar = $event.target.value
+                              },
+                            },
+                          }),
+                          _vm._v(" "),
+                          _c(
+                            "button",
+                            {
+                              staticClass: "btn btn-primary",
+                              attrs: { type: "button" },
+                              on: {
+                                click: function ($event) {
+                                  return _vm.listarBackup(1, _vm.buscar)
+                                },
+                              },
+                            },
+                            [
+                              _c("i", { staticClass: "fa fa-search" }),
+                              _vm._v(
+                                " Buscar\n                                    "
+                              ),
+                            ]
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "button",
+                            {
+                              staticClass: "btn btn-secondary",
+                              attrs: { type: "button" },
+                              on: {
+                                click: function ($event) {
+                                  return _vm.abrirFormulario()
+                                },
+                              },
+                            },
+                            [
+                              _c("i", { staticClass: "fa fa-plus" }),
+                              _vm._v(
+                                " Registrar Backup\n                                    "
+                              ),
+                            ]
+                          ),
+                        ]),
+                      ]),
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "div",
+                      {
+                        staticClass: "table-responsive",
+                        staticStyle: { "text-align": "center" },
+                      },
+                      [
+                        _c(
+                          "table",
+                          {
+                            staticClass:
+                              "align-middle mb-0 table table-borderless table-striped table-hover",
+                          },
+                          [
+                            _vm._m(1),
+                            _vm._v(" "),
+                            _vm.arrayBackup.length > 0
+                              ? _c(
+                                  "tbody",
+                                  _vm._l(_vm.arrayBackup, function (backup) {
+                                    return _c("tr", { key: backup.id }, [
+                                      _c("td", {
+                                        domProps: {
+                                          textContent: _vm._s(
+                                            backup.fecha_backup
+                                          ),
+                                        },
+                                      }),
+                                      _vm._v(" "),
+                                      _c("td", [
+                                        _c("span", {
+                                          staticClass: "badge bg-info",
+                                          staticStyle: { color: "white" },
+                                          domProps: {
+                                            textContent: _vm._s(
+                                              backup.tipo_backup
+                                            ),
+                                          },
+                                        }),
+                                      ]),
+                                      _vm._v(" "),
+                                      _c("td", {
+                                        domProps: {
+                                          textContent: _vm._s(
+                                            backup.responsable
+                                          ),
+                                        },
+                                      }),
+                                      _vm._v(" "),
+                                      _c("td", {
+                                        domProps: {
+                                          textContent: _vm._s(
+                                            backup.medio_almacenamiento
+                                          ),
+                                        },
+                                      }),
+                                      _vm._v(" "),
+                                      _c("td", {
+                                        domProps: {
+                                          textContent: _vm._s(
+                                            backup.ruta_ubicacion
+                                              ? backup.ruta_ubicacion
+                                              : "Sin ruta"
+                                          ),
+                                        },
+                                      }),
+                                      _vm._v(" "),
+                                      _c("td", {
+                                        domProps: {
+                                          textContent: _vm._s(
+                                            backup.tamano_backup
+                                              ? backup.tamano_backup
+                                              : "Sin dato"
+                                          ),
+                                        },
+                                      }),
+                                      _vm._v(" "),
+                                      _c("td", {
+                                        domProps: {
+                                          textContent: _vm._s(
+                                            backup.total_usuarios
+                                          ),
+                                        },
+                                      }),
+                                      _vm._v(" "),
+                                      _c("td", [
+                                        _c("span", {
+                                          class: _vm.claseEstado(backup.estado),
+                                          domProps: {
+                                            textContent: _vm._s(backup.estado),
+                                          },
+                                        }),
+                                      ]),
+                                      _vm._v(" "),
+                                      _c("td", [
+                                        _c(
+                                          "button",
+                                          {
+                                            staticClass:
+                                              "btn btn-primary btn-sm",
+                                            attrs: { type: "button" },
+                                            on: {
+                                              click: function ($event) {
+                                                return _vm.verDetalle(backup.id)
+                                              },
+                                            },
+                                          },
+                                          [
+                                            _c("i", {
+                                              staticClass: "fa fa-eye",
+                                            }),
+                                          ]
+                                        ),
+                                        _vm._v(" "),
+                                        backup.ruta_ubicacion
+                                          ? _c(
+                                              "a",
+                                              {
+                                                staticClass:
+                                                  "btn btn-success btn-sm",
+                                                attrs: {
+                                                  href:
+                                                    "/backup/descargar/" +
+                                                    backup.id,
+                                                  target: "_blank",
+                                                },
+                                              },
+                                              [
+                                                _c("i", {
+                                                  staticClass: "fa fa-download",
+                                                }),
+                                              ]
+                                            )
+                                          : _vm._e(),
+                                      ]),
+                                    ])
+                                  }),
+                                  0
+                                )
+                              : _c("tbody", [_vm._m(2)]),
+                          ]
+                        ),
+                      ]
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "div",
+                      { staticClass: "d-block text-center card-footer" },
+                      [
+                        _c("nav", [
+                          _c(
+                            "ul",
+                            { staticClass: "pagination" },
+                            [
+                              _vm.pagination.current_page > 1
+                                ? _c("li", { staticClass: "page-item" }, [
+                                    _c(
+                                      "a",
+                                      {
+                                        staticClass: "page-link",
+                                        attrs: { href: "#" },
+                                        on: {
+                                          click: function ($event) {
+                                            $event.preventDefault()
+                                            return _vm.cambiarPagina(
+                                              _vm.pagination.current_page - 1,
+                                              _vm.buscar
+                                            )
+                                          },
+                                        },
+                                      },
+                                      [_vm._v("Ant")]
+                                    ),
+                                  ])
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm._l(_vm.pagesNumber, function (page) {
+                                return _c(
+                                  "li",
+                                  {
+                                    key: page,
+                                    staticClass: "page-item",
+                                    class: [
+                                      page == _vm.isActived ? "active" : "",
+                                    ],
+                                  },
+                                  [
+                                    _c("a", {
+                                      staticClass: "page-link",
+                                      attrs: { href: "#" },
+                                      domProps: { textContent: _vm._s(page) },
+                                      on: {
+                                        click: function ($event) {
+                                          $event.preventDefault()
+                                          return _vm.cambiarPagina(
+                                            page,
+                                            _vm.buscar
+                                          )
+                                        },
+                                      },
+                                    }),
+                                  ]
+                                )
+                              }),
+                              _vm._v(" "),
+                              _vm.pagination.current_page <
+                              _vm.pagination.last_page
+                                ? _c("li", { staticClass: "page-item" }, [
+                                    _c(
+                                      "a",
+                                      {
+                                        staticClass: "page-link",
+                                        attrs: { href: "#" },
+                                        on: {
+                                          click: function ($event) {
+                                            $event.preventDefault()
+                                            return _vm.cambiarPagina(
+                                              _vm.pagination.current_page + 1,
+                                              _vm.buscar
+                                            )
+                                          },
+                                        },
+                                      },
+                                      [_vm._v("Sig")]
+                                    ),
+                                  ])
+                                : _vm._e(),
+                            ],
+                            2
+                          ),
+                        ]),
+                      ]
+                    ),
+                  ]),
+                  _vm._v(" "),
+                  _vm.detalleBackup
+                    ? _c("div", { staticClass: "main-card mb-3 card" }, [
+                        _c("div", { staticClass: "card-header" }, [
+                          _vm._v(
+                            "\n                            Detalle del backup\n                            "
+                          ),
+                          _c("div", { staticClass: "btn-actions-pane-right" }, [
+                            _c(
+                              "button",
+                              {
+                                staticClass: "btn btn-secondary btn-sm",
+                                attrs: { type: "button" },
+                                on: {
+                                  click: function ($event) {
+                                    return _vm.cerrarDetalle()
+                                  },
+                                },
+                              },
+                              [_vm._v("Cerrar")]
+                            ),
+                          ]),
+                        ]),
+                        _vm._v(" "),
+                        _c("div", { staticClass: "card-body" }, [
+                          _c("div", { staticClass: "row" }, [
+                            _c("div", { staticClass: "col-md-3" }, [
+                              _c("strong", [_vm._v("Fecha:")]),
+                              _vm._v(
+                                " " + _vm._s(_vm.detalleBackup.fecha_backup)
+                              ),
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "col-md-3" }, [
+                              _c("strong", [_vm._v("Tipo:")]),
+                              _vm._v(
+                                " " + _vm._s(_vm.detalleBackup.tipo_backup)
+                              ),
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "col-md-3" }, [
+                              _c("strong", [_vm._v("Estado:")]),
+                              _vm._v(" " + _vm._s(_vm.detalleBackup.estado)),
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "col-md-3" }, [
+                              _c("strong", [_vm._v("Medio:")]),
+                              _vm._v(
+                                " " +
+                                  _vm._s(_vm.detalleBackup.medio_almacenamiento)
+                              ),
+                            ]),
+                          ]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "table-responsive mt-3" }, [
+                            _c(
+                              "table",
+                              {
+                                staticClass:
+                                  "align-middle mb-0 table table-borderless table-striped table-hover",
+                              },
+                              [
+                                _vm._m(3),
+                                _vm._v(" "),
+                                _c(
+                                  "tbody",
+                                  _vm._l(
+                                    _vm.detalleUsuarios,
+                                    function (usuario) {
+                                      return _c("tr", { key: usuario.id }, [
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(
+                                              usuario.nombre_completo
+                                            ),
+                                          },
+                                        }),
+                                        _vm._v(" "),
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(usuario.cargo),
+                                          },
+                                        }),
+                                        _vm._v(" "),
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(
+                                              usuario.area_departamento
+                                            ),
+                                          },
+                                        }),
+                                        _vm._v(" "),
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(
+                                              usuario.equipo_asignado
+                                                ? usuario.equipo_asignado
+                                                : "Sin equipo"
+                                            ),
+                                          },
+                                        }),
+                                        _vm._v(" "),
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(
+                                              usuario.correo_institucional
+                                            ),
+                                          },
+                                        }),
+                                        _vm._v(" "),
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(
+                                              usuario.numero_interno
+                                            ),
+                                          },
+                                        }),
+                                        _vm._v(" "),
+                                        _c("td", [
+                                          _c("span", {
+                                            class: _vm.claseEstado(
+                                              usuario.estado_backup
+                                            ),
+                                            domProps: {
+                                              textContent: _vm._s(
+                                                usuario.estado_backup
+                                              ),
+                                            },
+                                          }),
+                                        ]),
+                                      ])
+                                    }
+                                  ),
+                                  0
+                                ),
+                              ]
+                            ),
+                          ]),
+                        ]),
+                      ])
+                    : _vm._e(),
+                ]),
+              ]),
+            ]
+          : [
+              _c("div", { staticClass: "main-card mb-3 card" }, [
+                _c("div", { staticClass: "card-header" }, [
+                  _vm._v(
+                    "\n                    Nuevo backup\n                    "
+                  ),
+                  _c("div", { staticClass: "btn-actions-pane-right" }, [
+                    _c(
+                      "button",
+                      {
+                        staticClass: "btn btn-secondary btn-sm",
+                        attrs: { type: "button" },
+                        on: {
+                          click: function ($event) {
+                            return _vm.cerrarFormulario()
+                          },
+                        },
+                      },
+                      [_vm._v("Volver")]
+                    ),
+                  ]),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "card-body" }, [
+                  _c("div", { staticClass: "row" }, [
+                    _c("div", { staticClass: "col-md-3" }, [
+                      _c("label", [_vm._v("Fecha del backup")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.fecha_backup,
+                            expression: "fecha_backup",
+                          },
+                        ],
+                        staticClass: "form-control",
+                        attrs: { type: "date" },
+                        domProps: { value: _vm.fecha_backup },
+                        on: {
+                          input: function ($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.fecha_backup = $event.target.value
+                          },
+                        },
+                      }),
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "col-md-3" }, [
+                      _c("label", [_vm._v("Tipo de backup")]),
+                      _vm._v(" "),
+                      _c(
+                        "select",
+                        {
+                          directives: [
+                            {
+                              name: "model",
+                              rawName: "v-model",
+                              value: _vm.tipo_backup,
+                              expression: "tipo_backup",
+                            },
+                          ],
+                          staticClass: "form-select",
+                          on: {
+                            change: function ($event) {
+                              var $$selectedVal = Array.prototype.filter
+                                .call($event.target.options, function (o) {
+                                  return o.selected
+                                })
+                                .map(function (o) {
+                                  var val = "_value" in o ? o._value : o.value
+                                  return val
+                                })
+                              _vm.tipo_backup = $event.target.multiple
+                                ? $$selectedVal
+                                : $$selectedVal[0]
+                            },
+                          },
+                        },
+                        [
+                          _c("option", { attrs: { value: "COMPLETO" } }, [
+                            _vm._v("Completo"),
+                          ]),
+                          _vm._v(" "),
+                          _c("option", { attrs: { value: "MANUAL" } }, [
+                            _vm._v("Manual"),
+                          ]),
+                        ]
+                      ),
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "col-md-3" }, [
+                      _c("label", [_vm._v("Medio de almacenamiento")]),
+                      _vm._v(" "),
+                      _c(
+                        "select",
+                        {
+                          directives: [
+                            {
+                              name: "model",
+                              rawName: "v-model",
+                              value: _vm.medio_almacenamiento,
+                              expression: "medio_almacenamiento",
+                            },
+                          ],
+                          staticClass: "form-select",
+                          on: {
+                            change: function ($event) {
+                              var $$selectedVal = Array.prototype.filter
+                                .call($event.target.options, function (o) {
+                                  return o.selected
+                                })
+                                .map(function (o) {
+                                  var val = "_value" in o ? o._value : o.value
+                                  return val
+                                })
+                              _vm.medio_almacenamiento = $event.target.multiple
+                                ? $$selectedVal
+                                : $$selectedVal[0]
+                            },
+                          },
+                        },
+                        [
+                          _c("option", { attrs: { value: "", disabled: "" } }, [
+                            _vm._v("Seleccione el medio"),
+                          ]),
+                          _vm._v(" "),
+                          _vm._l(_vm.mediosAlmacenamiento, function (medio) {
+                            return _c("option", {
+                              key: medio,
+                              domProps: {
+                                value: medio,
+                                textContent: _vm._s(medio),
+                              },
+                            })
+                          }),
+                        ],
+                        2
+                      ),
+                    ]),
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "row mt-3" }, [
+                    _c("div", { staticClass: "col-md-7" }, [
+                      _c("label", [
+                        _vm._v("Ruta o carpeta donde se generará el CSV"),
+                      ]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.ruta_ubicacion,
+                            expression: "ruta_ubicacion",
+                          },
+                        ],
+                        staticClass: "form-control",
+                        attrs: {
+                          type: "text",
+                          list: "rutasBackup",
+                          placeholder:
+                            "Ej: C:\\Users\\Usuario\\Desktop\\Backups o D:\\Backups\\backup.csv",
+                        },
+                        domProps: { value: _vm.ruta_ubicacion },
+                        on: {
+                          input: function ($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.ruta_ubicacion = $event.target.value
+                          },
+                        },
+                      }),
+                      _vm._v(" "),
+                      _c(
+                        "datalist",
+                        { attrs: { id: "rutasBackup" } },
+                        _vm._l(_vm.rutasSugeridas, function (ruta) {
+                          return _c("option", {
+                            key: ruta,
+                            domProps: { value: ruta },
+                          })
+                        }),
+                        0
+                      ),
+                      _vm._v(" "),
+                      _c("small", { staticClass: "text-muted" }, [
+                        _vm._v(
+                          "Puede seleccionar una ruta sugerida o pegar la carpeta donde se generará el archivo CSV."
+                        ),
+                      ]),
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "col-md-5" }, [
+                      _c("label", [_vm._v("Observaciones")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.observaciones,
+                            expression: "observaciones",
+                          },
+                        ],
+                        staticClass: "form-control",
+                        attrs: {
+                          type: "text",
+                          placeholder: "Problemas o comentarios",
+                        },
+                        domProps: { value: _vm.observaciones },
+                        on: {
+                          input: function ($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.observaciones = $event.target.value
+                          },
+                        },
+                      }),
+                    ]),
+                  ]),
+                  _vm._v(" "),
+                  _vm._m(4),
+                  _vm._v(" "),
+                  _vm.tipo_backup == "COMPLETO"
+                    ? _c("div", { staticClass: "alert alert-info mt-3" }, [
+                        _vm._v(
+                          "\n                        Se registrará backup para todos los usuarios activos de tu sede.\n                    "
+                        ),
+                      ])
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _vm.tipo_backup == "MANUAL"
+                    ? _c("div", { staticClass: "mt-3" }, [
+                        _c("div", { staticClass: "row mb-2" }, [
+                          _c("div", { staticClass: "col-md-8" }, [
+                            _c("input", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: _vm.buscarUsuario,
+                                  expression: "buscarUsuario",
+                                },
+                              ],
+                              staticClass: "form-control",
+                              attrs: {
+                                type: "text",
+                                placeholder:
+                                  "Buscar usuario por nombre, cargo, área o correo",
+                              },
+                              domProps: { value: _vm.buscarUsuario },
+                              on: {
+                                input: function ($event) {
+                                  if ($event.target.composing) {
+                                    return
+                                  }
+                                  _vm.buscarUsuario = $event.target.value
+                                },
+                              },
+                            }),
+                          ]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "col-md-4 text-end" }, [
+                            _c(
+                              "button",
+                              {
+                                staticClass: "btn btn-primary",
+                                attrs: { type: "button" },
+                                on: {
+                                  click: function ($event) {
+                                    return _vm.seleccionarTodosFiltrados()
+                                  },
+                                },
+                              },
+                              [
+                                _vm._v(
+                                  "\n                                    Seleccionar visibles\n                                "
+                                ),
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "button",
+                              {
+                                staticClass: "btn btn-secondary",
+                                attrs: { type: "button" },
+                                on: {
+                                  click: function ($event) {
+                                    return _vm.limpiarSeleccion()
+                                  },
+                                },
+                              },
+                              [
+                                _vm._v(
+                                  "\n                                    Limpiar\n                                "
+                                ),
+                              ]
+                            ),
+                          ]),
+                        ]),
+                        _vm._v(" "),
+                        _c(
+                          "div",
+                          {
+                            staticClass: "table-responsive",
+                            staticStyle: {
+                              "max-height": "420px",
+                              "overflow-y": "auto",
+                            },
+                          },
+                          [
+                            _c(
+                              "table",
+                              {
+                                staticClass:
+                                  "align-middle mb-0 table table-borderless table-striped table-hover",
+                              },
+                              [
+                                _vm._m(5),
+                                _vm._v(" "),
+                                _c(
+                                  "tbody",
+                                  _vm._l(
+                                    _vm.usuariosFiltrados,
+                                    function (usuario) {
+                                      return _c("tr", { key: usuario.id }, [
+                                        _c("td", [
+                                          _c("input", {
+                                            directives: [
+                                              {
+                                                name: "model",
+                                                rawName: "v-model",
+                                                value: _vm.usuarios,
+                                                expression: "usuarios",
+                                              },
+                                            ],
+                                            attrs: { type: "checkbox" },
+                                            domProps: {
+                                              value: usuario.id,
+                                              checked: Array.isArray(
+                                                _vm.usuarios
+                                              )
+                                                ? _vm._i(
+                                                    _vm.usuarios,
+                                                    usuario.id
+                                                  ) > -1
+                                                : _vm.usuarios,
+                                            },
+                                            on: {
+                                              change: function ($event) {
+                                                var $$a = _vm.usuarios,
+                                                  $$el = $event.target,
+                                                  $$c = $$el.checked
+                                                    ? true
+                                                    : false
+                                                if (Array.isArray($$a)) {
+                                                  var $$v = usuario.id,
+                                                    $$i = _vm._i($$a, $$v)
+                                                  if ($$el.checked) {
+                                                    $$i < 0 &&
+                                                      (_vm.usuarios =
+                                                        $$a.concat([$$v]))
+                                                  } else {
+                                                    $$i > -1 &&
+                                                      (_vm.usuarios = $$a
+                                                        .slice(0, $$i)
+                                                        .concat(
+                                                          $$a.slice($$i + 1)
+                                                        ))
+                                                  }
+                                                } else {
+                                                  _vm.usuarios = $$c
+                                                }
+                                              },
+                                            },
+                                          }),
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(usuario.nombre),
+                                          },
+                                        }),
+                                        _vm._v(" "),
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(usuario.cargo),
+                                          },
+                                        }),
+                                        _vm._v(" "),
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(usuario.area),
+                                          },
+                                        }),
+                                        _vm._v(" "),
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(
+                                              usuario.equipo_asignado
+                                                ? usuario.equipo_asignado
+                                                : "Sin equipo"
+                                            ),
+                                          },
+                                        }),
+                                        _vm._v(" "),
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(usuario.email),
+                                          },
+                                        }),
+                                        _vm._v(" "),
+                                        _c("td", {
+                                          domProps: {
+                                            textContent: _vm._s(
+                                              usuario.interno
+                                            ),
+                                          },
+                                        }),
+                                      ])
+                                    }
+                                  ),
+                                  0
+                                ),
+                              ]
+                            ),
+                          ]
+                        ),
+                        _vm._v(" "),
+                        _c("p", { staticClass: "mt-2" }, [
+                          _vm._v(
+                            "\n                            Usuarios seleccionados: "
+                          ),
+                          _c("strong", [_vm._v(_vm._s(_vm.usuarios.length))]),
+                        ]),
+                      ])
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "text-center mt-4" }, [
+                    _c(
+                      "button",
+                      {
+                        staticClass: "btn btn-primary",
+                        attrs: { type: "button", disabled: _vm.guardando },
+                        on: {
+                          click: function ($event) {
+                            return _vm.registrarBackup()
+                          },
+                        },
+                      },
+                      [
+                        _c("i", { staticClass: "fa fa-save" }),
+                        _vm._v(" Guardar backup\n                        "),
+                      ]
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "button",
+                      {
+                        staticClass: "btn btn-secondary",
+                        attrs: { type: "button" },
+                        on: {
+                          click: function ($event) {
+                            return _vm.cerrarFormulario()
+                          },
+                        },
+                      },
+                      [
+                        _vm._v(
+                          "\n                            Cancelar\n                        "
+                        ),
+                      ]
+                    ),
+                  ]),
+                ]),
+              ]),
+            ],
+      ],
+      2
+    ),
+  ])
+}
+var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("section", { staticClass: "full-width header-well" }, [
+      _c("div", { staticClass: "full-width header-well-icon" }, [
+        _c("img", {
+          staticClass: "icono-fundi",
+          attrs: { src: "/imagenes/icono.png", width: "60", height: "60" },
+        }),
+      ]),
+      _vm._v(" "),
+      _c(
+        "div",
+        {
+          staticClass: "full-width header-well-text",
+          staticStyle: { "text-align": "center" },
+        },
+        [
+          _c("p", { staticClass: "text-GT Eesti Pro Display Bold" }, [
+            _vm._v("BACKUPS POR SEDE"),
+          ]),
+        ]
+      ),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("thead", [
+      _c("tr", [
+        _c("th", [_vm._v("Fecha")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Tipo")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Responsable")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Medio")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Ruta / Ubicación")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Tamaño")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Usuarios")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Estado")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Opciones")]),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("tr", [
+      _c(
+        "td",
+        { staticStyle: { "text-align": "center" }, attrs: { colspan: "9" } },
+        [
+          _c("i", { staticClass: "fa fa-info-circle" }),
+          _vm._v(
+            " No hay backups registrados\n                                        "
+          ),
+        ]
+      ),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("thead", [
+      _c("tr", [
+        _c("th", [_vm._v("Nombre completo")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Cargo")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Área/Departamento")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Equipo asignado")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Correo")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Número interno")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Estado")]),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "alert alert-secondary mt-3" }, [
+      _vm._v("\n                        Se generará un archivo "),
+      _c("strong", [_vm._v("CSV para Excel")]),
+      _vm._v(
+        " en la ruta indicada. El tamaño se calculará automáticamente después de crear el archivo.\n                    "
+      ),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("thead", [
+      _c("tr", [
+        _c("th", [_vm._v("Seleccionar")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Nombre completo")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Cargo")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Área/Departamento")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Equipo asignado")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Correo")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Número interno")]),
       ]),
     ])
   },
@@ -149977,7 +153540,7 @@ var render = function () {
                             ],
                             staticClass: "form-control",
                             attrs: {
-                              type: "text-GT Eesti Pro Display Light",
+                              type: "text",
                               placeholder: "Texto a buscar",
                             },
                             domProps: { value: _vm.buscar },
@@ -150125,7 +153688,7 @@ var render = function () {
                                 "tbody",
                                 _vm._l(
                                   _vm.dispositivosFiltrados,
-                                  function (dispositivo) {
+                                  function (dispositivo, index) {
                                     return _c(
                                       "tr",
                                       {
@@ -150138,6 +153701,15 @@ var render = function () {
                                         },
                                       },
                                       [
+                                        _c("td", {
+                                          staticClass: "text-center text-muted",
+                                          domProps: {
+                                            textContent: _vm._s(
+                                              _vm.numeroRegistro(index)
+                                            ),
+                                          },
+                                        }),
+                                        _vm._v(" "),
                                         _c(
                                           "td",
                                           {
@@ -150496,8 +154068,33 @@ var render = function () {
                     _vm._v(" "),
                     _c(
                       "div",
-                      { staticClass: "d-block text-center card-footer" },
+                      {
+                        staticClass: "d-block text-center card-footer",
+                        staticStyle: {
+                          position: "relative",
+                          "min-height": "56px",
+                        },
+                      },
                       [
+                        _c(
+                          "button",
+                          {
+                            staticClass: "btn btn-danger",
+                            staticStyle: {
+                              position: "absolute",
+                              right: "1rem",
+                              top: "50%",
+                              transform: "translateY(-50%)",
+                            },
+                            attrs: { type: "button" },
+                            on: { click: _vm.abrirModalEliminarDispositivos },
+                          },
+                          [
+                            _c("i", { staticClass: "fa fa-trash" }),
+                            _vm._v("  Eliminar múltiples\n                 "),
+                          ]
+                        ),
+                        _vm._v(" "),
                         _c(
                           "nav",
                           {
@@ -150914,6 +154511,879 @@ var render = function () {
     _c(
       "div",
       {
+        ref: "modalEliminarDispositivos",
+        staticClass: "modal fade bd-example-modal-lg",
+        attrs: { tabindex: "-1", role: "dialog", "aria-hidden": "true" },
+      },
+      [
+        _c(
+          "div",
+          {
+            staticClass: "modal-dialog modal-lg",
+            staticStyle: { "margin-top": "5% !important" },
+          },
+          [
+            _c("div", { staticClass: "modal-content" }, [
+              _c("div", { staticClass: "modal-header" }, [
+                _c("i", { staticClass: "zmdi zmdi-delete" }),
+                _vm._v(" "),
+                _c("h4", { staticClass: "modal-title" }, [
+                  _vm._v("Eliminar dispositivos"),
+                ]),
+                _vm._v(" "),
+                _c("button", {
+                  staticClass: "btn-close",
+                  staticStyle: { margin: "0" },
+                  attrs: { type: "button", "aria-label": "Close" },
+                  on: {
+                    click: function ($event) {
+                      return _vm.cerrarModalEliminarDispositivos()
+                    },
+                  },
+                }),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "modal-body" }, [
+                _c("div", { staticClass: "input-group mb-3" }, [
+                  _c(
+                    "select",
+                    {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.condicionEliminar,
+                          expression: "condicionEliminar",
+                        },
+                      ],
+                      staticClass: "form-select",
+                      on: {
+                        change: [
+                          function ($event) {
+                            var $$selectedVal = Array.prototype.filter
+                              .call($event.target.options, function (o) {
+                                return o.selected
+                              })
+                              .map(function (o) {
+                                var val = "_value" in o ? o._value : o.value
+                                return val
+                              })
+                            _vm.condicionEliminar = $event.target.multiple
+                              ? $$selectedVal
+                              : $$selectedVal[0]
+                          },
+                          function ($event) {
+                            return _vm.listarDispositivosEliminar(1)
+                          },
+                        ],
+                      },
+                    },
+                    [
+                      _c("option", { attrs: { value: "" } }, [_vm._v("Todos")]),
+                      _vm._v(" "),
+                      _c("option", { attrs: { value: "1" } }, [
+                        _vm._v("Asignados"),
+                      ]),
+                      _vm._v(" "),
+                      _c("option", { attrs: { value: "0" } }, [
+                        _vm._v("No Asignados"),
+                      ]),
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "select",
+                    {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.estadoEliminar,
+                          expression: "estadoEliminar",
+                        },
+                      ],
+                      staticClass: "form-select",
+                      on: {
+                        change: [
+                          function ($event) {
+                            var $$selectedVal = Array.prototype.filter
+                              .call($event.target.options, function (o) {
+                                return o.selected
+                              })
+                              .map(function (o) {
+                                var val = "_value" in o ? o._value : o.value
+                                return val
+                              })
+                            _vm.estadoEliminar = $event.target.multiple
+                              ? $$selectedVal
+                              : $$selectedVal[0]
+                          },
+                          function ($event) {
+                            return _vm.listarDispositivosEliminar(1)
+                          },
+                        ],
+                      },
+                    },
+                    [
+                      _c("option", { attrs: { value: "" } }, [_vm._v("Todos")]),
+                      _vm._v(" "),
+                      _c("option", { attrs: { value: "0" } }, [
+                        _vm._v("Desactivados"),
+                      ]),
+                      _vm._v(" "),
+                      _c("option", { attrs: { value: "1" } }, [
+                        _vm._v("Activados"),
+                      ]),
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.buscarEliminar,
+                        expression: "buscarEliminar",
+                      },
+                    ],
+                    staticClass: "form-control",
+                    attrs: { type: "text", placeholder: "Texto a buscar" },
+                    domProps: { value: _vm.buscarEliminar },
+                    on: {
+                      keyup: function ($event) {
+                        if (
+                          !$event.type.indexOf("key") &&
+                          _vm._k(
+                            $event.keyCode,
+                            "enter",
+                            13,
+                            $event.key,
+                            "Enter"
+                          )
+                        ) {
+                          return null
+                        }
+                        return _vm.listarDispositivosEliminar(1)
+                      },
+                      input: function ($event) {
+                        if ($event.target.composing) {
+                          return
+                        }
+                        _vm.buscarEliminar = $event.target.value
+                      },
+                    },
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-primary",
+                      attrs: { type: "button" },
+                      on: {
+                        click: function ($event) {
+                          return _vm.listarDispositivosEliminar(1)
+                        },
+                      },
+                    },
+                    [
+                      _c("i", { staticClass: "fa fa-search" }),
+                      _vm._v(" Buscar\n                                "),
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _vm.selectedDispositivos.length > 0
+                    ? _c(
+                        "button",
+                        {
+                          staticClass: "btn btn-danger",
+                          attrs: { type: "button" },
+                          on: { click: _vm.eliminarDispositivosSeleccionados },
+                        },
+                        [
+                          _c("i", { staticClass: "fa fa-trash" }),
+                          _vm._v(
+                            " Eliminar (" +
+                              _vm._s(_vm.selectedDispositivos.length) +
+                              ")\n                                "
+                          ),
+                        ]
+                      )
+                    : _vm._e(),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "table-responsive" }, [
+                  _c(
+                    "table",
+                    {
+                      staticClass:
+                        "align-middle mb-0 table table-borderless table-striped table-hover",
+                    },
+                    [
+                      _c("thead", [
+                        _c("tr", [
+                          _c("th", { staticClass: "text-center" }, [
+                            _c("input", {
+                              attrs: { type: "checkbox" },
+                              domProps: {
+                                checked:
+                                  _vm.todosDispositivosVisiblesSeleccionados,
+                              },
+                              on: {
+                                change: _vm.toggleSeleccionDispositivosVisibles,
+                              },
+                            }),
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "text-center" }, [
+                            _vm._v("Imagen"),
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "text-center" }, [
+                            _vm._v("Categoría"),
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "text-center" }, [
+                            _vm._v("Descripción"),
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "text-center" }, [
+                            _vm._v("Estado"),
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "text-center" }, [
+                            _vm._v("Asignación"),
+                          ]),
+                        ]),
+                      ]),
+                      _vm._v(" "),
+                      _vm.arrayDispositivoEliminar.length > 0
+                        ? _c(
+                            "tbody",
+                            _vm._l(
+                              _vm.arrayDispositivoEliminar,
+                              function (dispositivo) {
+                                return _c("tr", { key: dispositivo.id }, [
+                                  _c("td", { staticClass: "text-center" }, [
+                                    _c("input", {
+                                      directives: [
+                                        {
+                                          name: "model",
+                                          rawName: "v-model",
+                                          value: _vm.selectedDispositivos,
+                                          expression: "selectedDispositivos",
+                                        },
+                                      ],
+                                      attrs: { type: "checkbox" },
+                                      domProps: {
+                                        value: dispositivo.id,
+                                        checked: Array.isArray(
+                                          _vm.selectedDispositivos
+                                        )
+                                          ? _vm._i(
+                                              _vm.selectedDispositivos,
+                                              dispositivo.id
+                                            ) > -1
+                                          : _vm.selectedDispositivos,
+                                      },
+                                      on: {
+                                        change: function ($event) {
+                                          var $$a = _vm.selectedDispositivos,
+                                            $$el = $event.target,
+                                            $$c = $$el.checked ? true : false
+                                          if (Array.isArray($$a)) {
+                                            var $$v = dispositivo.id,
+                                              $$i = _vm._i($$a, $$v)
+                                            if ($$el.checked) {
+                                              $$i < 0 &&
+                                                (_vm.selectedDispositivos =
+                                                  $$a.concat([$$v]))
+                                            } else {
+                                              $$i > -1 &&
+                                                (_vm.selectedDispositivos = $$a
+                                                  .slice(0, $$i)
+                                                  .concat($$a.slice($$i + 1)))
+                                            }
+                                          } else {
+                                            _vm.selectedDispositivos = $$c
+                                          }
+                                        },
+                                      },
+                                    }),
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", { staticClass: "text-center" }, [
+                                    _c("img", {
+                                      staticClass: "rounded-circle",
+                                      attrs: {
+                                        src: dispositivo.imagen
+                                          ? "/imagenes/dispositivos/" +
+                                            dispositivo.imagen
+                                          : "/imagenes/dispositivos/producto.png",
+                                        width: "50",
+                                        height: "50",
+                                      },
+                                    }),
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", { staticClass: "text-center" }, [
+                                    _vm._v(_vm._s(dispositivo.ncategoria)),
+                                    _c("br"),
+                                    _c("strong", [
+                                      _vm._v(_vm._s(dispositivo.codigo)),
+                                    ]),
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    staticClass: "text-center",
+                                    domProps: {
+                                      textContent: _vm._s(
+                                        dispositivo.descripcion
+                                      ),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    staticClass: "text-center",
+                                    domProps: {
+                                      textContent: _vm._s(dispositivo.nestado),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", { staticClass: "text-center" }, [
+                                    dispositivo.condicion == 1
+                                      ? _c("div", [
+                                          _c(
+                                            "span",
+                                            { staticClass: "badge bg-success" },
+                                            [_vm._v("Asignado")]
+                                          ),
+                                          _c("br"),
+                                          _vm._v(" "),
+                                          _c(
+                                            "span",
+                                            {
+                                              staticClass: "badge bg-info",
+                                              staticStyle: { color: "white" },
+                                            },
+                                            [
+                                              _vm._v(
+                                                _vm._s(dispositivo.asignado)
+                                              ),
+                                            ]
+                                          ),
+                                        ])
+                                      : _c(
+                                          "span",
+                                          { staticClass: "badge bg-danger" },
+                                          [_vm._v("No Asignado")]
+                                        ),
+                                  ]),
+                                ])
+                              }
+                            ),
+                            0
+                          )
+                        : _c("tbody", [_vm._m(8)]),
+                    ]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "d-block text-center card-footer" }, [
+                  _c(
+                    "nav",
+                    {
+                      staticStyle: {
+                        display: "flex",
+                        "justify-content": "center",
+                      },
+                    },
+                    [
+                      _c(
+                        "ul",
+                        { staticClass: "pagination" },
+                        [
+                          _vm.paginationEliminar.current_page > 1
+                            ? _c("li", { staticClass: "page-item" }, [
+                                _c(
+                                  "a",
+                                  {
+                                    staticClass: "page-link",
+                                    attrs: { href: "#" },
+                                    on: {
+                                      click: function ($event) {
+                                        $event.preventDefault()
+                                        return _vm.cambiarPaginaEliminarDispositivos(
+                                          _vm.paginationEliminar.current_page -
+                                            1
+                                        )
+                                      },
+                                    },
+                                  },
+                                  [_vm._v("Ant")]
+                                ),
+                              ])
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm._l(_vm.pagesNumberEliminar, function (page) {
+                            return _c(
+                              "li",
+                              {
+                                key: page,
+                                staticClass: "page-item",
+                                class: [
+                                  page == _vm.paginationEliminar.current_page
+                                    ? "active"
+                                    : "",
+                                ],
+                              },
+                              [
+                                _c("a", {
+                                  staticClass: "page-link",
+                                  attrs: { href: "#" },
+                                  domProps: { textContent: _vm._s(page) },
+                                  on: {
+                                    click: function ($event) {
+                                      $event.preventDefault()
+                                      return _vm.cambiarPaginaEliminarDispositivos(
+                                        page
+                                      )
+                                    },
+                                  },
+                                }),
+                              ]
+                            )
+                          }),
+                          _vm._v(" "),
+                          _vm.paginationEliminar.current_page <
+                          _vm.paginationEliminar.last_page
+                            ? _c("li", { staticClass: "page-item" }, [
+                                _c(
+                                  "a",
+                                  {
+                                    staticClass: "page-link",
+                                    attrs: { href: "#" },
+                                    on: {
+                                      click: function ($event) {
+                                        $event.preventDefault()
+                                        return _vm.cambiarPaginaEliminarDispositivos(
+                                          _vm.paginationEliminar.current_page +
+                                            1
+                                        )
+                                      },
+                                    },
+                                  },
+                                  [_vm._v("Sig")]
+                                ),
+                              ])
+                            : _vm._e(),
+                        ],
+                        2
+                      ),
+                    ]
+                  ),
+                ]),
+              ]),
+              _vm._v(" "),
+              _c(
+                "div",
+                {
+                  staticClass: "modal-footer",
+                  staticStyle: { "place-content": "center" },
+                },
+                [
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-secondary",
+                      attrs: { type: "button" },
+                      on: {
+                        click: function ($event) {
+                          return _vm.cerrarModalEliminarDispositivos()
+                        },
+                      },
+                    },
+                    [_vm._v("Cerrar")]
+                  ),
+                ]
+              ),
+            ]),
+          ]
+        ),
+      ]
+    ),
+    _vm._v(" "),
+    _c(
+      "div",
+      {
+        ref: "modalDetalle",
+        staticClass: "modal fade bd-example-modal-lg",
+        attrs: { tabindex: "-1", role: "dialog", "aria-hidden": "true" },
+      },
+      [
+        _c(
+          "div",
+          {
+            staticClass: "modal-dialog modal-lg",
+            staticStyle: { "margin-top": "5% !important" },
+          },
+          [
+            _c("div", { staticClass: "modal-content" }, [
+              _c("div", { staticClass: "modal-header" }, [
+                _c("i", { staticClass: "zmdi zmdi-washing-machine" }),
+                _vm._v(" "),
+                _c("h4", { staticClass: "modal-title" }, [
+                  _vm._v("Detalle del Dispositivo"),
+                ]),
+                _vm._v(" "),
+                _c("button", {
+                  staticClass: "btn-close",
+                  staticStyle: { margin: "0" },
+                  attrs: { type: "button", "aria-label": "Close" },
+                  on: {
+                    click: function ($event) {
+                      return _vm.cerrarModalDetalle()
+                    },
+                  },
+                }),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "modal-body" }, [
+                _c("div", { staticClass: "table-responsive" }, [
+                  _c(
+                    "table",
+                    {
+                      staticClass:
+                        "align-middle mb-0 table table-borderless table-striped table-hover",
+                      staticStyle: { "text-align": "center" },
+                    },
+                    [
+                      _vm._m(9),
+                      _vm._v(" "),
+                      _vm.arrayDispositivoDetalle.length
+                        ? _c(
+                            "tbody",
+                            _vm._l(
+                              _vm.arrayDispositivoDetalle,
+                              function (dispositivo) {
+                                return _c("tr", { key: dispositivo.id }, [
+                                  _c("td", [
+                                    _c("img", {
+                                      staticClass: "rounded-circle",
+                                      staticStyle: { cursor: "pointer" },
+                                      attrs: {
+                                        src: dispositivo.imagen
+                                          ? "/imagenes/dispositivos/" +
+                                            dispositivo.imagen
+                                          : "/imagenes/dispositivos/producto.png",
+                                        width: "90",
+                                        height: "90",
+                                      },
+                                      on: {
+                                        click: function ($event) {
+                                          return _vm.abrirImagenGrande(
+                                            dispositivo.imagen
+                                              ? "/imagenes/dispositivos/" +
+                                                  dispositivo.imagen
+                                              : "/imagenes/dispositivos/producto.png"
+                                          )
+                                        },
+                                      },
+                                    }),
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(
+                                        dispositivo.ncategoria
+                                      ),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(dispositivo.marca),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(dispositivo.modelo),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(dispositivo.serial),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(dispositivo.color),
+                                    },
+                                  }),
+                                ])
+                              }
+                            ),
+                            0
+                          )
+                        : _vm._e(),
+                    ]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "table-responsive mt-3" }, [
+                  _c(
+                    "table",
+                    {
+                      staticClass:
+                        "align-middle mb-0 table table-borderless table-striped table-hover",
+                      staticStyle: { "text-align": "center" },
+                    },
+                    [
+                      _vm._m(10),
+                      _vm._v(" "),
+                      _vm.arrayDispositivoDetalle.length
+                        ? _c(
+                            "tbody",
+                            _vm._l(
+                              _vm.arrayDispositivoDetalle,
+                              function (dispositivo) {
+                                return _c("tr", { key: dispositivo.id }, [
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(
+                                        dispositivo.fecha_compra
+                                      ),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(dispositivo.nestado),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(
+                                        dispositivo.asignado
+                                          ? dispositivo.asignado
+                                          : "Sin Asignar"
+                                      ),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(
+                                        dispositivo.area
+                                          ? dispositivo.area
+                                          : "Sin Asignar"
+                                      ),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(
+                                        dispositivo.fecha_asignacion
+                                          ? dispositivo.fecha_asignacion
+                                          : "Sin Asignar"
+                                      ),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    staticStyle: { color: "red" },
+                                    domProps: {
+                                      textContent: _vm._s(
+                                        dispositivo.fecha_mantenimiento_proximo
+                                          ? dispositivo.fecha_mantenimiento_proximo
+                                          : "Sin Fecha de Mantenimiento"
+                                      ),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(
+                                        _vm.formatDate(dispositivo.created_at)
+                                      ),
+                                    },
+                                  }),
+                                ])
+                              }
+                            ),
+                            0
+                          )
+                        : _vm._e(),
+                    ]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "table-responsive mt-3" }, [
+                  _c(
+                    "table",
+                    {
+                      staticClass:
+                        "align-middle mb-0 table table-borderless table-striped table-hover",
+                      staticStyle: { "text-align": "center" },
+                    },
+                    [
+                      _vm._m(11),
+                      _vm._v(" "),
+                      _vm.arrayDispositivoDetalle.length
+                        ? _c(
+                            "tbody",
+                            _vm._l(
+                              _vm.arrayDispositivoDetalle,
+                              function (dispositivo) {
+                                return _c("tr", { key: dispositivo.id }, [
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(
+                                        dispositivo.descripcion
+                                      ),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    domProps: {
+                                      textContent: _vm._s(dispositivo.ipred),
+                                    },
+                                  }),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    dispositivo.codigoQR
+                                      ? _c("img", {
+                                          staticStyle: {
+                                            "border-radius": "0px",
+                                          },
+                                          attrs: {
+                                            src: dispositivo.codigoQR,
+                                            width: "90",
+                                            height: "90",
+                                          },
+                                        })
+                                      : _vm._e(),
+                                  ]),
+                                ])
+                              }
+                            ),
+                            0
+                          )
+                        : _vm._e(),
+                    ]
+                  ),
+                ]),
+              ]),
+              _vm._v(" "),
+              _c(
+                "div",
+                {
+                  staticClass: "modal-footer",
+                  staticStyle: { "place-content": "center" },
+                },
+                [
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-primary",
+                      attrs: { type: "button" },
+                      on: {
+                        click: function ($event) {
+                          return _vm.cerrarModalDetalle()
+                        },
+                      },
+                    },
+                    [_vm._v("Cerrar")]
+                  ),
+                ]
+              ),
+            ]),
+          ]
+        ),
+      ]
+    ),
+    _vm._v(" "),
+    _c(
+      "div",
+      {
+        ref: "modalImagenGrande",
+        staticClass: "modal fade",
+        attrs: { tabindex: "-1", role: "dialog", "aria-hidden": "true" },
+      },
+      [
+        _c(
+          "div",
+          {
+            staticClass: "modal-dialog modal-lg",
+            staticStyle: { "margin-top": "5% !important" },
+          },
+          [
+            _c("div", { staticClass: "modal-content" }, [
+              _c("div", { staticClass: "modal-header" }, [
+                _c("h4", { staticClass: "modal-title" }, [
+                  _vm._v("Imagen del Dispositivo"),
+                ]),
+                _vm._v(" "),
+                _c("button", {
+                  staticClass: "btn-close",
+                  staticStyle: { margin: "0" },
+                  attrs: { type: "button", "aria-label": "Close" },
+                  on: {
+                    click: function ($event) {
+                      return _vm.cerrarImagenGrande()
+                    },
+                  },
+                }),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "modal-body text-center" }, [
+                _c("img", {
+                  staticClass: "img-fluid",
+                  staticStyle: { "max-height": "75vh" },
+                  attrs: { src: _vm.imagenGrande },
+                  on: {
+                    error: function ($event) {
+                      _vm.imagenGrande = "/imagenes/dispositivos/producto.png"
+                    },
+                  },
+                }),
+              ]),
+              _vm._v(" "),
+              _c(
+                "div",
+                {
+                  staticClass: "modal-footer",
+                  staticStyle: { "place-content": "center" },
+                },
+                [
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-primary",
+                      attrs: { type: "button" },
+                      on: {
+                        click: function ($event) {
+                          return _vm.cerrarImagenGrande()
+                        },
+                      },
+                    },
+                    [_vm._v("Cerrar imagen")]
+                  ),
+                ]
+              ),
+            ]),
+          ]
+        ),
+      ]
+    ),
+    _vm._v(" "),
+    _c(
+      "div",
+      {
         ref: "modalrep",
         staticClass: "modal fade bd-example-modal-lg",
         attrs: {
@@ -150978,7 +155448,7 @@ var render = function () {
                           staticStyle: { width: "100%" },
                         },
                         [
-                          _vm._m(8),
+                          _vm._m(12),
                           _vm._v(" "),
                           _vm.arrayDispositivo.length
                             ? _c(
@@ -151061,7 +155531,7 @@ var render = function () {
                                 ),
                                 0
                               )
-                            : _c("tbody", [_vm._m(9)]),
+                            : _c("tbody", [_vm._m(13)]),
                         ]
                       ),
                     ]
@@ -151285,7 +155755,7 @@ var render = function () {
                           staticStyle: { width: "100%" },
                         },
                         [
-                          _vm._m(10),
+                          _vm._m(14),
                           _vm._v(" "),
                           _vm.arrayDispositivoPrint.length
                             ? _c(
@@ -151417,7 +155887,7 @@ var render = function () {
                                 ),
                                 0
                               )
-                            : _c("tbody", [_vm._m(11)]),
+                            : _c("tbody", [_vm._m(15)]),
                         ]
                       ),
                     ]
@@ -152146,7 +156616,7 @@ var render = function () {
                                       staticClass: "zmdi zmdi-border-color",
                                     }),
                                     _vm._v(
-                                      "   Fecha Mantenimiento:\n                                            "
+                                      "   Próximo Mantenimiento (Opcional):\n                                            "
                                     ),
                                     _c("input", {
                                       directives: [
@@ -152453,7 +156923,7 @@ var render = function () {
                             "form-group d-flex flex-column align-items-center text-center",
                         },
                         [
-                          _vm._m(12),
+                          _vm._m(16),
                           _vm._v(" "),
                           _c(
                             "div",
@@ -152616,7 +157086,7 @@ var render = function () {
                             "form-group d-flex flex-column align-items-center text-center",
                         },
                         [
-                          _vm._m(13),
+                          _vm._m(17),
                           _vm._v(" "),
                           _c(
                             "div",
@@ -153201,7 +157671,7 @@ var render = function () {
                             "form-group d-flex flex-column align-items-center text-center",
                         },
                         [
-                          _vm._m(14),
+                          _vm._m(18),
                           _vm._v(" "),
                           _c(
                             "div",
@@ -153808,7 +158278,7 @@ var render = function () {
                             "form-group d-flex flex-column align-items-center text-center",
                         },
                         [
-                          _vm._m(15),
+                          _vm._m(19),
                           _vm._v(" "),
                           _c(
                             "div",
@@ -153871,7 +158341,7 @@ var render = function () {
                             "form-group d-flex flex-column align-items-center text-center",
                         },
                         [
-                          _vm._m(16),
+                          _vm._m(20),
                           _vm._v(" "),
                           _c(
                             "div",
@@ -153935,7 +158405,7 @@ var render = function () {
                             "form-group d-flex flex-column align-items-center text-center",
                         },
                         [
-                          _vm._m(17),
+                          _vm._m(21),
                           _vm._v(" "),
                           _c(
                             "div",
@@ -154148,7 +158618,7 @@ var render = function () {
                             "form-group d-flex flex-column align-items-center text-center",
                         },
                         [
-                          _vm._m(18),
+                          _vm._m(22),
                           _vm._v(" "),
                           _c(
                             "div",
@@ -154288,7 +158758,7 @@ var render = function () {
         staticClass: "modal fade",
         attrs: { tabindex: "-1", role: "dialog", "aria-hidden": "true" },
       },
-      [_vm._m(19)]
+      [_vm._m(23)]
     ),
   ])
 }
@@ -154327,6 +158797,8 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
+        _c("th", { staticClass: "text-center" }, [_vm._v("N°")]),
+        _vm._v(" "),
         _c("th", { staticClass: "text-center" }, [_vm._v("Imagen")]),
         _vm._v(" "),
         _c("th", { staticClass: "text-center" }, [_vm._v("Categoría")]),
@@ -154352,7 +158824,7 @@ var staticRenderFns = [
     return _c("tr", [
       _c(
         "td",
-        { staticStyle: { "text-align": "center" }, attrs: { colspan: "7" } },
+        { staticStyle: { "text-align": "center" }, attrs: { colspan: "8" } },
         [
           _c("i", { staticClass: "fa fa-info-circle" }),
           _vm._v("No hay dispositivos registrados"),
@@ -154439,6 +158911,73 @@ var staticRenderFns = [
         _c("th", [_vm._v("Fecha Mantenimiento")]),
         _vm._v(" "),
         _c("th", [_vm._v("Fecha Registro")]),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("tr", [
+      _c("td", { staticClass: "text-center", attrs: { colspan: "6" } }, [
+        _c("i", { staticClass: "fa fa-info-circle" }),
+        _vm._v(" No hay dispositivos para eliminar"),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("thead", [
+      _c("tr", [
+        _c("th", [_vm._v("Imagen")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Categoría")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Marca")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Modelo")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Serie")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Color")]),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("thead", [
+      _c("tr", [
+        _c("th", [_vm._v("Fecha Compra")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Estado")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Asignado a")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Área")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Fecha Asignación")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Fecha Próximo Mantenimiento")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Fecha Registro")]),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("thead", [
+      _c("tr", [
+        _c("th", [_vm._v("Descripción")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("IP Red")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Código QR")]),
       ]),
     ])
   },
@@ -154674,7 +159213,7 @@ var staticRenderFns = [
         _c(
           "label",
           { staticStyle: { "font-weight": "bold", "font-size": "larger" } },
-          [_vm._v("Fecha Próximo Mantenimiento")]
+          [_vm._v("Fecha Próximo Mantenimiento (Opcional)")]
         ),
       ]
     )
@@ -156592,6 +161131,387 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=template&id=7ecad0ad&scoped=true&":
+/*!******************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ImportacionActivos.vue?vue&type=template&id=7ecad0ad&scoped=true& ***!
+  \******************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render),
+/* harmony export */   staticRenderFns: () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("main", { staticClass: "main" }, [
+    _vm._m(0),
+    _vm._v(" "),
+    _c("div", { staticClass: "container-fluid" }, [
+      _c("div", { staticClass: "row" }, [
+        _c("div", { staticClass: "col-md-12" }, [
+          _c("div", { staticClass: "main-card mb-3 card" }, [
+            _c("div", { staticClass: "card-header" }, [
+              _vm._v(
+                "\n                        IMPORTACIÓN DE ACTIVOS\n                    "
+              ),
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "card-body" }, [
+              _c(
+                "form",
+                {
+                  attrs: { id: "formImportacion" },
+                  on: {
+                    submit: function ($event) {
+                      $event.preventDefault()
+                      return _vm.procesarImportacion.apply(null, arguments)
+                    },
+                  },
+                },
+                [
+                  _c("div", { staticClass: "form-group row" }, [
+                    _c("div", { staticClass: "col-md-12" }, [
+                      _vm._m(1),
+                      _vm._v(" "),
+                      _c(
+                        "select",
+                        {
+                          directives: [
+                            {
+                              name: "model",
+                              rawName: "v-model",
+                              value: _vm.tipoActivo,
+                              expression: "tipoActivo",
+                            },
+                          ],
+                          staticClass: "form-select",
+                          attrs: { required: "", disabled: "" },
+                          on: {
+                            change: function ($event) {
+                              var $$selectedVal = Array.prototype.filter
+                                .call($event.target.options, function (o) {
+                                  return o.selected
+                                })
+                                .map(function (o) {
+                                  var val = "_value" in o ? o._value : o.value
+                                  return val
+                                })
+                              _vm.tipoActivo = $event.target.multiple
+                                ? $$selectedVal
+                                : $$selectedVal[0]
+                            },
+                          },
+                        },
+                        [
+                          _c(
+                            "option",
+                            { attrs: { value: "accesorio", selected: "" } },
+                            [_vm._v("Accesorio")]
+                          ),
+                        ]
+                      ),
+                      _vm._v(" "),
+                      _c("small", { staticClass: "form-text text-muted" }, [
+                        _vm._v(
+                          "Por el momento solo se permite importar accesorios."
+                        ),
+                      ]),
+                    ]),
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "div",
+                    {
+                      staticClass: "form-group row",
+                      staticStyle: { "margin-top": "20px" },
+                    },
+                    [
+                      _c("div", { staticClass: "col-md-12" }, [
+                        _vm._m(2),
+                        _vm._v(" "),
+                        _c("input", {
+                          ref: "fileInput",
+                          staticClass: "form-control",
+                          attrs: {
+                            type: "file",
+                            accept: ".xlsx,.csv,.XLSX,.CSV",
+                            required: "",
+                          },
+                          on: { change: _vm.onFileChange },
+                        }),
+                        _vm._v(" "),
+                        _c("small", { staticClass: "form-text text-muted" }, [
+                          _vm._v(
+                            "\n                                        El archivo debe contener las columnas: TIPO DE ACTIVO, DENOMINACION DEL ACTIVO FIJO, \n                                        DESCRIPCION TECNICA DEL ACTIVO, PERSONAL A CARGO, ESTADO DEL ACTIVO, OBSERVACIONES\n                                    "
+                          ),
+                        ]),
+                      ]),
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _vm._m(3),
+                  _vm._v(" "),
+                  _vm.archivoSeleccionado
+                    ? _c(
+                        "div",
+                        {
+                          staticClass: "form-group row",
+                          staticStyle: { "margin-top": "20px" },
+                        },
+                        [
+                          _c("div", { staticClass: "col-md-12" }, [
+                            _c("div", { staticClass: "alert alert-success" }, [
+                              _vm._v(
+                                "\n                                        Archivo seleccionado: "
+                              ),
+                              _c("strong", [
+                                _vm._v(_vm._s(_vm.archivoSeleccionado.name)),
+                              ]),
+                            ]),
+                          ]),
+                        ]
+                      )
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _vm.procesando
+                    ? _c(
+                        "div",
+                        {
+                          staticClass: "form-group row",
+                          staticStyle: { "margin-top": "20px" },
+                        },
+                        [_vm._m(4)]
+                      )
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _vm.resultado
+                    ? _c(
+                        "div",
+                        {
+                          staticClass: "form-group row",
+                          staticStyle: { "margin-top": "20px" },
+                        },
+                        [
+                          _c("div", { staticClass: "col-md-12" }, [
+                            _c(
+                              "div",
+                              {
+                                class: _vm.resultado.exito
+                                  ? "alert alert-success"
+                                  : "alert alert-danger",
+                              },
+                              [
+                                _c("strong", [
+                                  _vm._v(
+                                    _vm._s(
+                                      _vm.resultado.exito ? "Éxito!" : "Error!"
+                                    )
+                                  ),
+                                ]),
+                                _c("br"),
+                                _vm._v(
+                                  "\n                                        " +
+                                    _vm._s(_vm.resultado.mensaje) +
+                                    "\n                                        "
+                                ),
+                                _vm.resultado.detalles &&
+                                _vm.resultado.detalles.length > 0
+                                  ? _c(
+                                      "div",
+                                      { staticStyle: { "margin-top": "10px" } },
+                                      [
+                                        _c("strong", [_vm._v("Detalles:")]),
+                                        _vm._v(" "),
+                                        _c(
+                                          "ul",
+                                          _vm._l(
+                                            _vm.resultado.detalles,
+                                            function (detalle, index) {
+                                              return _c("li", { key: index }, [
+                                                _vm._v(_vm._s(detalle)),
+                                              ])
+                                            }
+                                          ),
+                                          0
+                                        ),
+                                      ]
+                                    )
+                                  : _vm._e(),
+                              ]
+                            ),
+                          ]),
+                        ]
+                      )
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _c(
+                    "div",
+                    {
+                      staticClass: "form-group row",
+                      staticStyle: { "margin-top": "20px" },
+                    },
+                    [
+                      _c("div", { staticClass: "col-md-12 text-center" }, [
+                        _c(
+                          "button",
+                          {
+                            staticClass: "btn btn-primary btn-lg",
+                            attrs: {
+                              type: "submit",
+                              disabled:
+                                !_vm.tipoActivo ||
+                                !_vm.archivoSeleccionado ||
+                                _vm.procesando,
+                            },
+                          },
+                          [
+                            _c("i", { staticClass: "fa fa-upload" }),
+                            _vm._v(
+                              " Importar Activos\n                                    "
+                            ),
+                          ]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "button",
+                          {
+                            staticClass: "btn btn-secondary btn-lg",
+                            staticStyle: { "margin-left": "10px" },
+                            attrs: { type: "button" },
+                            on: { click: _vm.limpiarFormulario },
+                          },
+                          [
+                            _c("i", { staticClass: "fa fa-times" }),
+                            _vm._v(
+                              " Limpiar\n                                    "
+                            ),
+                          ]
+                        ),
+                      ]),
+                    ]
+                  ),
+                ]
+              ),
+            ]),
+          ]),
+        ]),
+      ]),
+    ]),
+  ])
+}
+var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("section", { staticClass: "full-width header-well" }, [
+      _c("div", { staticClass: "full-width header-well-icon" }, [
+        _c("img", {
+          staticClass: "icono-fundi",
+          attrs: { src: "/imagenes/icono.png", width: "60", height: "60" },
+        }),
+      ]),
+      _vm._v(" "),
+      _c(
+        "div",
+        {
+          staticClass: "full-width header-well-text",
+          staticStyle: { "text-align": "center" },
+        },
+        [
+          _c("p", { staticClass: "text-GT Eesti Pro Display Bold" }, [
+            _vm._v(
+              "\n                IMPORTACIÓN MASIVA DE ACTIVOS\n            "
+            ),
+          ]),
+        ]
+      ),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [_c("strong", [_vm._v("Tipo de Activo:")])])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [_c("strong", [_vm._v("Archivo Excel (.xlsx, .csv):")])])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c(
+      "div",
+      { staticClass: "form-group row", staticStyle: { "margin-top": "20px" } },
+      [
+        _c("div", { staticClass: "col-md-12" }, [
+          _c("div", { staticClass: "alert alert-info" }, [
+            _c("strong", [_vm._v("Mapeo de campos para Accesorios:")]),
+            _c("br"),
+            _vm._v(
+              "\n                                        • TIPO DE ACTIVO → Categoría (se buscará por nombre, tipo Accesorio, sin importar mayúsculas/minúsculas)"
+            ),
+            _c("br"),
+            _vm._v(
+              "\n                                        • DENOMINACION DEL ACTIVO FIJO → Denominación"
+            ),
+            _c("br"),
+            _vm._v(
+              "\n                                        • DESCRIPCION TECNICA DEL ACTIVO → Descripción"
+            ),
+            _c("br"),
+            _vm._v(
+              "\n                                        • PERSONAL A CARGO → Persona asignada (se buscará por nombre, sin importar mayúsculas/minúsculas)"
+            ),
+            _c("br"),
+            _vm._v(
+              "\n                                        • ESTADO DEL ACTIVO → Estado (por defecto seminuevo id=2)"
+            ),
+            _c("br"),
+            _vm._v(
+              "\n                                        • OBSERVACIONES → Se agregará a la descripción"
+            ),
+            _c("br"),
+            _vm._v(
+              "\n                                        • El código se generará automáticamente con el formato: CAT-DEN-##-HH\n                                    "
+            ),
+          ]),
+        ]),
+      ]
+    )
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-md-12 text-center" }, [
+      _c(
+        "div",
+        {
+          staticClass: "spinner-border text-primary",
+          attrs: { role: "status" },
+        },
+        [_c("span", { staticClass: "sr-only" }, [_vm._v("Procesando...")])]
+      ),
+      _vm._v(" "),
+      _c("p", [_vm._v("Procesando importación, por favor espere...")]),
+    ])
+  },
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Mantenimiento.vue?vue&type=template&id=f3a2462a&scoped=true&":
 /*!*************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Mantenimiento.vue?vue&type=template&id=f3a2462a&scoped=true& ***!
@@ -156767,10 +161687,7 @@ var render = function () {
                       },
                     ],
                     staticClass: "form-control",
-                    attrs: {
-                      type: "text-GT Eesti Pro Display Light",
-                      placeholder: "Texto a buscar",
-                    },
+                    attrs: { type: "text", placeholder: "Texto a buscar" },
                     domProps: { value: _vm.buscar },
                     on: {
                       keyup: function ($event) {
@@ -156840,12 +161757,12 @@ var render = function () {
                   _vm.registros.length > 0
                     ? _c(
                         "tbody",
-                        _vm._l(_vm.registros, function (mantenimiento) {
+                        _vm._l(_vm.registros, function (mantenimiento, index) {
                           return _c("tr", { key: mantenimiento.id }, [
                             _c("td", {
                               staticClass: "text-center text-muted",
                               domProps: {
-                                textContent: _vm._s(mantenimiento.id),
+                                textContent: _vm._s(_vm.numeroRegistro(index)),
                               },
                             }),
                             _vm._v(" "),
@@ -156854,7 +161771,9 @@ var render = function () {
                               staticStyle: { "font-weight": "bold" },
                               domProps: {
                                 textContent: _vm._s(
-                                  mantenimiento.fecha_mantenimiento
+                                  _vm.formatearFecha(
+                                    mantenimiento.fecha_mantenimiento
+                                  )
                                 ),
                               },
                             }),
@@ -156994,6 +161913,27 @@ var render = function () {
                                     },
                                   },
                                   [_c("i", { staticClass: "fa fa-file-pdf" })]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "button",
+                                  {
+                                    staticClass: "btn btn-warning btn-sm",
+                                    attrs: { type: "button" },
+                                    on: {
+                                      click: function ($event) {
+                                        return _vm.abrirModalFecha(
+                                          mantenimiento
+                                        )
+                                      },
+                                    },
+                                  },
+                                  [
+                                    _c("i", {
+                                      staticClass: "fa fa-calendar",
+                                      staticStyle: { color: "white" },
+                                    }),
+                                  ]
                                 ),
                                 _vm._v(" "),
                                 _c(
@@ -157379,6 +162319,91 @@ var render = function () {
     _c(
       "div",
       {
+        ref: "modalFecha",
+        staticClass: "modal fade modal-fecha-normal",
+        class: { mostrar: _vm.modalFecha },
+        attrs: { tabindex: "-1", role: "dialog", "aria-hidden": "true" },
+      },
+      [
+        _c("div", { staticClass: "modal-dialog modal-sm" }, [
+          _c("div", { staticClass: "modal-content" }, [
+            _c("div", { staticClass: "modal-header" }, [
+              _c("h4", { staticClass: "modal-title" }, [
+                _vm._v("Editar fecha de registro"),
+              ]),
+              _vm._v(" "),
+              _c("button", {
+                staticClass: "btn-close",
+                attrs: { type: "button", "aria-label": "Cerrar" },
+                on: { click: _vm.cerrarModalFecha },
+              }),
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "modal-body" }, [
+              _c("div", { staticClass: "card-body" }, [
+                _c("form", { staticClass: "form-horizontal" }, [
+                  _c("div", { staticClass: "row" }, [
+                    _c("div", { staticClass: "col-md-12" }, [
+                      _c("legend", { staticClass: "text-condensedLight2" }, [
+                        _c("i", { staticClass: "zmdi zmdi-border-color" }),
+                        _vm._v("   Fecha Registro:\n                      "),
+                        _c("input", {
+                          directives: [
+                            {
+                              name: "model",
+                              rawName: "v-model",
+                              value: _vm.fechaRegistroEditar,
+                              expression: "fechaRegistroEditar",
+                            },
+                          ],
+                          staticClass: "form-control",
+                          attrs: { type: "date" },
+                          domProps: { value: _vm.fechaRegistroEditar },
+                          on: {
+                            input: function ($event) {
+                              if ($event.target.composing) {
+                                return
+                              }
+                              _vm.fechaRegistroEditar = $event.target.value
+                            },
+                          },
+                        }),
+                      ]),
+                    ]),
+                  ]),
+                ]),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "modal-footer" }, [
+              _c(
+                "button",
+                {
+                  staticClass: "btn btn-primary",
+                  attrs: { type: "button" },
+                  on: { click: _vm.actualizarFechaRegistro },
+                },
+                [_vm._v("Guardar")]
+              ),
+              _vm._v(" "),
+              _c(
+                "button",
+                {
+                  staticClass: "btn btn-secondary",
+                  attrs: { type: "button" },
+                  on: { click: _vm.cerrarModalFecha },
+                },
+                [_vm._v("Cancelar")]
+              ),
+            ]),
+          ]),
+        ]),
+      ]
+    ),
+    _vm._v(" "),
+    _c(
+      "div",
+      {
         directives: [
           {
             name: "show",
@@ -157487,7 +162512,7 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
-        _c("th", { staticClass: "text-center" }, [_vm._v("ID")]),
+        _c("th", { staticClass: "text-center" }, [_vm._v("N°")]),
         _vm._v(" "),
         _c("th", { staticClass: "text-center" }, [_vm._v("Fecha Registro")]),
         _vm._v(" "),

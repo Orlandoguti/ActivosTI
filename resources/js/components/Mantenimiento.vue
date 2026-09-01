@@ -95,7 +95,7 @@
                       <option value="Correctivo">Correctivo</option>
                       <option value="Preventivo y Correctivo">Preventivo y Correctivo</option>                                              
                     </select>                                    
-                    <input type="text-GT Eesti Pro Display Light" v-model="buscar" @keyup="listarMantenimiento(1,buscar,condicion)" class="form-control" placeholder="Texto a buscar">
+                    <input type="text" v-model="buscar" @keyup="listarMantenimiento(1,buscar,condicion)" class="form-control" placeholder="Texto a buscar">
                     <button type="submit" @click="listarMantenimiento(1,buscar,condicion)" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
                     <button type="button" @click="GenerarPdf(buscar,condicion)" class="btn btn-danger float-right">
                       <i class="fa fa-file-pdf"></i>
@@ -107,7 +107,7 @@
                 <table class="align-middle mb-0 table table-borderless table-striped table-hover">
                   <thead>
                     <tr>
-                      <th class="text-center">ID</th>
+                      <th class="text-center">N°</th>
                       <th class="text-center">Fecha Registro</th>
                       <th class="text-center">Dispositivo</th>								    
                       <th class="text-center">Tipo Mantenimiento</th>
@@ -116,9 +116,9 @@
                     </tr>
                   </thead>
                   <tbody v-if="registros.length > 0">
-                    <tr v-for="mantenimiento in registros" :key="mantenimiento.id">
-                      <td class="text-center text-muted" v-text="mantenimiento.id"></td>
-                      <td class="text-center text-muted" style="font-weight: bold;" v-text="mantenimiento.fecha_mantenimiento"></td>
+                    <tr v-for="(mantenimiento, index) in registros" :key="mantenimiento.id">
+                      <td class="text-center text-muted" v-text="numeroRegistro(index)"></td>
+                      <td class="text-center text-muted" style="font-weight: bold;" v-text="formatearFecha(mantenimiento.fecha_mantenimiento)"></td>
                       <td class="text-center text-muted">
                         <span class="badge bg-info"> {{mantenimiento.asignado}}</span><br>
                         <span class="badge bg-warning"> {{mantenimiento.codigo}}</span>-<span badge class="badge bg-warning"> {{mantenimiento.modelo}}</span>                        
@@ -144,6 +144,9 @@
                         </button>
                         <button type="button" @click="pdfMantenimiento(mantenimiento.id)" class="btn btn-info btn-sm">
                           <i class="fa fa-file-pdf"></i>
+                        </button>
+                        <button type="button" @click="abrirModalFecha(mantenimiento)" class="btn btn-warning btn-sm">
+                          <i class="fa fa-calendar" style="color: white;"></i>
                         </button>
                         <button type="button" @click="eliminarMantenimiento(mantenimiento.id)" class="btn btn-danger btn-sm">
                           <i class="fa fa-trash"></i>
@@ -278,6 +281,36 @@
           </div>
         </div>
       </div>
+
+      <!-- MODAL EDITAR FECHA -->
+      <div ref="modalFecha" class="modal fade modal-fecha-normal" tabindex="-1" :class="{'mostrar' : modalFecha}" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h4 class="modal-title">Editar fecha de registro</h4>
+              <button type="button" class="btn-close" @click="cerrarModalFecha" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="card-body">
+                  <form class="form-horizontal">
+                    <div class="row">
+                      <div class="col-md-12">
+                        <legend class="text-condensedLight2">
+                          <i class="zmdi zmdi-border-color"></i> &nbsp; Fecha Registro:
+                          <input type="date" v-model="fechaRegistroEditar" class="form-control">
+                        </legend>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-primary" @click="actualizarFechaRegistro">Guardar</button>
+              <button type="button" class="btn btn-secondary" @click="cerrarModalFecha">Cancelar</button>
+            </div>
+          </div>
+        </div>
+      </div>
         <div ref="modalLoading" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" v-show="loadingPdf">
         <div class="modal-dialog modal-dialog-centered" style="display:flex;align-items:center;justify-content:center; box-shadow: none; border: none;">
             <div class="modal-content" style="background:transparent !important;box-shadow:none !important;border:none !important;display:flex;align-items:center;justify-content:center;">
@@ -299,7 +332,10 @@
         loadingPdf: false,
         registros: [],
         modalVer: 0,
+        modalFecha: 0,
         mantenimiento: null,
+        mantenimientoFechaId: null,
+        fechaRegistroEditar: '',
         condicion: '',
         buscar: '',
         estadisticas: {
@@ -348,6 +384,13 @@
       }
     },
     methods: {
+      numeroRegistro(index) {
+        return (this.pagination.from || 1) + index;
+      },
+      formatearFecha(fecha) {
+        if (!fecha) return '';
+        return String(fecha).substring(0, 10);
+      },
       cargarEstadisticas() {
         let me = this;
         axios.get('/mantenimiento/estadisticas').then(function(response) {
@@ -408,7 +451,7 @@
       },
       listarMantenimiento(page, buscar, condicion) {
         let me = this;
-        var url = '/mantenimiento?page=' + page + '&buscar=' + buscar + '&condicion=' + condicion;
+        var url = '/mantenimiento?page=' + page + '&buscar=' + encodeURIComponent(buscar || '') + '&condicion=' + encodeURIComponent(condicion || '');
         axios.get(url).then(function (response) {
           var respuesta = response.data;
           me.registros = respuesta.mantenimientos.data;
@@ -446,6 +489,37 @@
                 this.tituloModal='';                
                 this.listarMantenimiento(this.page,this.buscar,this.condicion);
             },
+      abrirModalFecha(mantenimiento) {
+        this.mantenimientoFechaId = mantenimiento.id;
+        this.fechaRegistroEditar = this.formatearFecha(mantenimiento.fecha_mantenimiento);
+        const modalFecha = this.$refs.modalFecha;
+        document.body.appendChild(modalFecha);
+        modalFecha.classList.add('mostrar');
+      },
+      cerrarModalFecha() {
+        const modalFecha = this.$refs.modalFecha;
+        modalFecha.classList.remove('mostrar');
+        this.mantenimientoFechaId = null;
+        this.fechaRegistroEditar = '';
+      },
+      actualizarFechaRegistro() {
+        if (!this.fechaRegistroEditar) {
+          Swal.fire('Fecha requerida', 'Seleccione una fecha de registro.', 'warning');
+          return;
+        }
+
+        axios.put('/mantenimiento/actualizar-fecha', {
+          id: this.mantenimientoFechaId,
+          fecha_mantenimiento: this.fechaRegistroEditar
+        }).then(() => {
+          this.cerrarModalFecha();
+          this.listarMantenimiento(this.pagination.current_page || 1, this.buscar, this.condicion);
+          Swal.fire('Actualizado', 'La fecha de registro fue actualizada.', 'success');
+        }).catch(error => {
+          console.log(error);
+          Swal.fire('Error', 'No se pudo actualizar la fecha de registro.', 'error');
+        });
+      },
       GenerarPdf(buscar, condicion) {
         this.loadingPdf = true;
         this.$nextTick(() => {
@@ -605,6 +679,44 @@
       background-color: #343a40;
       border-top: none;
       padding: 1rem;
+    }
+
+    .modal-fecha-normal.mostrar {
+      background: rgba(0, 0, 0, 0.5) !important;
+    }
+
+    .modal-fecha-normal.mostrar .modal-dialog {
+      margin: 10% auto !important;
+    }
+
+    .modal-fecha-normal.mostrar .modal-content {
+      background-color: #ffffff !important;
+      color: #212529 !important;
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+      border-radius: 0.3rem !important;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .modal-fecha-normal.mostrar .modal-header {
+      background-color: #ffffff !important;
+      color: #212529 !important;
+      border-bottom: 1px solid #dee2e6 !important;
+    }
+
+    .modal-fecha-normal.mostrar .modal-body {
+      background-color: #ffffff !important;
+      color: #212529 !important;
+    }
+
+    .modal-fecha-normal.mostrar .modal-footer {
+      background-color: #ffffff !important;
+      border-top: 1px solid #dee2e6 !important;
+      justify-content: center !important;
+    }
+
+    .modal-fecha-normal.mostrar h4,
+    .modal-fecha-normal.mostrar label {
+      color: #212529 !important;
     }
 
     .modal.mostrar h5 {

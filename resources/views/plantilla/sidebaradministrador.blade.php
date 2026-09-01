@@ -374,6 +374,18 @@
                                         <i class="metismenu-icon pe-7s-tools">
                                         </i>MANTENIMIENTOS
                                     </a>
+                                </li>
+                                <li @click="menu=22">
+                                    <a href="#">
+                                        <i class="metismenu-icon pe-7s-upload">
+                                        </i>IMPORTACIÓN
+                                    </a>
+                                </li>  
+                                <li @click="menu=23">
+                                    <a href="#">
+                                        <i class="metismenu-icon pe-7s-diskette">
+                                        </i>BACKUPS
+                                    </a>
                                 </li>  
                                
                                 <li class="app-sidebar__heading">ADMINISTRACIÓN DEL SISTEMA</li>
@@ -440,6 +452,19 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
             <div class="modal-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <label class="me-2">Mostrar</label>
+                        <select id="mantenimientosPorPagina" class="form-select form-select-sm d-inline-block" style="width: 90px;">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                            <option value="30">30</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                    <small id="mantenimientosResumen" class="text-muted"></small>
+                </div>
                 <div class="table-responsive">
                 <table class="align-middle mb-0 table table-borderless table-striped table-hover" id="tablaMantenimientos">
                     <thead>
@@ -456,6 +481,9 @@
                     </tbody>
                 </table>
                 </div>
+                <nav class="mt-3">
+                    <ul class="pagination justify-content-center mb-0" id="paginacionMantenimientos"></ul>
+                </nav>
             </div>
             </div>
         </div>

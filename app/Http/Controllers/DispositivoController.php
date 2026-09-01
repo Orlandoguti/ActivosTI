@@ -19,7 +19,8 @@ class DispositivoController extends Controller
     {
         if (!$request->ajax()) return redirect('/');
     
-        $buscar = $request->buscar;
+        $buscar = trim($request->buscar ?? '');
+        $terminosNombre = preg_split('/\s+/', $buscar, -1, PREG_SPLIT_NO_EMPTY);
         $condicion = $request->input('condicion');
         $mantenimiento = $request->input('mantenimiento');
         $sede = \Auth::user()->idsede;
@@ -40,18 +41,7 @@ class DispositivoController extends Controller
         }
 
         // Aplicar búsqueda
-        $query->where(function ($query) use ($buscar) {
-            $query->where('dispositivos.codigo', 'LIKE', "%$buscar%")
-                ->orWhere('dispositivos.marca', 'LIKE', "%$buscar%")
-                ->orWhere('dispositivos.modelo', 'LIKE', "%$buscar%")
-                ->orWhere('dispositivos.color', 'LIKE', "%$buscar%")
-                ->orWhere('personas.nombre', 'LIKE', "%$buscar%")
-                ->orWhere('personas.ceco', 'LIKE', "%$buscar%")
-                ->orWhere('dispositivos.modelo', 'LIKE', "%$buscar%")
-                ->orWhere('categorias.nombre', 'LIKE', "%$buscar%")
-                ->orWhere('dispositivos.ipred', 'LIKE', "%$buscar%")
-                ->orWhere('estados.nombre', 'LIKE', "%$buscar%");
-        });
+        $this->aplicarBusquedaDispositivo($query, $buscar, $terminosNombre);
 
         // Aplicar filtro de condición si existe
         if ($condicion !== null && $condicion !== '') {
@@ -106,7 +96,8 @@ class DispositivoController extends Controller
     {
         if (!$request->ajax()) return redirect('/');
     
-        $buscarprint = $request->buscarprint;
+        $buscarprint = trim($request->buscarprint ?? '');
+        $terminosNombre = preg_split('/\s+/', $buscarprint, -1, PREG_SPLIT_NO_EMPTY);
         $sede = \Auth::user()->idsede;
 
         $dispositivos = Dispositivo::leftJoin('categorias', 'dispositivos.idcategoria', '=', 'categorias.id')
@@ -114,18 +105,11 @@ class DispositivoController extends Controller
             ->leftJoin('personas', 'dispositivos.idpersona', '=', 'personas.id')
             ->leftJoin('sedes', 'dispositivos.idsede', '=', 'sedes.id')
             ->where('dispositivos.idsede', '=', $sede)
-            ->where('dispositivos.estado', '=', 1)
-            ->where(function ($query) use ($buscarprint) {
-                $query->where('dispositivos.codigo', 'LIKE', "%$buscarprint%")
-                    ->orWhere('dispositivos.marca', 'LIKE', "%$buscarprint%")
-                    ->orWhere('dispositivos.color', 'LIKE', "%$buscarprint%")
-                    ->orWhere('dispositivos.modelo', 'LIKE', "%$buscarprint%")
-                    ->orWhere('personas.nombre', 'LIKE', "%$buscarprint%")
-                    ->orWhere('dispositivos.serial', 'LIKE', "%$buscarprint%")
-                    ->orWhere('categorias.nombre', 'LIKE', "%$buscarprint%")
-                    ->orWhere('dispositivos.ipred', 'LIKE', "%$buscarprint%")
-                    ->orWhere('estados.nombre', 'LIKE', "%$buscarprint%");
-            })
+            ->where('dispositivos.estado', '=', 1);
+
+        $this->aplicarBusquedaDispositivo($dispositivos, $buscarprint, $terminosNombre);
+
+        $dispositivos = $dispositivos
             ->select('dispositivos.idsede','dispositivos.estado','dispositivos.id', 'dispositivos.idpersona', 'dispositivos.ipred','dispositivos.idcategoria', 'dispositivos.idestado','dispositivos.codigo', 'personas.nombre as asignado', 'dispositivos.fecha_compra', 'dispositivos.fecha_asignacion', 'dispositivos.modelo', 'categorias.nombre as ncategoria', 'estados.nombre as nestado', 'dispositivos.descripcion', 'dispositivos.marca', 'dispositivos.serial','dispositivos.color', 'dispositivos.imagen', 'dispositivos.condicion')
             ->orderBy('dispositivos.id', 'desc')
             ->paginate(8);
@@ -157,6 +141,35 @@ class DispositivoController extends Controller
     
         // Retornar el PDF como flujo (stream)
         return $pdf->stream('ListaPdf.pdf');
+    }
+
+    private function aplicarBusquedaDispositivo($query, $buscar, $terminosNombre = [])
+    {
+        if ($buscar === '') {
+            return;
+        }
+
+        $query->where(function ($q) use ($buscar, $terminosNombre) {
+            $q->where('dispositivos.codigo', 'LIKE', "%$buscar%")
+                ->orWhere('dispositivos.marca', 'LIKE', "%$buscar%")
+                ->orWhere('dispositivos.modelo', 'LIKE', "%$buscar%")
+                ->orWhere('dispositivos.color', 'LIKE', "%$buscar%")
+                ->orWhere('dispositivos.serial', 'LIKE', "%$buscar%")
+                ->orWhere('dispositivos.descripcion', 'LIKE', "%$buscar%")
+                ->orWhere('personas.nombre', 'LIKE', "%$buscar%")
+                ->orWhere('personas.ceco', 'LIKE', "%$buscar%")
+                ->orWhere('categorias.nombre', 'LIKE', "%$buscar%")
+                ->orWhere('dispositivos.ipred', 'LIKE', "%$buscar%")
+                ->orWhere('estados.nombre', 'LIKE', "%$buscar%");
+
+            if (!empty($terminosNombre)) {
+                $q->orWhere(function ($nombreQuery) use ($terminosNombre) {
+                    foreach ($terminosNombre as $termino) {
+                        $nombreQuery->where('personas.nombre', 'LIKE', "%$termino%");
+                    }
+                });
+            }
+        });
     }
     
 
@@ -261,7 +274,7 @@ class DispositivoController extends Controller
         $dispositivos->estado = 1;
         $dispositivos->fecha_compra = $request->fecha_compra;
         $dispositivos->fecha_asignacion = $request->fecha_asignacion;
-        $dispositivos->fecha_mantenimiento_proximo = $request->fecha_mantenimiento_proximo;
+        $dispositivos->fecha_mantenimiento_proximo = $request->fecha_mantenimiento_proximo ?: null;
     
       
         
@@ -353,10 +366,152 @@ class DispositivoController extends Controller
         $dispositivos->save();
     }
 
+    public function verificarEliminacionMultiple(Request $request)
+    {
+        if (!$request->ajax()) return redirect('/');
+
+        $request->validate([
+            'ids' => 'required|array',
+            'ids.*' => 'integer',
+        ]);
+
+        $clasificacion = $this->clasificarDispositivosParaEliminar($request->ids, \Auth::user()->idsede);
+
+        if (!$clasificacion) {
+            return response()->json(['message' => 'No se encontraron dispositivos para eliminar.'], 422);
+        }
+
+        return response()->json([
+            'total_eliminar' => count($clasificacion['ids_eliminar']),
+            'total_bloqueados' => count($clasificacion['ids_bloqueados']),
+            'eliminar' => $clasificacion['dispositivos_eliminar']->map(function ($dispositivo) {
+                return $this->formatearEquipoParaRespuesta($dispositivo);
+            })->values(),
+            'bloqueados' => $clasificacion['dispositivos_bloqueados']->map(function ($dispositivo) {
+                return $this->formatearEquipoParaRespuesta($dispositivo);
+            })->values(),
+            'ids_eliminar' => $clasificacion['ids_eliminar'],
+        ]);
+    }
+
+    public function eliminarMultiple(Request $request)
+    {
+        if (!$request->ajax()) return redirect('/');
+
+        $request->validate([
+            'ids' => 'required|array',
+            'ids.*' => 'integer',
+        ]);
+
+        $sede = \Auth::user()->idsede;
+        $clasificacion = $this->clasificarDispositivosParaEliminar($request->ids, $sede);
+
+        if (!$clasificacion) {
+            return response()->json(['message' => 'No se encontraron dispositivos para eliminar.'], 422);
+        }
+
+        $idsEliminar = $clasificacion['ids_eliminar'];
+        $dispositivosEliminar = $clasificacion['dispositivos_eliminar'];
+        $dispositivosBloqueados = $clasificacion['dispositivos_bloqueados'];
+
+        if (empty($idsEliminar)) {
+            return response()->json([
+                'message' => 'No se eliminaron dispositivos porque tienen mantenimientos registrados.',
+                'bloqueados' => $dispositivosBloqueados->map(function ($dispositivo) {
+                    return $this->formatearEquipoParaRespuesta($dispositivo);
+                })->values(),
+            ], 422);
+        }
+
+        try {
+            DB::beginTransaction();
+
+            $imagenes = $dispositivosEliminar->pluck('imagen')->filter()->values();
+            Dispositivo::where('idsede', $sede)->whereIn('id', $idsEliminar)->delete();
+
+            DB::commit();
+
+            foreach ($imagenes as $imagen) {
+                $this->eliminarImagenDispositivo($imagen);
+            }
+
+            return response()->json([
+                'message' => $dispositivosBloqueados->isEmpty()
+                    ? 'Dispositivos eliminados correctamente.'
+                    : 'Se eliminaron ' . count($idsEliminar) . ' dispositivo(s) correctamente.',
+                'total' => count($idsEliminar),
+                'total_bloqueados' => $dispositivosBloqueados->count(),
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['message' => 'No se pudieron eliminar los dispositivos: ' . $e->getMessage()], 500);
+        }
+    }
+
+    private function clasificarDispositivosParaEliminar($ids, $sede)
+    {
+        $dispositivos = Dispositivo::where('idsede', $sede)
+            ->whereIn('id', $ids)
+            ->get();
+
+        if ($dispositivos->isEmpty()) {
+            return null;
+        }
+
+        $idsDispositivos = $dispositivos->pluck('id')->toArray();
+        $idsConMantenimiento = DB::table('mantenimientos')
+            ->whereIn('iddispositivo', $idsDispositivos)
+            ->pluck('iddispositivo')
+            ->unique()
+            ->values()
+            ->toArray();
+
+        $dispositivosBloqueados = $dispositivos->filter(function ($dispositivo) use ($idsConMantenimiento) {
+            return in_array($dispositivo->id, $idsConMantenimiento);
+        });
+
+        $idsEliminar = array_values(array_diff($idsDispositivos, $idsConMantenimiento));
+        $dispositivosEliminar = $dispositivos->filter(function ($dispositivo) use ($idsEliminar) {
+            return in_array($dispositivo->id, $idsEliminar);
+        });
+
+        return [
+            'dispositivos_eliminar' => $dispositivosEliminar->values(),
+            'dispositivos_bloqueados' => $dispositivosBloqueados->values(),
+            'ids_eliminar' => $idsEliminar,
+            'ids_bloqueados' => $idsConMantenimiento,
+        ];
+    }
+
+    private function formatearEquipoParaRespuesta($dispositivo)
+    {
+        return [
+            'id' => $dispositivo->id,
+            'codigo' => $dispositivo->codigo ?: ('ID ' . $dispositivo->id),
+            'descripcion' => $dispositivo->descripcion ?: '',
+        ];
+    }
+
+    private function eliminarImagenDispositivo($imagen)
+    {
+        $nombre = basename($imagen);
+
+        if (!$nombre || in_array($nombre, ['producto.png', 'default.png'])) {
+            return;
+        }
+
+        $ruta = rtrim($_SERVER['DOCUMENT_ROOT'], '/\\') . DIRECTORY_SEPARATOR . 'imagenes' . DIRECTORY_SEPARATOR . 'dispositivos' . DIRECTORY_SEPARATOR . $nombre;
+
+        if (is_file($ruta)) {
+            @unlink($ruta);
+        }
+    }
+
     public function pdfDispositivo(Request $request)
     {
     
-     $buscar = $request->buscar;
+     $buscar = trim($request->buscar ?? '');
+        $terminosNombre = preg_split('/\s+/', $buscar, -1, PREG_SPLIT_NO_EMPTY);
         $condicion = $request->input('condicion');
         $sede = \Auth::user()->idsede;
         $estado = $request->input('estado');
@@ -365,17 +520,11 @@ class DispositivoController extends Controller
             ->leftJoin('estados', 'dispositivos.idestado', '=', 'estados.id')
             ->leftJoin('personas', 'dispositivos.idpersona', '=', 'personas.id')
             ->leftJoin('sedes', 'dispositivos.idsede', '=', 'sedes.id')
-            ->where('dispositivos.idsede', '=', $sede)
-            ->where(function ($query) use ($buscar) {
-                $query->where('dispositivos.codigo', 'LIKE', "%$buscar%")
-                    ->orWhere('dispositivos.marca', 'LIKE', "%$buscar%")
-                    ->orWhere('dispositivos.modelo', 'LIKE', "%$buscar%")
-                    ->orWhere('personas.nombre', 'LIKE', "%$buscar%")
-                    ->orWhere('dispositivos.modelo', 'LIKE', "%$buscar%")
-                    ->orWhere('categorias.nombre', 'LIKE', "%$buscar%")
-                    ->orWhere('dispositivos.ipred', 'LIKE', "%$buscar%")
-                    ->orWhere('estados.nombre', 'LIKE', "%$buscar%");
-            })
+            ->where('dispositivos.idsede', '=', $sede);
+
+        $this->aplicarBusquedaDispositivo($dispositivos, $buscar, $terminosNombre);
+
+        $dispositivos = $dispositivos
             ->when($mantenimiento !== null && $mantenimiento !== '', function ($query) use ($mantenimiento) {
                 if($mantenimiento == 'true'){
                 $hoy = now()->startOfDay();
@@ -487,7 +636,20 @@ class DispositivoController extends Controller
                       ->orWhere('dispositivos.fecha_mantenimiento_proximo', '<', $hoy);
             })
             ->orderBy('dispositivos.fecha_mantenimiento_proximo', 'asc')
-            ->get();
+            ->get()
+            ->map(function ($dispositivo) {
+                $imagen = $dispositivo->imagen;
+
+                if (!$imagen) {
+                    $dispositivo->imagen_url = asset('imagenes/dispositivos/producto.png');
+                } elseif (preg_match('/^https?:\/\//i', $imagen)) {
+                    $dispositivo->imagen_url = $imagen;
+                } else {
+                    $dispositivo->imagen_url = asset('imagenes/dispositivos/' . basename($imagen));
+                }
+
+                return $dispositivo;
+            });
             
         return response()->json([
             'total' => $dispositivos->count(),

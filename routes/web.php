@@ -60,6 +60,8 @@ Route::group(['middleware'=>['auth']],function(){
         Route::post('/dispositivo/registrar', 'DispositivoController@store');       
         Route::post('/dispositivo/asignar', 'DispositivoController@asignar');
         Route::post('/dispositivo/actualizar', 'DispositivoController@update');        
+        Route::post('/dispositivo/verificar-eliminacion-multiple', 'DispositivoController@verificarEliminacionMultiple');
+        Route::delete('/dispositivo/eliminar-multiple', 'DispositivoController@eliminarMultiple');
         Route::get('/dispositivo/obtenerCabecera', 'DispositivoController@obtenerCabecera');
         Route::get('/dispositivo/obtenerDetalles', 'DispositivoController@obtenerDetalles');        
         Route::get('/dispositivo/pdf', 'DispositivoController@pdfDispositivo')->name('dispositivo_pdf');
@@ -69,9 +71,21 @@ Route::group(['middleware'=>['auth']],function(){
         Route::post('/accesorio/registrar', 'AccesorioController@store');
         Route::post('/accesorio/asignar', 'AccesorioController@asignar');        
         Route::post('/accesorio/actualizar', 'AccesorioController@update'); 
+        Route::delete('/accesorio/eliminar-multiple', 'AccesorioController@eliminarMultiple');
         Route::get('/accesorio/print', 'AccesorioController@indexPrint');
         Route::get('/accesorio/pdf', 'AccesorioController@pdfAccesorio')->name('accesorio_pdf'); 
         Route::post('/accesorio/verificar-codigo', 'AccesorioController@verificarCodigo');
+        Route::get('/accesorio/todos-los-codigos', 'AccesorioController@todosLosCodigos');
+        
+        /*IMPORTACIÓN MASIVA*/
+        Route::post('/importacion/procesar', 'ImportacionController@procesar');
+
+        /*BACKUPS*/
+        Route::get('/backup', 'BackupController@index');
+        Route::get('/backup/usuarios', 'BackupController@usuarios');
+        Route::post('/backup/registrar', 'BackupController@store');
+        Route::get('/backup/detalle/{id}', 'BackupController@detalle');
+        Route::get('/backup/descargar/{id}', 'BackupController@descargar');
 
         Route::get('/area/selectArea', 'AreaController@selectArea');
 
@@ -168,6 +182,7 @@ Route::group(['middleware'=>['auth']],function(){
         Route::get('/mantenimiento/estadisticas', 'MantenimientoController@estadisticas');
         Route::post('/mantenimiento/registrar', 'MantenimientoController@store');
         Route::put('/mantenimiento/actualizar', 'MantenimientoController@update');
+        Route::put('/mantenimiento/actualizar-fecha', 'MantenimientoController@actualizarFecha');
         Route::put('/mantenimiento/desactivar', 'MantenimientoController@desactivar');
         Route::put('/mantenimiento/activar', 'MantenimientoController@activar');
         Route::get('/mantenimiento/ver/{id}', 'MantenimientoController@ver');
