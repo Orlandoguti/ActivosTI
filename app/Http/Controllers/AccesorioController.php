@@ -129,7 +129,9 @@ class AccesorioController extends Controller
             $accesorios->fecha_asignacion = null;
         }else{
             $accesorios->condicion = '1';
-            //$accesorios->fecha_asignacion = now()->format('Y-m-d'); 
+            if (empty($accesorios->fecha_asignacion)) {
+                $accesorios->fecha_asignacion = now()->format('Y-m-d');
+            }
         }        
         $accesorios->save();
     }   

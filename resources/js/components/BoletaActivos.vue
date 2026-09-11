@@ -80,7 +80,7 @@
                 <div class="col-md-12">
                     <div class="main-card mb-3 card">
                         <!-- Tabla de Registros de Activos Asignados -->
-                        <div class="card-header">Usuarios con Dispositivos Asignados
+                        <div class="card-header">Usuarios con Activos Asignados
                             <div class="btn-actions-pane-right">
                                 <div class="input-group">
                                     <select class="form-select" v-model="criterio">
@@ -103,7 +103,8 @@
                                         <th>Usuario</th>
                                         <th>Cargo</th>
                                         <th>Área</th>
-                                        <th>Cantidad Dispositivos</th>
+                                        <th>Dispositivos</th>
+                                        <th>Accesorios</th>
                                         <th>Generar Boleta</th>
                                     </tr>
                                 </thead>
@@ -116,15 +117,18 @@
                                             <span class="badge bg-primary">{{ usuario.cantidad_dispositivos }}</span>
                                         </td>
                                         <td>
+                                            <span class="badge bg-info">{{ usuario.cantidad_accesorios }}</span>
+                                        </td>
+                                        <td>
                                             <button type="button" @click="abrirModalSeleccion(usuario)" class="btn btn-info btn-sm">
                                                 <i class="fa fa-list"></i>
                                             </button>
                                         </td>
                                     </tr>
                                     <tr v-if="!usuariosConDispositivos.data || usuariosConDispositivos.data.length === 0">
-                                        <td colspan="3" class="text-center">
+                                        <td colspan="6" class="text-center">
                                             <i class="fa fa-info-circle"></i>
-                                            No hay usuarios con dispositivos asignados para mostrar.
+                                            No hay usuarios con dispositivos o accesorios asignados para mostrar.
                                         </td>
                                     </tr>
                                 </tbody>
@@ -157,12 +161,12 @@
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5>Seleccionar Dispositivos</h5>
+                        <h5>Seleccionar Activos</h5>
                         <button style="border: none;" type="button" class="close" @click="cerrarModalSeleccion()">&times;</button>
                     </div>
                     <div class="modal-body">
                         <!-- Dispositivos del Usuario -->
-                        <div class="row mb-4">
+                        <div class="row mb-4" v-if="dispositivosUsuario.length > 0">
                             <div class="col-12">
                                 <h6><i class="fa fa-desktop"></i> Dispositivos Asignados</h6>
                                 <div class="table-responsive">
@@ -202,7 +206,7 @@
                         <!-- Accesorios del Usuario (Seleccionables) -->
                         <div class="row" v-if="accesoriosUsuario.length > 0">
                             <div class="col-12">
-                                <h6><i class="fa fa-keyboard-o"></i>Añadir Accesorios</h6>
+                                <h6><i class="fa fa-keyboard-o"></i> Accesorios Asignados</h6>
                                 <div class="table-responsive">
                                     <table class="table table-sm table-striped" style="text-align: center;">
                                         <thead>
@@ -232,9 +236,9 @@
                             </div>
                         </div>
 
-                        <div v-if="dispositivosUsuario.length === 0" class="alert alert-info">
+                        <div v-if="dispositivosUsuario.length === 0 && accesoriosUsuario.length === 0" class="alert alert-info">
                             <i class="fa fa-info-circle"></i>
-                            Este usuario no tiene dispositivos asignados.
+                            Este usuario no tiene dispositivos ni accesorios asignados.
                         </div>
                     </div>
                     <div class="modal-footer" style="align-self: center;">

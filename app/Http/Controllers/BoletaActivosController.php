@@ -23,7 +23,7 @@ class BoletaActivosController extends Controller
 
         $buscar = $request->buscar;
         $criterio = $request->criterio;
-        $sede = \Auth::user()->idsede;
+        $sede = (int) \Auth::user()->idsede;
 
         // Obtener dispositivos asignados
         $dispositivos = Dispositivo::leftJoin('personas', 'dispositivos.idpersona', '=', 'personas.id')
@@ -243,14 +243,27 @@ class BoletaActivosController extends Controller
 
         $buscar = $request->buscar;
         $criterio = $request->criterio;
-        $sede = \Auth::user()->idsede;
+        $sede = (int) \Auth::user()->idsede;
 
-        // Obtener usuarios que tienen dispositivos asignados
-        $usuarios = Persona::leftJoin('dispositivos', 'personas.id', '=', 'dispositivos.idpersona')
-            ->leftJoin('users', 'personas.id', '=', 'users.id')
-            ->where('users.idsede', $sede)
-            ->where('dispositivos.estado', 1)
-            ->where('dispositivos.condicion', 1) // Solo dispositivos asignados
+        // Usuarios con dispositivos o accesorios asignados en la sede
+        $usuarios = Persona::query()
+            ->where(function ($query) use ($sede) {
+                $query->whereExists(function ($q) use ($sede) {
+                    $q->select(DB::raw(1))
+                        ->from('dispositivos')
+                        ->whereColumn('dispositivos.idpersona', 'personas.id')
+                        ->where('dispositivos.idsede', $sede)
+                        ->where('dispositivos.estado', 1)
+                        ->where('dispositivos.condicion', 1);
+                })
+                ->orWhereExists(function ($q) use ($sede) {
+                    $q->select(DB::raw(1))
+                        ->from('accesorios')
+                        ->whereColumn('accesorios.idpersona', 'personas.id')
+                        ->where('accesorios.idsede', $sede)
+                        ->where('accesorios.condicion', 1);
+                });
+            })
             ->where(function ($query) use ($buscar, $criterio) {
                 if ($buscar != '') {
                     switch ($criterio) {
@@ -261,6 +274,7 @@ class BoletaActivosController extends Controller
                             $query->where('personas.cargo', 'LIKE', "%$buscar%");
                             break;
                         case 'area':
+                        case 'ceco':
                             $query->where('personas.ceco', 'LIKE', "%$buscar%");
                             break;
                     }
@@ -271,10 +285,9 @@ class BoletaActivosController extends Controller
                 'personas.nombre as nombre_completo',
                 'personas.cargo',
                 'personas.ceco',
-                DB::raw('COUNT(DISTINCT dispositivos.id) as cantidad_dispositivos')
+                DB::raw("(SELECT COUNT(*) FROM dispositivos WHERE dispositivos.idpersona = personas.id AND dispositivos.idsede = {$sede} AND dispositivos.estado = 1 AND dispositivos.condicion = 1) as cantidad_dispositivos"),
+                DB::raw("(SELECT COUNT(*) FROM accesorios WHERE accesorios.idpersona = personas.id AND accesorios.idsede = {$sede} AND accesorios.condicion = 1) as cantidad_accesorios")
             )
-            ->groupBy('personas.id', 'personas.nombre', 'personas.cargo', 'personas.ceco')
-            ->having('cantidad_dispositivos', '>', 0)
             ->orderBy('personas.nombre', 'asc')
             ->paginate(10);
 
@@ -297,10 +310,25 @@ class BoletaActivosController extends Controller
 
         $sede = \Auth::user()->idsede;
 
-        // Verificar que el usuario pertenece a la sede
-        $usuario = Persona::leftJoin('users', 'personas.id', '=', 'users.id')
-            ->where('personas.id', $userId)
-            ->where('users.idsede', $sede)
+        // Usuario con al menos un activo asignado en la sede
+        $usuario = Persona::where('personas.id', $userId)
+            ->where(function ($query) use ($sede) {
+                $query->whereExists(function ($q) use ($sede) {
+                    $q->select(DB::raw(1))
+                        ->from('dispositivos')
+                        ->whereColumn('dispositivos.idpersona', 'personas.id')
+                        ->where('dispositivos.idsede', $sede)
+                        ->where('dispositivos.estado', 1)
+                        ->where('dispositivos.condicion', 1);
+                })
+                ->orWhereExists(function ($q) use ($sede) {
+                    $q->select(DB::raw(1))
+                        ->from('accesorios')
+                        ->whereColumn('accesorios.idpersona', 'personas.id')
+                        ->where('accesorios.idsede', $sede)
+                        ->where('accesorios.condicion', 1);
+                });
+            })
             ->select('personas.*')
             ->first();
 
@@ -320,7 +348,7 @@ class BoletaActivosController extends Controller
                 'dispositivos.marca',
                 'dispositivos.modelo',
                 'dispositivos.serial',
-                'dispositivos.fecha_asignacion',
+                DB::raw('COALESCE(dispositivos.fecha_asignacion, DATE(dispositivos.created_at)) as fecha_asignacion'),
                 'dispositivos.estado',
                 'categorias.nombre as categoria',
                 DB::raw("CONCAT(dispositivos.marca, ' ', dispositivos.modelo) as marca_modelo"),
@@ -342,7 +370,7 @@ class BoletaActivosController extends Controller
                 'accesorios.codigo',
                 'categorias.nombre as categoria',
                 'accesorios.descripcion',
-                'accesorios.fecha_asignacion',
+                DB::raw('COALESCE(accesorios.fecha_asignacion, DATE(accesorios.created_at)) as fecha_asignacion'),
                 DB::raw("1 as estado"),
                 DB::raw("categorias.nombre as marca_modelo"),
                 DB::raw("'{$usuario->nombre}' as nombre_usuario"),

@@ -204,7 +204,7 @@
                                 <td>{{ $dispositivo['categoria'] }}</td>
                                 <td>{{ $dispositivo['marca_modelo'] }}</td>
                                 <td>{{ $dispositivo['serial'] ?? 'N/A' }}</td>
-                                <td>{{ \Carbon\Carbon::parse($dispositivo['fecha_asignacion'])->format('d/m/Y') }}</td>
+                                <td>{{ !empty($dispositivo['fecha_asignacion']) ? \Carbon\Carbon::parse($dispositivo['fecha_asignacion'])->format('d/m/Y') : 'N/A' }}</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -232,7 +232,7 @@
                                 <td>{{ $accesorio['categoria'] }}</td>
                                 <td>{{ $accesorio['marca_modelo'] }}</td>
                                 <td>{{ $accesorio['descripcion'] ?? 'N/A' }}</td>
-                                <td>{{ \Carbon\Carbon::parse($accesorio['fecha_asignacion'])->format('d/m/Y') }}</td>
+                                <td>{{ !empty($accesorio['fecha_asignacion']) ? \Carbon\Carbon::parse($accesorio['fecha_asignacion'])->format('d/m/Y') : 'N/A' }}</td>
                             </tr>
                         @endforeach
                     </tbody>

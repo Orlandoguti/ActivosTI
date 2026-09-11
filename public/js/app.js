@@ -63371,6 +63371,10 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 //
 //
 //
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   data: function data() {
@@ -150387,7 +150391,7 @@ var render = function () {
           _c("div", { staticClass: "main-card mb-3 card" }, [
             _c("div", { staticClass: "card-header" }, [
               _vm._v(
-                "Usuarios con Dispositivos Asignados\n                        "
+                "Usuarios con Activos Asignados\n                        "
               ),
               _c("div", { staticClass: "btn-actions-pane-right" }, [
                 _c("div", { staticClass: "input-group" }, [
@@ -150557,6 +150561,18 @@ var render = function () {
                                   _vm._v(" "),
                                   _c("td", [
                                     _c(
+                                      "span",
+                                      { staticClass: "badge bg-info" },
+                                      [
+                                        _vm._v(
+                                          _vm._s(usuario.cantidad_accesorios)
+                                        ),
+                                      ]
+                                    ),
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _c(
                                       "button",
                                       {
                                         staticClass: "btn btn-info btn-sm",
@@ -150697,7 +150713,7 @@ var render = function () {
         _c("div", { staticClass: "modal-dialog modal-xl" }, [
           _c("div", { staticClass: "modal-content" }, [
             _c("div", { staticClass: "modal-header" }, [
-              _c("h5", [_vm._v("Seleccionar Dispositivos")]),
+              _c("h5", [_vm._v("Seleccionar Activos")]),
               _vm._v(" "),
               _c(
                 "button",
@@ -150716,182 +150732,194 @@ var render = function () {
             ]),
             _vm._v(" "),
             _c("div", { staticClass: "modal-body" }, [
-              _c("div", { staticClass: "row mb-4" }, [
-                _c("div", { staticClass: "col-12" }, [
-                  _vm._m(7),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "table-responsive" }, [
-                    _c(
-                      "table",
-                      {
-                        staticClass: "table table-sm table-striped",
-                        staticStyle: { "text-align": "center" },
-                      },
-                      [
-                        _c("thead", [
-                          _c("tr", [
-                            _c("th", [
-                              _c("input", {
-                                directives: [
-                                  {
-                                    name: "model",
-                                    rawName: "v-model",
-                                    value: _vm.seleccionarTodosDispositivos,
-                                    expression: "seleccionarTodosDispositivos",
-                                  },
-                                ],
-                                attrs: { type: "checkbox" },
-                                domProps: {
-                                  checked: Array.isArray(
-                                    _vm.seleccionarTodosDispositivos
-                                  )
-                                    ? _vm._i(
-                                        _vm.seleccionarTodosDispositivos,
-                                        null
-                                      ) > -1
-                                    : _vm.seleccionarTodosDispositivos,
-                                },
-                                on: {
-                                  change: [
-                                    function ($event) {
-                                      var $$a =
-                                          _vm.seleccionarTodosDispositivos,
-                                        $$el = $event.target,
-                                        $$c = $$el.checked ? true : false
-                                      if (Array.isArray($$a)) {
-                                        var $$v = null,
-                                          $$i = _vm._i($$a, $$v)
-                                        if ($$el.checked) {
-                                          $$i < 0 &&
-                                            (_vm.seleccionarTodosDispositivos =
-                                              $$a.concat([$$v]))
-                                        } else {
-                                          $$i > -1 &&
-                                            (_vm.seleccionarTodosDispositivos =
-                                              $$a
-                                                .slice(0, $$i)
-                                                .concat($$a.slice($$i + 1)))
-                                        }
-                                      } else {
-                                        _vm.seleccionarTodosDispositivos = $$c
-                                      }
-                                    },
-                                    _vm.toggleSeleccionTodosDispositivos,
-                                  ],
-                                },
-                              }),
-                            ]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("Código")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("Categoría")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("Marca/Modelo")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("Fecha Asignación")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("Estado")]),
-                          ]),
-                        ]),
-                        _vm._v(" "),
+              _vm.dispositivosUsuario.length > 0
+                ? _c("div", { staticClass: "row mb-4" }, [
+                    _c("div", { staticClass: "col-12" }, [
+                      _vm._m(7),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "table-responsive" }, [
                         _c(
-                          "tbody",
-                          _vm._l(
-                            _vm.dispositivosUsuario,
-                            function (dispositivo) {
-                              return _c("tr", { key: dispositivo.id }, [
-                                _c("td", [
+                          "table",
+                          {
+                            staticClass: "table table-sm table-striped",
+                            staticStyle: { "text-align": "center" },
+                          },
+                          [
+                            _c("thead", [
+                              _c("tr", [
+                                _c("th", [
                                   _c("input", {
                                     directives: [
                                       {
                                         name: "model",
                                         rawName: "v-model",
-                                        value: _vm.dispositivosSeleccionados,
-                                        expression: "dispositivosSeleccionados",
+                                        value: _vm.seleccionarTodosDispositivos,
+                                        expression:
+                                          "seleccionarTodosDispositivos",
                                       },
                                     ],
                                     attrs: { type: "checkbox" },
                                     domProps: {
-                                      value: dispositivo,
                                       checked: Array.isArray(
-                                        _vm.dispositivosSeleccionados
+                                        _vm.seleccionarTodosDispositivos
                                       )
                                         ? _vm._i(
-                                            _vm.dispositivosSeleccionados,
-                                            dispositivo
+                                            _vm.seleccionarTodosDispositivos,
+                                            null
                                           ) > -1
-                                        : _vm.dispositivosSeleccionados,
+                                        : _vm.seleccionarTodosDispositivos,
                                     },
                                     on: {
-                                      change: function ($event) {
-                                        var $$a = _vm.dispositivosSeleccionados,
-                                          $$el = $event.target,
-                                          $$c = $$el.checked ? true : false
-                                        if (Array.isArray($$a)) {
-                                          var $$v = dispositivo,
-                                            $$i = _vm._i($$a, $$v)
-                                          if ($$el.checked) {
-                                            $$i < 0 &&
-                                              (_vm.dispositivosSeleccionados =
-                                                $$a.concat([$$v]))
+                                      change: [
+                                        function ($event) {
+                                          var $$a =
+                                              _vm.seleccionarTodosDispositivos,
+                                            $$el = $event.target,
+                                            $$c = $$el.checked ? true : false
+                                          if (Array.isArray($$a)) {
+                                            var $$v = null,
+                                              $$i = _vm._i($$a, $$v)
+                                            if ($$el.checked) {
+                                              $$i < 0 &&
+                                                (_vm.seleccionarTodosDispositivos =
+                                                  $$a.concat([$$v]))
+                                            } else {
+                                              $$i > -1 &&
+                                                (_vm.seleccionarTodosDispositivos =
+                                                  $$a
+                                                    .slice(0, $$i)
+                                                    .concat($$a.slice($$i + 1)))
+                                            }
                                           } else {
-                                            $$i > -1 &&
-                                              (_vm.dispositivosSeleccionados =
-                                                $$a
-                                                  .slice(0, $$i)
-                                                  .concat($$a.slice($$i + 1)))
+                                            _vm.seleccionarTodosDispositivos =
+                                              $$c
                                           }
-                                        } else {
-                                          _vm.dispositivosSeleccionados = $$c
-                                        }
-                                      },
+                                        },
+                                        _vm.toggleSeleccionTodosDispositivos,
+                                      ],
                                     },
                                   }),
                                 ]),
                                 _vm._v(" "),
-                                _c("td", [_vm._v(_vm._s(dispositivo.codigo))]),
+                                _c("th", [_vm._v("Código")]),
                                 _vm._v(" "),
-                                _c("td", [
-                                  _vm._v(_vm._s(dispositivo.categoria)),
-                                ]),
+                                _c("th", [_vm._v("Categoría")]),
                                 _vm._v(" "),
-                                _c("td", [
-                                  _vm._v(_vm._s(dispositivo.marca_modelo)),
-                                ]),
+                                _c("th", [_vm._v("Marca/Modelo")]),
                                 _vm._v(" "),
-                                _c("td", [
-                                  _vm._v(
-                                    _vm._s(
-                                      _vm.formatearFecha(
-                                        dispositivo.fecha_asignacion
-                                      )
-                                    )
-                                  ),
-                                ]),
+                                _c("th", [_vm._v("Fecha Asignación")]),
                                 _vm._v(" "),
-                                _c("td", [
-                                  dispositivo.estado === 1
-                                    ? _c(
-                                        "span",
-                                        { staticClass: "badge bg-success" },
-                                        [_vm._v("Activo")]
-                                      )
-                                    : _c(
-                                        "span",
-                                        { staticClass: "badge bg-danger" },
-                                        [_vm._v("Inactivo")]
+                                _c("th", [_vm._v("Estado")]),
+                              ]),
+                            ]),
+                            _vm._v(" "),
+                            _c(
+                              "tbody",
+                              _vm._l(
+                                _vm.dispositivosUsuario,
+                                function (dispositivo) {
+                                  return _c("tr", { key: dispositivo.id }, [
+                                    _c("td", [
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value:
+                                              _vm.dispositivosSeleccionados,
+                                            expression:
+                                              "dispositivosSeleccionados",
+                                          },
+                                        ],
+                                        attrs: { type: "checkbox" },
+                                        domProps: {
+                                          value: dispositivo,
+                                          checked: Array.isArray(
+                                            _vm.dispositivosSeleccionados
+                                          )
+                                            ? _vm._i(
+                                                _vm.dispositivosSeleccionados,
+                                                dispositivo
+                                              ) > -1
+                                            : _vm.dispositivosSeleccionados,
+                                        },
+                                        on: {
+                                          change: function ($event) {
+                                            var $$a =
+                                                _vm.dispositivosSeleccionados,
+                                              $$el = $event.target,
+                                              $$c = $$el.checked ? true : false
+                                            if (Array.isArray($$a)) {
+                                              var $$v = dispositivo,
+                                                $$i = _vm._i($$a, $$v)
+                                              if ($$el.checked) {
+                                                $$i < 0 &&
+                                                  (_vm.dispositivosSeleccionados =
+                                                    $$a.concat([$$v]))
+                                              } else {
+                                                $$i > -1 &&
+                                                  (_vm.dispositivosSeleccionados =
+                                                    $$a
+                                                      .slice(0, $$i)
+                                                      .concat(
+                                                        $$a.slice($$i + 1)
+                                                      ))
+                                              }
+                                            } else {
+                                              _vm.dispositivosSeleccionados =
+                                                $$c
+                                            }
+                                          },
+                                        },
+                                      }),
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _vm._v(_vm._s(dispositivo.codigo)),
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _vm._v(_vm._s(dispositivo.categoria)),
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _vm._v(_vm._s(dispositivo.marca_modelo)),
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _vm._v(
+                                        _vm._s(
+                                          _vm.formatearFecha(
+                                            dispositivo.fecha_asignacion
+                                          )
+                                        )
                                       ),
-                                ]),
-                              ])
-                            }
-                          ),
-                          0
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      dispositivo.estado === 1
+                                        ? _c(
+                                            "span",
+                                            { staticClass: "badge bg-success" },
+                                            [_vm._v("Activo")]
+                                          )
+                                        : _c(
+                                            "span",
+                                            { staticClass: "badge bg-danger" },
+                                            [_vm._v("Inactivo")]
+                                          ),
+                                    ]),
+                                  ])
+                                }
+                              ),
+                              0
+                            ),
+                          ]
                         ),
-                      ]
-                    ),
-                  ]),
-                ]),
-              ]),
+                      ]),
+                    ]),
+                  ])
+                : _vm._e(),
               _vm._v(" "),
               _vm.accesoriosUsuario.length > 0
                 ? _c("div", { staticClass: "row" }, [
@@ -151063,11 +151091,12 @@ var render = function () {
                   ])
                 : _vm._e(),
               _vm._v(" "),
-              _vm.dispositivosUsuario.length === 0
+              _vm.dispositivosUsuario.length === 0 &&
+              _vm.accesoriosUsuario.length === 0
                 ? _c("div", { staticClass: "alert alert-info" }, [
                     _c("i", { staticClass: "fa fa-info-circle" }),
                     _vm._v(
-                      "\n                        Este usuario no tiene dispositivos asignados.\n                    "
+                      "\n                        Este usuario no tiene dispositivos ni accesorios asignados.\n                    "
                     ),
                   ])
                 : _vm._e(),
@@ -151417,7 +151446,9 @@ var staticRenderFns = [
         _vm._v(" "),
         _c("th", [_vm._v("Área")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Cantidad Dispositivos")]),
+        _c("th", [_vm._v("Dispositivos")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Accesorios")]),
         _vm._v(" "),
         _c("th", [_vm._v("Generar Boleta")]),
       ]),
@@ -151427,10 +151458,10 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("td", { staticClass: "text-center", attrs: { colspan: "3" } }, [
+    return _c("td", { staticClass: "text-center", attrs: { colspan: "6" } }, [
       _c("i", { staticClass: "fa fa-info-circle" }),
       _vm._v(
-        "\n                                        No hay usuarios con dispositivos asignados para mostrar.\n                                    "
+        "\n                                        No hay usuarios con dispositivos o accesorios asignados para mostrar.\n                                    "
       ),
     ])
   },
@@ -151449,7 +151480,7 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("h6", [
       _c("i", { staticClass: "fa fa-keyboard-o" }),
-      _vm._v("Añadir Accesorios"),
+      _vm._v(" Accesorios Asignados"),
     ])
   },
   function () {

@@ -305,7 +305,9 @@ class DispositivoController extends Controller
             $dispositivos->fecha_asignacion = null;
         }else{
             $dispositivos->condicion = '1';
-            //$dispositivos->fecha_asignacion = now()->format('Y-m-d'); 
+            if (empty($dispositivos->fecha_asignacion)) {
+                $dispositivos->fecha_asignacion = now()->format('Y-m-d');
+            }
         }        
         $dispositivos->save();
     }
